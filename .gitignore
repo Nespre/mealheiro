@@ -1,0 +1,19 @@
+# Real data, backups and exports: never on GitHub
+data/
+backups/
+exports/
+*.json
+!/transactions.example.json
+*.csv
+*.xlsx
+
+# Secrets
+.env
+.env.*
+
+# Local Claude settings and notes
+.claude/settings.local.json
+CLAUDE.md
+
+# System files
+.DS_Store

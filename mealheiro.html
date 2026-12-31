@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Mealheiro</title>
+<style>
+:root{
+  --bg:#eef1f5;--panel:#fff;--ink:#16202a;--muted:#64707d;--line:#dfe4ea;
+  --acc:#0e7a55;--acc-soft:#dcf3e9;--neg:#dc2626;--pos:#15803d;--warn:#d97706;
+  --t-expense-recurring:#dc2626;--t-expense-occasional:#ea580c;--t-income:#16a34a;--t-saving:#2563eb;--t-loan:#9333ea;--t-sonhos:#db2777;--t-transfer:#64748b;
+  --r:10px; color-scheme: light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:40;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
+nav{display:flex;gap:4px}
+nav button{border:0;background:none;padding:8px 14px;border-radius:8px;color:#334155;font:inherit;font-size:15px;font-weight:550;cursor:pointer}
+nav button:hover{background:#f1f5f9;color:var(--ink)}
+nav button.on{background:var(--acc-soft);color:var(--acc);font-weight:700}
+.spacer{flex:1}
+.file{color:var(--muted);font-size:13px}
+.dirty{color:var(--warn);font-weight:600}
+button.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px;border-radius:8px;font:inherit;cursor:pointer}
+button.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+button.btn:disabled{opacity:.45;cursor:default}
+main{max-width:1180px;margin:0 auto;padding:20px}
+main.wide{max-width:none}
+html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.empty{text-align:center;padding:70px 20px;color:var(--muted)}
+.empty h2{color:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-size:12px;color:var(--muted);margin:0 0 4px;font-weight:550;text-transform:uppercase;letter-spacing:.4px}
+label.f.req{color:var(--neg);font-weight:700}
+.row{display:grid;gap:12px;margin-bottom:14px}
+.c2{grid-template-columns:1fr 1fr}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:8px}.c12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.c3{grid-template-columns:1fr 1fr 1fr}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}
+input.amount{font-size:22px;font-variant-numeric:tabular-nums;font-weight:600}
+input.amount.neg{color:var(--neg)}input.amount.pos{color:var(--pos)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:999px;font:inherit;cursor:pointer}
+.seg button.on{color:#fff;border-color:transparent}
+.tysel{display:none;color:#fff;font-weight:600;border-color:transparent}
+.tysel option{background:#fff;color:var(--ink)}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.err{color:var(--neg);font-size:13px;margin-top:8px;min-height:18px}
+.ok{color:var(--pos)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-weight:550;font-size:12px;border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--bg)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--neg)}.pos{color:var(--pos)}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.muted{color:var(--muted)}
+.info{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;font-size:15px;line-height:1;cursor:help;opacity:.85;font-weight:400;user-select:none}
+.info:hover,.info:focus{opacity:1;outline:none;background:rgba(255,255,255,.18)}
+.tcard.tc2 .v.sm{font-size:19px;margin:2px 0 6px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters>*{flex:1 1 140px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.card .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:4px}
+.card .s{font-size:12px;color:var(--muted)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:1000px){.dgrid{grid-template-columns:1fr}}
+.dgrid .pcard{margin-bottom:20px}
+.dsel{width:auto;margin-left:auto;padding:5px 8px;font-size:13px;border:0;border-radius:7px;font-weight:500}
+.dsum{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;padding:10px 16px;background:color-mix(in srgb,var(--c) 8%,white);border-bottom:1px solid var(--line);font-size:13px}
+.dsum b{font-size:16px;font-variant-numeric:tabular-nums;margin-left:4px}
+.dsum .muted{font-size:11px;margin-left:auto}
+.dbody{padding:8px 16px 12px}
+.tgl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;margin-left:14px;cursor:pointer}
+.tgl:first-of-type{margin-left:auto}
+.tgl input{width:16px;height:16px;accent-color:#fff}
+.dleg{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 16px 0;font-size:12px;color:var(--muted)}
+.dleg i,.dtip i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dchartwrap{position:relative;padding:4px 10px 0}
+.dchart{width:100%;height:auto;display:block}
+.dchart .ax{font-size:11px;fill:#64707d}
+.dchart .axs{font-weight:700;fill:#16202a}
+.dtip{position:absolute;top:10px;width:180px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(15,23,42,.12);padding:8px 10px;font-size:12px;pointer-events:none;opacity:0;transition:opacity .1s}
+.dtip div{display:flex;align-items:center;margin-top:3px}.dtip span{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.dtip .net{border-top:1px solid var(--line);padding-top:4px;margin-top:5px}
+.dbig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.dcharts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:20px}
+@media (max-width:1099px){.dcharts{grid-template-columns:minmax(0,1fr)}}
+.dcharts .pcard{margin:0}
+.dtip .sub{display:block;font-size:11px;font-weight:400;color:var(--muted);margin:1px 0 0 16px}
+.dby{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.dby select{width:auto}
+.dtopx{padding:12px 16px 14px;border-bottom:1px solid var(--line)}
+.dtopx .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650}
+.dtopx .v b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.dmeter{margin-top:8px}
+.dmeter .dtrack{height:10px}
+.dmeter span{display:block;font-size:12px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.drow.dpool{border-top:1px solid var(--line);margin-top:4px;padding-top:9px;font-weight:600}
+.bigcard{flex:1;background:#111827;color:#fff;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.bigcard .k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#c7cdd6;font-weight:650}
+.bigcard .v{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0 4px;color:#4ade80}
+.bigcard .v.neg{color:#f87171}
+.bigcard .s{font-size:12px;color:#c7cdd6}
+.dsum .big b{font-size:22px}
+.dhead,.drow{display:grid;grid-template-columns:minmax(70px,1.3fr) 52px minmax(20px,1fr) 104px 118px;gap:10px;align-items:center;padding:0 16px}
+.dhead.sv,.drow.sv{grid-template-columns:minmax(90px,1.3fr) 52px minmax(50px,1fr) 140px}
+.dhead{min-height:28px;line-height:1.2;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650;border-bottom:1px solid var(--line)}
+.dhead span:nth-child(n+4){text-align:right}
+.dbody{padding:4px 0 10px}
+.drow{padding-top:7px;padding-bottom:7px;font-size:13px}
+.drow .dp{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.drow .dv{text-align:right;white-space:nowrap}.drow .dv b{font-size:15px}.drow .dv small{display:block;font-size:11px;color:var(--muted)}
+.drow .ds{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dempty{padding:10px 16px}
+.dbar{display:grid;grid-template-columns:minmax(110px,170px) 1fr 150px;gap:12px;align-items:center;padding:6px 0;font-size:13px}
+.dl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtrack{position:relative;background:#eef1f5;border-radius:6px;height:16px}
+.dfill{height:100%;border-radius:6px;opacity:.9}
+.dmark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);border-radius:1px}
+.dv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dv small{color:var(--muted);margin-left:4px}
+.bars .b{display:grid;grid-template-columns:170px 1fr 90px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.bars .track{background:var(--bg);border-radius:6px;height:14px;overflow:hidden}
+.bars .fill{height:100%;border-radius:6px;background:var(--t-expense-recurring)}
+h3{margin:0 0 12px;font-size:14px}
+/* Lists: uma linha horizontal por item */
+.lsec{margin-bottom:16px}
+.lhead,.lrow{display:grid;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid var(--line)}
+.lhead{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:550;border-bottom:1px solid var(--line)}
+.g-cat{grid-template-columns:minmax(160px,1.4fr) minmax(140px,1fr) 170px}
+.g-exp{grid-template-columns:minmax(160px,1.4fr) minmax(140px,1fr) 170px 176px}
+.g-acc{grid-template-columns:minmax(160px,1.4fr) minmax(140px,1fr) 170px}
+.g-loan{grid-template-columns:minmax(160px,1fr) 170px}
+.g-sav{grid-template-columns:minmax(160px,1fr) 120px 170px}
+.nath{display:flex;align-items:center;gap:4px}.nath .info{font-size:13px;width:17px;height:17px;text-transform:none}
+.lsec{padding:0;overflow:visible}
+.lsec>*:not(.lsechead){margin-left:18px;margin-right:18px}
+.lsec>.ladd:last-child,.lsec>.lsechead+*{}
+.lsec{padding-bottom:14px}
+.lsechead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;background:var(--c,#334155);color:#fff;border-radius:9px 9px 0 0;padding:0 18px;height:50px}
+.lsechead h3{margin:0;font-size:16px;font-weight:700;color:#fff}
+.lsub{margin-top:16px;padding:8px 4px;font-weight:650;font-size:13px;border-top:1px solid var(--line)}
+.rcard{margin-bottom:18px}
+.pendmini{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:8px 10px 4px;margin:8px 0 6px}
+.pendmini .ph{display:flex;align-items:baseline;gap:8px;font-size:13px;color:#c2410c;padding:0 6px 4px}
+.pendmini .ph span{font-size:12px;color:#9a3412;opacity:.85}
+.pendmini table td{border-bottom-color:#fed7aa}
+.pendmini tr:last-child td{border-bottom:0}
+.cbody{padding:18px}
+.cbody.tight{padding:6px 14px 10px}
+.cbody.tight table td{padding:9px 6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.addrow{display:flex;align-items:center;gap:12px;margin-top:4px}
+button.btn.big{padding:10px 18px;font-weight:650}
+table.txt{font-size:14px}
+table.txt th{font-size:12.5px}
+table.txt td{padding:9px 8px;vertical-align:middle}
+.amt{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.amt.out{color:var(--neg)}.amt.in{color:var(--pos)}
+.txf{position:sticky;top:var(--hdr,57px);z-index:4;background:#334155;margin:-18px -18px 0;padding:12px 18px;border-radius:var(--r) var(--r) 0 0}
+.txf select,.txf input{background:#fff;border-color:#fff}
+table.txt thead th{text-transform:uppercase;letter-spacing:.5px;font-size:11px;font-weight:650}
+table.txt col.c-day{width:1%}
+table.txt td:first-child{white-space:nowrap}
+/* the head "Day" does not widen the column: it is only as wide as two digits */
+table.txt th.dayh>span{position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+table.txt th.dayh::after{content:"00";visibility:hidden}
+table.txt thead th{position:sticky;top:calc(var(--hdr,57px) + var(--flt,62px));z-index:3;background:var(--panel);box-shadow:0 1px 0 var(--line)}
+.tfill{display:inline-block;color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+tr.msep td{font-size:15px!important}
+tr.msep td{padding:20px 8px 6px;border-bottom:2px solid var(--line);font-weight:700;font-size:13px}
+tr.msep.first td{padding-top:6px}
+tr.msep td{display:table-cell;position:sticky;top:calc(var(--hdr,57px) + var(--flt,62px) + var(--thd,34px) - 2px);z-index:2;background:#eef1f5;border-bottom-color:#e2e7ee}
+tr.msep td>span:first-child{margin-right:10px}
+tr.msep td>span.muted{font-weight:500;font-size:12px}
+.amtwrap{display:flex;gap:8px}
+.amtwrap .amount{flex:1;min-width:0}
+.sgn{flex:none;width:52px;border-radius:8px;border:1px solid var(--line);font-size:26px;font-weight:700;cursor:pointer;line-height:1}
+.sgn.plus{background:#dcfce7;color:var(--pos);border-color:#86efac}
+.sgn.minus{background:#fee2e2;color:var(--neg);border-color:#fca5a5}
+.more{display:none}
+.moremenu{position:fixed;z-index:50;top:52px;right:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:6px;display:flex;flex-direction:column;min-width:180px}
+.moremenu[hidden]{display:none}
+.moremenu button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:7px;font:inherit;font-size:15px;color:#334155;cursor:pointer}
+.moremenu button.on{background:var(--acc-soft);color:var(--acc);font-weight:700}
+.short{display:none}
+
+.pendbox{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.pendbox h3{color:#c2410c}
+.tag.pend{color:#c2410c;background:#fff7ed}
+.pendnote{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:8px 12px;font-size:13px;margin:0 0 14px}
+.linkacc{display:flex;align-items:center;gap:8px;font-size:12px;color:#fff;opacity:.95;text-transform:uppercase;letter-spacing:.4px;font-weight:550}
+.linkacc select{width:auto;min-width:180px;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;padding:5px 8px;color:var(--ink);border:0}
+select:disabled{background:var(--bg);color:var(--muted)}
+/* Planning */
+.pbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pbar .yr{font-size:22px;font-weight:750;min-width:70px;text-align:center}
+.pscroll{overflow:auto;overscroll-behavior:contain;scroll-snap-type:x proximity;scroll-padding-left:4px}
+.pmonths{display:flex;gap:18px;width:max-content;padding:0 4px 24px;--mw:clamp(450px,31vw,550px)}
+.mcol{width:var(--mw);scroll-snap-align:start;transition:opacity .15s}
+.mcol.past{opacity:.5}
+.mcol.past:hover,.mcol.past:focus-within{opacity:1}
+.mtop{position:sticky;top:0;z-index:6;background:var(--bg);padding-bottom:12px}
+.mtitle{display:flex;align-items:center;justify-content:space-between;height:40px;font-size:18px;font-weight:700}
+.copyb{border:1px solid var(--line);background:var(--panel);border-radius:8px;font:inherit;font-size:12px;color:var(--acc);padding:4px 10px;cursor:pointer;font-weight:600}
+.foldable{cursor:pointer;user-select:none}
+.fold{flex:none;margin-left:8px;font-size:15px;line-height:1;opacity:.9}
+.pcard.folded .band{border-radius:11px}
+.xhead{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:18px}
+.xhead>.fold{position:absolute;top:10px;right:12px;margin:0;color:var(--muted)}
+.xhead>.info{position:absolute;top:7px;right:30px;color:var(--muted)}
+.xcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.xcard>div{padding:8px 14px;height:66px;display:flex;flex-direction:column;justify-content:center}
+.xcard>div+div{border-top:1px solid var(--line)}
+.xcard .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650}
+.xcard .v{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums;margin:3px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xcard .s{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcol.cur .xcard{background:#111827;border-color:#111827;color:#fff}
+.mcol.cur .xcard>div+div{border-top-color:#fff}
+.mcol.cur .xcard .k,.mcol.cur .xcard .s,.mcol.cur .xhead>.fold,.mcol.cur .xhead>.info{color:#c7cdd6}
+.mcol.cur .xcard .v.pos{color:#4ade80}.mcol.cur .xcard .v.neg{color:#f87171}
+.tcards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:150px;overflow:hidden}
+.tcard .k{min-height:15px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650}
+.tcard .v{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums;margin:4px 0 2px;white-space:nowrap}
+.tcard .s{font-size:11px;color:var(--muted);line-height:1.4}
+.tcard .s .br{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.tcard .s .br span:last-child{font-variant-numeric:tabular-nums}
+.tcard .s .br.debt{color:var(--neg);font-weight:600}
+.mcol.cur .tcard .s .br.debt{color:#f87171}
+.bandval{margin-left:auto;font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;white-space:nowrap}
+.bandval b{font-size:16px;letter-spacing:0;margin-left:6px;text-transform:none}
+.mcol.cur .tcard{background:#111827;border-color:#111827;color:#fff}
+.mcol.cur .tcard .k,.mcol.cur .tcard .s{color:#c7cdd6}
+.mcol.cur .tcard .v.pos{color:#4ade80}.mcol.cur .tcard .v.neg{color:#f87171}.mcol.cur .tcard .v.warn{color:#fbbf24}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;--c:var(--muted)}
+.phead{position:sticky;top:var(--top,0px);z-index:3;background:var(--panel);border-radius:12px 12px 0 0}
+.band{background:var(--c);color:#fff;border-radius:11px 11px 0 0;height:54px;display:flex;align-items:center;gap:12px;padding:0 14px}
+.band h3{margin:0;font-size:17px;font-weight:750;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.band label{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;opacity:.95;font-weight:600}
+.band input.pin{width:92px;flex:none;padding:4px 8px;font-size:13px;text-align:right;border:0;border-radius:7px;background:rgba(255,255,255,.95);color:var(--ink);font-weight:600}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:7px 14px;height:52px;background:color-mix(in srgb,var(--c) 9%,white);border-bottom:1px solid var(--line)}
+.strip .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650}
+.strip .v{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
+.strip .sub{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.strip .sub.neg{color:var(--neg)}
+.colh,.prw{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px;align-items:center;gap:8px;padding:0 14px}
+.colh{height:28px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650;border-bottom:1px solid var(--line)}
+.colh span+span,.prw>span+span{text-align:right;font-variant-numeric:tabular-nums}
+.prw{height:38px;border-bottom:1px solid var(--line);font-size:13px}
+.prw:last-child{border-bottom:0;border-radius:0 0 12px 12px}
+.prw .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.prw.grp{height:24px;align-items:end;padding-bottom:3px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.pcard.inc .colh,.pcard.inc .prw{grid-template-columns:minmax(0,1fr) 104px}
+.prw.grp.tint{background:color-mix(in srgb,var(--c) 7%,white)}
+.prw .pool{font-size:11px;color:var(--muted)}
+input.pin{width:100%;text-align:right;font-variant-numeric:tabular-nums;padding:5px 8px;font-size:13px;border:0;border-radius:7px;background:#f1f4f8;font-weight:600}
+input.pin:focus{outline:2px solid var(--acc);outline-offset:-1px;background:#fff}
+.warn{color:var(--warn)}
+.lrow .bal{font-size:14px;font-weight:650;color:var(--ink)}.lrow .bal.neg{color:var(--neg)}
+.abar{display:flex;margin-bottom:12px}
+.atop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+.atop .card{flex:0 1 320px;min-width:0}
+.abtns{display:flex;flex-direction:column;gap:8px}
+.dfrom{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:13px}
+.dfrom>b{font-size:20px;font-variant-numeric:tabular-nums}
+.drw{display:grid;grid-template-columns:minmax(0,1fr) auto 110px 100px;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.drw .dnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.drw .dval{padding:5px 8px;font-size:13px;text-align:right}
+.drw .damt{text-align:right;font-variant-numeric:tabular-nums}
+.dmode{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.dmode button{border:0;background:var(--panel);padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--muted)}
+.dmode button.on{background:var(--acc);color:#fff;font-weight:650}
+.hint.neg{color:var(--neg)}
+
+.acccols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:1100px){.acccols{grid-template-columns:1fr}}
+.acccols .pcard{margin-bottom:0}
+.arow{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.arow:last-child{border-bottom:0}
+.arow span:last-child{font-weight:650;font-variant-numeric:tabular-nums}
+.arow.arch span:first-child{color:var(--muted);text-decoration:line-through}
+.rside{position:fixed;right:16px;top:72px;bottom:16px;width:min(820px,calc(100vw - 32px));z-index:20;display:flex;flex-direction:column}
+.rside .pcard{margin:0;display:flex;flex-direction:column;max-height:100%;box-shadow:0 12px 40px rgba(15,23,42,.18),0 2px 8px rgba(15,23,42,.08)}
+.rside .cbody{overflow:auto}
+.rcols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.rcols{grid-template-columns:1fr}}
+.rsub b{font-size:15px;color:var(--acc)}
+.rsub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-size:13px}
+.rsub .muted{font-size:11px}
+.rrow{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+.rrow>span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.rrow.place{grid-template-columns:20px 1fr 100px 32px;cursor:default}
+.rrow.place input.pname,.rrow.place input.pbal{padding:4px 8px;font-size:13px}
+.rrow.place input.pbal{text-align:right}
+.rrow:has(.ib){grid-template-columns:90px 1fr auto 32px}
+.rrow.place:has(.ib){grid-template-columns:20px 1fr 100px 32px}
+.rrow input[type=checkbox]{width:16px;height:16px;accent-color:var(--acc)}
+.rtot{display:flex;justify-content:space-between;padding:8px 0 0;font-size:14px}
+.rdiff{margin-top:18px;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--acc) 7%,white);border:1px solid color-mix(in srgb,var(--acc) 25%,white)}
+.rdiff .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650}
+.rdiff .v{font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}
+.adjline{display:flex;gap:8px;margin-top:8px}
+.g-accb{grid-template-columns:minmax(160px,1fr) 130px 150px 120px 100px}
+.g-adj{grid-template-columns:110px minmax(140px,1fr) 120px minmax(120px,1fr) 50px}
+.g-pay{grid-template-columns:minmax(160px,1fr) 140px}
+.lrow input,.lrow select{padding:5px 8px;font-size:13px}
+.lrow .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow.arch .nm{color:var(--muted);text-decoration:line-through}
+.lrow.arch{background:#f5f7fa}
+.cnt{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.icons{display:flex;gap:2px;justify-content:flex-end}
+.ib{border:0;background:none;width:32px;height:30px;border-radius:7px;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:var(--bg);color:var(--ink)}
+.ib.del:hover{color:var(--neg);background:#fdecec}
+.ib svg{width:17px;height:17px}
+.ladd{display:flex;gap:8px;padding:10px 4px 2px}
+.ladd input{max-width:320px}
+.ladd select{max-width:200px}
+/* manual order: up and down buttons, also on touch */
+.ib.mv{font-size:16px;line-height:1;font-weight:600}
+.ib:disabled{opacity:.22;cursor:default;background:none}
+/* Lists: four sections that open and close */
+.lgroup{margin-bottom:12px}
+.lgh{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:14px 18px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.lgh:hover{background:#f8fafc}
+.lgroup.open>.lgh{margin-bottom:12px;background:var(--acc-soft);color:var(--acc);border-color:transparent}
+.lgb>.lsec:last-child{margin-bottom:4px}
+.lgrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 4px 3px;font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--line);background:#f8fafc}
+.lgrow .icons{text-transform:none}
+/* Mesada: Planned grouped by group or nature */
+select.gby{width:auto;border:0;background:transparent;padding:0 2px;margin-left:-2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650;cursor:pointer}
+/* Sonhos */
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.scards .card{margin:0}
+.ghead,.grow{display:grid;grid-template-columns:minmax(120px,1fr) minmax(200px,2fr) 200px 170px;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.ghead{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650;padding-top:6px;padding-bottom:6px}
+.ghead span:nth-child(3),.grow .gnum{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grow .gnum b{font-size:15px}.grow .gnum span{color:var(--muted);font-size:13px}
+.grow{cursor:pointer;font-size:14px}
+.grow:hover{background:var(--bg)}
+.grow:last-child{border-bottom:0}
+.grow.arch{cursor:default;background:#f5f7fa}.grow.arch .nm{color:var(--muted);text-decoration:line-through}
+.grow .nm{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gprog{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.gprog .dtrack{flex:1;height:14px}
+.gprog b{min-width:52px;text-align:right;font-size:15px}
+.gprog .muted{font-size:12px}
+.bandbtn{margin-left:auto;background:#fff!important;color:var(--t-sonhos)!important;border:0!important;font-weight:650}
+.bandbtn:disabled{opacity:.6}
+.ahead,.arw{display:grid;grid-template-columns:70px 110px minmax(0,1fr) minmax(0,1.4fr) 70px;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid var(--line);font-size:13px}
+.ahead{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650;padding-top:6px;padding-bottom:6px}
+.ahead span:nth-child(2),.arw .amt{text-align:right}
+.ayear{background:#eef1f5;border-bottom:1px solid #e2e7ee;padding:7px 16px;font-weight:700;font-size:14px}
+.gdone{font-size:14px}
+.arw:last-child{border-bottom:0}
+.arw .ad{color:var(--muted);white-space:nowrap}
+.arw .aw,.arw .ag{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arw .ag{color:var(--muted)}
+.arw .amt{font-size:14px}
+/* Lists: Linked, read only */
+.g-link{grid-template-columns:minmax(160px,1fr) minmax(140px,1fr) 40px}
+.lrow .lk,.icons .lk{display:grid;place-items:center;width:32px;height:30px;color:var(--muted)}
+.lk svg{width:16px;height:16px}
+.lrow .fnote{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.gempty{padding:12px 16px}
+.gsub{padding:14px 16px 4px;font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.gadd{display:flex;gap:8px;padding:12px 16px 14px}
+.gadd input{max-width:280px}
+.gdtop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.gdtop>div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.gdtop .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650}
+.gdtop b{font-size:20px;font-variant-numeric:tabular-nums}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap}
+dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);padding:20px;width:min(720px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.toast{position:fixed;z-index:60;bottom:20px;left:50%;transform:translateX(-50%);max-width:min(460px,90vw);text-align:center;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.toast{white-space:pre-line;width:max-content}.toast[data-info]{text-align:left;line-height:1.5}
+/* goal windows (Add to goal, a goal) */
+dialog.card-dlg{padding:0;border:0;background:transparent;width:min(560px,94vw);overflow:visible}
+dialog.card-dlg>.pcard{margin:0;box-shadow:0 12px 40px rgba(15,23,42,.22)}
+dialog.card-dlg .addrow{justify-content:flex-start}
+button.btn.bpos{background:var(--pos);border-color:var(--pos);color:#fff}
+button.btn.bneg{background:var(--neg);border-color:var(--neg);color:#fff}
+.gmstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.gmstat>div{background:var(--bg);border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:2px}
+.gmstat .k,.gdnum .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650}
+.gmstat b{font-size:18px;font-variant-numeric:tabular-nums}
+.gdet{display:flex;align-items:center;gap:22px;margin-bottom:16px}
+.gdonut{width:132px;height:132px;flex:none}
+.gdpct{font-size:19px;font-weight:750;fill:var(--ink);font-family:inherit}
+.gdnum{flex:1;min-width:0}
+.gprice{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;margin-bottom:10px}
+.gdpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gdpair>div{background:var(--bg);border-radius:10px;padding:9px 12px}
+.gdpair b{font-size:20px;font-variant-numeric:tabular-nums}
+.gchart{margin-bottom:16px}
+.gline{width:100%;height:150px;display:block;background:var(--bg);border-radius:10px}
+.glinex{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:4px}
+.gdebt{font-size:.58em;font-weight:600;color:var(--neg);margin-left:6px;vertical-align:.18em;opacity:.85}
+.gwarn{color:var(--warn);font-size:17px;line-height:1;font-weight:700}
+.band .gwarn{color:#fff}
+.grow.gneg,.grow.gneg .nm,.grow.gneg .gnum b,.grow.gneg .gnum span{color:var(--neg)}
+.grow.gneg{background:#fef2f2}
+.grow.gneg .gprog{color:var(--neg);font-size:13px;gap:6px}
+@media (max-width:700px){
+  /* Record: the whole form fits on one screen. Two columns: Date | Amount, Details, Type | Category,
+     Account | Reversed account, Payment | Add transaction. No hints (the computer still shows them). */
+  #recPanel .cbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:12px}
+  #recPanel .row{display:contents}
+  #recPanel .row>div{min-width:0}
+  #recPanel .row:not(.c2):not(.c12)>div{grid-column:1/-1}
+  #recPanel .row:not(.c2):not(.c12)>div:has(>.tysel){grid-column:auto}
+  #recPanel .amount{font-size:20px}
+  #recPanel .hint,#recPanel .seg,#recPanel .err:empty{display:none}
+  #recPanel .tysel{display:block}
+  #recPanel label.f{font-size:10.5px;margin-bottom:3px}
+  #recPanel input,#recPanel select{padding:8px 9px}
+  #recPanel .sgn{width:42px;font-size:22px}
+  #recPanel .pair{margin-top:6px}
+  #recPanel .f-pay{order:8}
+  #recPanel .addrow{order:9;margin:0;align-self:end}
+  #recPanel .addrow .btn{width:100%;padding:9px 10px}
+  #recPanel .err{order:10;grid-column:1/-1}
+
+  .gdet{gap:12px}.gdonut{width:92px;height:92px}.gprice{font-size:23px}.gdpair{gap:6px}.gdpair>div{padding:8px 9px}.gdpair b,.gmstat b{font-size:15px;white-space:nowrap}
+  dialog.card-dlg .cbody{padding:14px}
+
+  header{padding:8px 10px;gap:8px}
+  header h1,#fileinfo,header .spacer{display:none}
+  nav{flex:1 1 100%;justify-content:space-between;gap:2px}
+  nav button{font-size:14px;padding:7px 9px}
+  nav button.sec{display:none}
+  .more{display:inline-block;font-size:20px!important;line-height:1;padding:5px 12px!important}
+  .more.on{background:var(--acc-soft);color:var(--acc)}
+  #btnOpen,#btnSave{flex:1;padding:7px 8px;font-size:13px}
+  main{padding:12px}
+  .full{display:none}.short{display:inline}
+  /* Transactions: small, inside the screen */
+  #main .panel{padding:10px}
+  .txf{margin:-10px -10px 0;padding:8px 10px;gap:6px}
+  .txf>*{flex:1 1 45%;padding:6px 8px;font-size:12px}
+  table.txt{font-size:10.5px;table-layout:fixed;width:100%}
+  table.txt col.c-day{width:15px}table.txt col.c-amt{width:19%}table.txt col.c-typ{width:10%}table.txt col.c-cat{width:16%}
+  table.txt col.c-det{width:auto}table.txt col.c-acc{width:16%}table.txt col.c-pay{width:8%}
+  table.txt th.dayh>span{left:1px}
+  table.txt td{overflow-wrap:break-word}
+  table.txt td.num,.amt{white-space:nowrap}
+  .amt{font-size:10.5px}
+  table.txt th{font-size:9px;padding:4px 2px}
+  table.txt td:last-child,table.txt th:last-child{font-size:9.5px;padding-right:0}
+  input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;box-sizing:border-box;padding:8px 6px;font-size:13px;min-height:38px}
+  input[type=date]::-webkit-date-and-time-value{text-align:left}
+  table.txt td{padding:6px 3px;overflow-wrap:break-word}
+  table.txt th:first-child,table.txt td:first-child{padding-left:1px;padding-right:1px;text-align:center}
+  table.txt tr.msep td{text-align:left;width:auto}
+  .tfill{font-size:9px;padding:2px 6px}
+  tr.msep td{font-size:12px!important;padding:12px 3px 4px}
+  /* Planning: one month per screen */
+  .pbar .hint{display:none}
+  .pbar .yr{font-size:18px;min-width:52px}
+  .pscroll{scroll-snap-type:none;touch-action:pan-y;overflow-x:hidden}
+  .pmonths{--mw:calc(100vw - 24px);gap:12px;padding:0 0 16px}
+  .mtitle{font-size:15px;height:30px}
+  .tcards{gap:8px}
+  .tcard{padding:8px 10px;height:112px}
+  .tcard .k{font-size:9.5px}
+  .tcard .v{font-size:16px;margin:2px 0;overflow:hidden;text-overflow:ellipsis}
+  .mcol{overflow-x:clip}
+  .bandval{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .tcard .s{font-size:10px;line-height:1.3}
+  .xhead{gap:8px;margin-bottom:12px}
+  .xcard>div{padding:6px 10px;height:54px}
+  .xcard .k{font-size:9.5px}.xcard .v{font-size:16px;margin:2px 0 1px}.xcard .s{font-size:9.5px}
+  .xhead>.fold{top:7px;right:9px}
+  .xhead>.info{top:4px;right:24px}
+  .tcard.tc2 .v.sm{font-size:14px;margin:1px 0 3px}
+  /* Lists: the fixed-account selector goes under the title */
+  .lsechead{height:auto;min-height:50px;flex-wrap:wrap;padding:8px 12px;gap:6px}
+  .lsechead h3{font-size:15px}
+  .linkacc{margin-left:auto}
+  .linkacc select{min-width:0;width:150px}
+  /* Lists on the phone: name and buttons on the first line, the fields (group, nature, goal) under them */
+  .lsec>*:not(.lsechead){margin-left:10px;margin-right:10px}
+  .lhead,.lrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;padding:8px 2px}
+  .lrow>.nm{grid-row:1;grid-column:1}
+  .lrow>.icons{grid-row:1;grid-column:2;gap:0}
+  .lrow input,.lrow select{min-width:0;width:100%}
+  .lhead{padding:4px 2px}
+  .lhead>span:first-child,.lhead>span:last-child{display:none}
+  .lhead.g-loan,.lhead.g-pay{display:none}
+  .lrow.g-loan,.lrow.g-pay{padding:4px 2px}
+  .ib{width:28px}
+  .ladd{gap:6px}
+  .ladd input{flex:1 1 0;min-width:0;max-width:none!important}
+  .ladd .btn{flex:none}
+  .lgh{padding:12px 14px;font-size:15px}
+  .lgrow{padding:10px 2px 3px}
+  /* Sonhos on the phone: name and buttons on top, progress, saved and price under them */
+  .scards{gap:8px;margin-bottom:12px}
+  .scards .card{padding:10px}.scards .card .k{font-size:9.5px}.scards .card .v{font-size:16px}
+  .ghead{display:none}
+  .grow{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;padding:10px 10px}
+  .grow>.nm{grid-row:1;grid-column:1/3}
+  .grow>.icons{grid-row:1;grid-column:3;gap:0}
+  .grow>.gprog{grid-row:2;grid-column:1}
+  .grow>.gnum{grid-row:2;font-size:13px}
+  .gadd{padding:10px;gap:6px}
+  .gadd input{flex:1 1 0;min-width:0;max-width:none}
+  .gadd .btn{flex:none}
+  .grow>.gprog{grid-column:1/3}
+  .grow>.gnum{grid-row:2;grid-column:3}
+  .gprog b{min-width:0;font-size:13px}.grow .gnum b{font-size:13px}.grow .gnum span{font-size:11.5px}
+  .bandbtn{padding:5px 10px;font-size:13px}
+  .ahead{display:none}
+  .arw{grid-template-columns:48px minmax(0,1fr) auto 58px;gap:4px 8px;padding:8px 10px}
+  .ayear{padding:6px 10px;font-size:13px}
+  .arw .ad{grid-row:1/3;font-size:12px}
+  .arw .aw{grid-column:2}
+  .arw .ag{grid-column:2;grid-row:2;font-size:11.5px}
+  .arw .amt{grid-column:3;grid-row:1/3;font-size:13px}
+  .arw .icons{grid-column:4;grid-row:1/3}
+  .g-link{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px}
+  .lhead.g-link{display:none}
+  /* Accounts on the phone: the total and the two buttons share the top; the distribute rows fit the width */
+  .atop{gap:8px}
+  .abtns .btn{padding:7px 10px;font-size:13px;white-space:normal;text-align:center;max-width:150px}
+  .drw{grid-template-columns:minmax(0,1fr) auto 72px 76px;gap:6px}
+  .dmode button{padding:4px 8px}
+  .pcard{margin-bottom:12px}
+  .band{height:44px;padding:0 10px;gap:8px}
+  .band h3{font-size:15px}
+  .bandval{font-size:10px}.bandval b{font-size:13px}
+  .band input.pin{width:76px}
+  .strip{height:44px;padding:5px 10px}
+  .strip .k{font-size:9.5px}.strip .v{font-size:14px}.strip .sub{font-size:10px}
+  .colh,.prw{grid-template-columns:minmax(0,1fr) 84px 84px;padding:0 10px;gap:6px}
+  .prw{height:34px;font-size:12px}
+  .prw.grp{height:22px;font-size:9.5px}
+  .pcard.inc .colh,.pcard.inc .prw{grid-template-columns:minmax(0,1fr) 84px}
+  input.pin{font-size:12px;padding:3px 6px}
+  /* Dashboard */
+  .dbig{gap:10px;margin-bottom:12px}
+  .dcharts{gap:12px;margin-bottom:12px}
+  .dtopx{padding:9px 10px 10px}.dtopx .k{font-size:9.5px}.dtopx .v b{font-size:20px}
+  .dmeter span{font-size:10.5px}
+  .dby{font-size:12px;flex:1}.dby select{flex:1;min-width:0;padding:6px 8px;font-size:13px}
+  .bigcard{padding:12px}
+  .bigcard .k{font-size:10px}.bigcard .v{font-size:22px;margin:4px 0 2px}.bigcard .s{font-size:10px}
+  .dcharts .band{height:auto;min-height:44px;flex-wrap:wrap;padding:8px 10px}
+  .dcharts .band h3{font-size:14px;flex:1 1 100%}
+  .tgl{margin-left:10px;font-size:11px}
+  .tgl:first-of-type{margin-left:auto}
+  .chnote{font-size:10.5px}
+  .dleg{font-size:11px;gap:10px;flex-wrap:wrap}
+  .dtip{width:160px}
+  .dsum{font-size:11.5px;gap:10px;padding:8px 10px}
+  .dsum b{font-size:13px}.dsum .big b{font-size:17px}
+  /* phone: no room for the bar, the numbers matter more */
+  .dhead,.drow{grid-template-columns:minmax(50px,1fr) 38px 0 64px 100px;gap:5px;padding:0 10px}
+  .dhead.sv,.drow.sv{grid-template-columns:minmax(60px,1fr) 40px 44px 96px}
+  .dhead{font-size:9px}
+  .drow{font-size:11.5px}
+  .drow .dv b{font-size:12px}.drow .ds{font-size:9.5px;white-space:nowrap}
+  .dgrid{gap:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mealheiro</h1>
+  <nav id="tabs">
+    <button data-tab="record" class="on">Record</button>
+    <button data-tab="transactions" class="sec">Transactions</button>
+    <button data-tab="summary">Dashboard</button>
+    <button data-tab="planning">Mesada</button>
+    <button data-tab="sonhos" class="sec">Sonhos</button>
+    <button data-tab="accounts" class="sec">Accounts</button>
+    <button data-tab="lists" class="sec">Lists</button>
+    <button id="moreBtn" class="more" aria-label="More tabs" title="More">≣</button>
+  </nav>
+  <div id="moreMenu" class="moremenu" hidden>
+    <button data-tab="transactions">Transactions</button>
+    <button data-tab="sonhos">Sonhos</button>
+    <button data-tab="accounts">Accounts</button>
+    <button data-tab="lists">Lists</button>
+  </div>
+  <span class="spacer"></span>
+  <span class="file" id="fileinfo">No file open</span>
+  <button class="btn" id="btnOpen">Open file</button>
+  <button class="btn primary" id="btnSave" disabled>Save</button>
+  <input type="file" id="fileInput" accept=".json,application/json" hidden>
+</header>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const SCHEMA = 10;
+/* ---------- state ---------- */
+let DB = null, fileHandle = null, fileName = "financas.json", dirty = false, tab = "record";
+const ui = {filters:{month:"",type:"",category:"",account:"",q:""}, summaryMonth:"", lastAccount:null};
+
+const ICON = {
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  archive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>',
+  unarchive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="m9 15 3-3 3 3"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur = n => (n<0?"−":"") + Math.abs(n).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
+const signed = n => (n>0?"+":"") + eur(n);
+const cls = n => n<0?"neg":n>0?"pos":"";
+const r2 = n => Math.round(n*100)/100;
+const today = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const byId = (arr, id) => arr.find(x => x.id === id);
+// the Sonhos type is shown with the name of its account (it follows a rename)
+const typeName = id => { const t = byId(DB.types,id); if (!t) return "—"; return t.kind==="sonhos" && t.account && byId(DB.accounts,t.account) ? accName(t.account) : t.name; };
+const catLabel = c => c.name;
+const catName = id => { const c = byId(DB.categories,id); return c ? catLabel(c) : ""; };
+const kindType = k => DB.types.find(t=>t.kind===k)?.id;
+const accName = id => byId(DB.accounts,id)?.name ?? "";
+const payName = id => byId(DB.paymentMethods,id)?.name ?? "";
+const typeColor = id => `var(--t-${String(id).replace(/^type_/,"")}, var(--muted))`;
+const typeByName = n => DB.types.find(t => t.name === n)?.id;
+const kindOf = id => byId(DB.types,id)?.kind;
+const linkedAcc = typeId => byId(DB.types,typeId)?.account || null;
+// Mesada: the account every expense is paid from; Inbox: where all income lands
+const mesadaAcc = () => DB.types.find(t=>t.id==="type_expense-recurring")?.account || DB.types.find(t=>t.kind==="expense" && t.account)?.account || null;
+const inboxAcc = () => DB.types.find(t=>t.kind==="income")?.account || null;
+// money that came into an account through income, transfers or loans (expense refunds stay with their category)
+const IN_KINDS = new Set(["income","transfer","loan"]);
+const inflow = (t, acc) => !t.pending && IN_KINDS.has(kindOf(t.type)) ? (t.account===acc && t.amount>0 ? t.amount : 0) + (t.reversedAccount===acc && t.amount<0 ? -t.amount : 0) : 0;
+const TYPE_INFO = {
+  "type_expense-recurring":"Plan how much you can spend in each category this month.",
+  "type_expense-occasional":"One amount for the month, to spend as you like on these categories.",
+  "type_saving":"Put money aside every month for an expense you know is coming."
+};
+const info = id => TYPE_INFO[id] ? `<span class="info" role="button" tabindex="0" title="${esc(TYPE_INFO[id])}" data-info="${esc(TYPE_INFO[id])}">ⓘ</span>` : "";
+// Planning: one ⓘ per block, explaining that block's numbers
+const PLAN_INFO = {
+  "income": "Expected = how much you think each source will bring in this month, and their total.\nIt is only an estimate: it does not change the expense plan.",
+  "expenses": "Total to allocate = what was spent this month + what is still in Mesada.\nLeft to allocate = Total to allocate − Total allocated.\nTotal allocated = Planned + Flexible + Sinking funds.\nAvailable = Total allocated − spent.",
+  "type_expense-recurring": TYPE_INFO["type_expense-recurring"] + "\nIn categories = the sum of the category plans.\nStill to distribute = section amount − In categories.\nAvailable, per category = planned − spent.",
+  "type_expense-occasional": TYPE_INFO["type_expense-occasional"] + "\nIn categories = what is planned for specific categories.\nFree pool available = section amount − In categories − what categories without a plan spent − what planned categories spent over their plan.\nSpent, per category = what was spent this month, net of refunds (red when it passes the plan).",
+  "type_saving": TYPE_INFO["type_saving"] + "\nIn goals = allocated this month.\nNot assigned to a goal = section amount − In goals.\nAccumulated = what is in each pot: starting balance + allocations − what was spent from it."
+};
+const infoIcon = text => `<span class="info" role="button" tabindex="0" title="${esc(text)}" data-info="${esc(text)}">ⓘ</span>`;
+const pinfo = k => PLAN_INFO[k] ? infoIcon(PLAN_INFO[k]) : "";
+const TYPE_SHORT = {"type_income":"Inc","type_expense-recurring":"Plan","type_expense-occasional":"Flex","type_saving":"Sink","type_loan":"Loan","type_transfer":"Trf","type_sonhos":"Son"};
+const amountInput = n => n==null ? "" : (n>0?"+":"") + n.toFixed(2);
+function details(t){
+  let s = [t.what, t.who].filter(Boolean).join(" - ");   // no leading " - " when What is empty
+  if (t.merchant) s += (s ? " " : "") + "(" + t.merchant + ")";
+  return s.trim();
+}
+function parseAmount(str){
+  const s = String(str).trim().replace(/\s/g,"").replace("−","-").replace(",",".");
+  if (!/^[+-]?\d+(\.\d{1,2})?$/.test(s)) return null;
+  return r2(parseFloat(s));
+}
+function newId(prefix, name){
+  const base = prefix + "_" + String(name).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const all = new Set([...DB.categories,...DB.accounts,...DB.paymentMethods,...DB.natures].map(x=>x.id));
+  let id = base, i = 2; while (all.has(id)) id = base + "-" + i++;
+  return id;
+}
+function nextTxId(){
+  const n = DB.transactions.reduce((m,t)=>Math.max(m, parseInt(String(t.id).replace(/\D/g,""))||0), 0) + 1;
+  return "tx_" + String(n).padStart(5,"0");
+}
+function toast(msg, ms=2000){ const t=$("#toast"); delete t.dataset.info; t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),ms); }
+function setDirty(v){ dirty=v; renderHeader(); }
+function months(){ return [...new Set(DB.transactions.map(t=>t.date.slice(0,7)))].sort().reverse(); }
+function monthLabel(m){ const [y,mm]=m.split("-"); return new Date(+y,+mm-1,1).toLocaleDateString("en-GB",{month:"long",year:"numeric"}); }
+const sortTx = (a,b) => a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1);
+
+/* ---------- file ---------- */
+function upgrade(d){
+  if (d.schema === 8){
+    // v5: a Sonhos type (always paid from the Sonhos account, its categories are the goals), goal moves,
+    // a manual order and the Planned grouping choice of the Mesada tab
+    const acc = id => d.accounts.find(a=>a.id===id);
+    let son = acc("acc_sonhos") || d.accounts.find(a=>a.name.toLowerCase()==="sonhos");
+    if (!son){ let id = "acc_sonhos", i = 2; while (acc(id)) id = "acc_sonhos-" + i++; son = {id, name:"Sonhos", group:null, archived:false}; d.accounts.push(son); }
+    if (!d.types.some(t=>t.kind==="sonhos")){
+      const i = d.types.findIndex(t=>t.kind==="saving");
+      d.types.splice(i>=0 ? i+1 : d.types.length, 0, {id:"type_sonhos", name:"Sonhos", kind:"sonhos", account:son.id});
+    }
+    // the order of the lists is the manual order. It starts as Mesada shows it today: categories and
+    // expense groups in alphabetical order; account groups as the Accounts tab shows them (first appearance)
+    d.categories.sort((a,b)=>a.name.localeCompare(b.name,"pt"));
+    const kind = id => d.types.find(t=>t.id===id)?.kind;
+    d.groupOrder = [...new Set(d.categories.filter(c=>kind(c.type)==="expense").map(c=>c.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+    d.accountGroupOrder = [...new Set(d.accounts.map(a=>a.group).filter(Boolean))];
+    d.goalMoves = d.goalMoves || [];
+    d.prefs = Object.assign({planGroupBy:"group"}, d.prefs || {});
+    d.schema = 9; d._upgraded = true;
+  }
+  if (d.schema === 9){
+    // fixed links: each function always uses the same account, and those accounts are never archived or deleted.
+    // Arcade is linked too (protected, no tab yet). Once: the Sinking funds account moves to the Manage group.
+    const acc = id => d.accounts.find(a=>a.id===id);
+    let arc = acc("acc_arcade") || d.accounts.find(a=>a.name.toLowerCase()==="arcade");
+    if (!arc){ let id = "acc_arcade", i = 2; while (acc(id)) id = "acc_arcade-" + i++; arc = {id, name:"Arcade", group:null, archived:false}; d.accounts.push(arc); }
+    d.links = Object.assign({}, d.links || {}, {arcade: arc.id});
+    const sink = acc(d.types.find(t=>t.kind==="saving")?.account);
+    if (sink) sink.group = "Manage";
+    const linked = [arc.id, ...d.types.filter(t=>["income","expense","saving","sonhos"].includes(t.kind)).map(t=>t.account)];
+    d.accounts.forEach(a => { if (linked.includes(a.id)) a.archived = false; });
+    d.schema = 10; d._upgraded = true;
+  }
+  // plan values of categories that no longer exist
+  const ids = new Set(d.categories.map(c=>c.id)), tids = new Set(d.types.map(t=>t.id)); let orphans = 0;
+  Object.entries(d.plans||{}).forEach(([mo,pl]) => {
+    Object.keys(pl.categories||{}).forEach(k => { if (!ids.has(k)){ delete pl.categories[k]; orphans++; } });
+    Object.keys(pl.sections||{}).forEach(k => { if (!tids.has(k)){ delete pl.sections[k]; orphans++; } });
+    if (!Object.keys(pl.categories||{}).length && !Object.keys(pl.sections||{}).length) delete d.plans[mo];
+  });
+  if (orphans){ d._upgraded = true; d._orphans = orphans; }
+  return d;
+}
+function validate(d){
+  d = upgrade(d);
+  if (typeof d.schema !== "number") throw new Error("This is not a Mealheiro data file: it has no schema number.");
+  if (d.schema > SCHEMA) throw new Error(`This file uses schema ${d.schema}, from a newer version of Mealheiro. This version opens schemas 8 to ${SCHEMA}: open it with the newer version.`);
+  if (d.schema !== SCHEMA) throw new Error(`This file uses schema ${d.schema}, from an old version of Mealheiro that this version can no longer convert. It opens schemas 8 to ${SCHEMA}.`);
+  for (const k of ["types","natures","categories","accounts","paymentMethods","transactions","adjustments"])
+    if (!Array.isArray(d[k])) throw new Error(`Missing list "${k}" in the file.`);
+  if (typeof d.plans!=="object" || Array.isArray(d.plans)) throw new Error("Missing \"plans\" in the file.");
+  if (!d.reality || !Array.isArray(d.reality.places)) throw new Error("Missing \"reality\" in the file.");
+  for (const k of ["goalMoves","groupOrder","accountGroupOrder"]) if (!Array.isArray(d[k])) d[k] = [];
+  if (!d.prefs || typeof d.prefs!=="object") d.prefs = {planGroupBy:"group"};
+  if (!d.links || typeof d.links!=="object") d.links = {};
+  return d;
+}
+async function openFile(){
+  if (dirty && !confirm("You have unsaved changes. Open another file anyway?")) return;
+  if (window.showOpenFilePicker){
+    try{
+      const [h] = await showOpenFilePicker({types:[{description:"JSON",accept:{"application/json":[".json"]}}]});
+      const f = await h.getFile(); load(JSON.parse(await f.text()), f.name, h);
+    }catch(e){ if (e.name!=="AbortError") alert("Could not open: " + e.message); }
+  } else $("#fileInput").click();
+}
+$("#fileInput").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try{ load(JSON.parse(await f.text()), f.name, null); }catch(err){ alert("Could not open: " + err.message); }
+  e.target.value = "";
+});
+function load(d, name, handle){
+  DB = validate(d); fileName = name; fileHandle = handle; dirty = !!DB._upgraded; delete DB._upgraded;
+  const orph = DB._orphans; delete DB._orphans;
+  if (orph) setTimeout(()=>toast(`Removed ${orph} plan value(s) of deleted categories`), 300);
+  ui.lastAccount = [...DB.transactions].sort(sortTx)[0]?.account ?? DB.accounts[0]?.id;
+  ui.summaryMonth = months()[0] || today().slice(0,7);
+  render();
+}
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints > 1);
+async function saveFile(){
+  if (!DB) return;
+  const text = JSON.stringify(DB, null, 2);
+  try{
+    if (fileHandle){
+      const w = await fileHandle.createWritable(); await w.write(text); await w.close();
+      setDirty(false); toast("Saved to " + fileName); return;
+    }
+    if (IS_IOS){
+      // iPhone/iPad: viewer apps often ignore downloads. Use the share sheet ("Save to Files"); if there is none, show the text to copy.
+      const file = new File([text], fileName, {type:"application/json"});
+      if (navigator.canShare && navigator.canShare({files:[file]})){
+        try{ await navigator.share({files:[file]}); setDirty(false); toast("Pick “Save to Files” and replace the original"); return; }
+        catch(e){ if (e.name==="AbortError") return; }
+      }
+      copyDialog(text); return;
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text],{type:"application/json"}));
+    a.download = fileName; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+    setDirty(false); toast("Downloaded " + fileName + " — replace the original with it");
+  }catch(e){ alert("Could not save: " + e.message); }
+}
+// last resort: the whole file as text, to copy and paste over the original in any text editor
+function copyDialog(text){
+  const d = $("#dlg");
+  d.innerHTML = `<h3>Save by copying</h3>
+    <p class="hint" style="font-size:13px;margin-top:0">This app can't create files here. Copy the text below, open <b>${esc(fileName)}</b> in a text editor, select everything, and paste over it.</p>
+    <textarea id="cpTxt" readonly style="width:100%;height:220px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn" id="cpClose">Close</button><button class="btn primary" id="cpCopy">Copy all</button></div>`;
+  $("#cpTxt").value = text;
+  $("#cpClose").onclick = () => d.close();
+  $("#cpCopy").onclick = async () => {
+    let ok = false;
+    try{ await navigator.clipboard.writeText(text); ok = true; }catch(e){}
+    if (!ok){ const t=$("#cpTxt"); t.focus(); t.select(); t.setSelectionRange(0, text.length); try{ ok = document.execCommand("copy"); }catch(e){} }
+    if (ok){ setDirty(false); toast("Copied — paste it over " + fileName); } else toast("Select the text and copy it by hand");
+  };
+  d.showModal();
+}
+$("#btnOpen").onclick = openFile;
+$("#btnSave").onclick = saveFile;
+window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue=""; } });
+document.addEventListener("keydown", e => { if ((e.ctrlKey||e.metaKey) && e.key==="s"){ e.preventDefault(); saveFile(); } });
+
+/* ---------- render ---------- */
+$("#tabs").addEventListener("click", e => { const b=e.target.closest("button[data-tab]"); if(b){ tab=b.dataset.tab; render(); } });
+$("#moreBtn").addEventListener("click", e => { e.stopPropagation(); $("#moreMenu").hidden = !$("#moreMenu").hidden; });
+$("#moreMenu").addEventListener("click", e => { const b=e.target.closest("button[data-tab]"); if(b){ tab=b.dataset.tab; $("#moreMenu").hidden=true; render(); } });
+document.addEventListener("click", e => { if (!e.target.closest("#moreMenu")) $("#moreMenu").hidden = true; });
+// ⓘ: hover shows the title; a tap or Enter shows the sentence (iPhone has no hover)
+document.addEventListener("click", e => { const i = e.target.closest(".info"), tt = $("#toast");
+  if (i){ e.preventDefault(); e.stopPropagation(); toast(i.dataset.info, Math.max(4000, i.dataset.info.length*45)); tt.dataset.info = "1"; }
+  else if (tt.dataset.info){ tt.classList.remove("show"); delete tt.dataset.info; } }, true);
+document.addEventListener("keydown", e => { const i = e.target.closest?.(".info"); if (i && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); toast(i.dataset.info, 4000); } });
+function renderHeader(){
+  document.querySelectorAll("#tabs button[data-tab], #moreMenu button").forEach(b => b.classList.toggle("on", b.dataset.tab===tab));
+  $("#moreBtn").classList.toggle("on", ["transactions","sonhos","accounts","lists"].includes(tab));
+  // the Mesada and Sonhos tabs carry the name of their linked account
+  if (DB){ const nm = {planning: accName(mesadaAcc()) || "Mesada", sonhos: accName(sonhosType()?.account) || "Sonhos"};
+    document.querySelectorAll("#tabs button[data-tab], #moreMenu button[data-tab]").forEach(b => { if (nm[b.dataset.tab]) b.textContent = nm[b.dataset.tab]; }); }
+  const fi = $("#fileinfo");
+  if (!DB) fi.textContent = "No file open";
+  else fi.innerHTML = esc(fileName) + " · " + DB.transactions.length + " transactions" + (dirty ? ' · <span class="dirty">unsaved</span>' : "");
+  $("#btnSave").disabled = !DB || !dirty;
+  $("#btnSave").textContent = fileHandle || !DB ? "Save" : IS_IOS ? "Save" : "Save (download)";
+}
+function render(){
+  renderHeader();
+  const m = $("#main");
+  m.classList.toggle("wide", tab==="planning");
+  document.documentElement.classList.toggle("lock", tab==="planning");
+  if (tab==="planning") window.scrollTo(0,0);
+  if (!DB){
+    m.innerHTML = `<div class="panel empty"><h2>Open your data file</h2>
+      <p>The app reads and writes a single <b>.json</b> file on your computer. Nothing leaves it.</p>
+      <button class="btn primary" onclick="openFile()">Open file</button>
+      <p class="hint">${window.showOpenFilePicker ? "This browser saves straight into the file." : "In this browser, Save downloads a new copy that you put in place of the original. Chrome or Edge save straight into the file."}</p></div>`;
+    return;
+  }
+  ({record:renderRecord, transactions:renderTransactions, planning:renderPlanning, sonhos:renderSonhos, accounts:renderAccounts, summary:renderSummary, lists:renderLists})[tab](m);
+}
+
+/* ---------- transaction form (record and edit) ---------- */
+function txForm(t, prefix){
+  const p = id => prefix + id;
+  const opts = (arr, sel, empty) => (empty!==undefined?`<option value="">${esc(empty)}</option>`:"") + arr.map(x=>`<option value="${esc(x.id)}"${x.id===sel?" selected":""}>${esc(x.name)}</option>`).join("");
+  const accs = DB.accounts.filter(a=>!a.archived || a.id===t.account || a.id===t.reversedAccount);
+  const pays = DB.paymentMethods.filter(x=>!x.archived || x.id===t.payment);
+  return `
+  <div class="row c12">
+    <div><label class="f req">Date</label><input type="date" id="${p("date")}" value="${esc(t.date)}"></div>
+    <div><label class="f req">Amount</label><div class="amtwrap"><button type="button" class="sgn ${t.amount!=null && t.amount<0?"minus":"plus"}" id="${p("sgn")}" title="Switch sign">${t.amount!=null && t.amount<0?"−":"+"}</button><input class="amount" id="${p("amount")}" inputmode="decimal" placeholder="1.00" value="${t.amount==null?"":esc(Math.abs(t.amount).toFixed(2))}" autocomplete="off"></div>
+      <div class="hint"><b>−</b> leaves the account, <b>+</b> comes in.</div></div>
+  </div>
+  <div class="row"><div><label class="f">Details</label>
+    <input id="${p("what")}" list="dl-what" value="${esc(t.what)}" placeholder="What, e.g. Apples" aria-label="What" autocomplete="off">
+    <div class="pair">
+      <input id="${p("who")}" list="dl-who" value="${esc(t.who)}" placeholder="Who, e.g. Mom" aria-label="Who" autocomplete="off">
+      <input id="${p("merchant")}" list="dl-merchant" value="${esc(t.merchant)}" placeholder="Merchant, e.g. Continente" aria-label="Merchant" autocomplete="off">
+    </div></div></div>
+  <div class="row"><div><label class="f req">Type</label><div class="seg" id="${p("type")}">
+    ${DB.types.map(ty=>`<button type="button" data-id="${esc(ty.id)}" class="${ty.id===t.type?"on":""}" style="${ty.id===t.type?`background:${typeColor(ty.id)}`:""}">${esc(typeName(ty.id))}</button>`).join("")}
+  </div><select class="tysel" id="${p("tysel")}" aria-label="Type">${DB.types.map(ty=>`<option value="${esc(ty.id)}"${ty.id===t.type?" selected":""}>${esc(typeName(ty.id))}</option>`).join("")}</select></div></div>
+  <div class="row c2">
+    <div><label class="f">Category</label><select id="${p("category")}"></select></div>
+    <div class="f-pay"><label class="f">Payment</label><select id="${p("payment")}">${opts(pays,t.payment,"—")}</select></div>
+  </div>
+  <div class="row c2">
+    <div><label class="f req">Account</label><select id="${p("account")}">${opts(DB.accounts.filter(a=>!a.archived || a.id===t.account || a.id===t.reversedAccount || DB.types.some(ty=>ty.account===a.id)),t.account)}</select><div class="hint" id="${p("acchint")}"></div></div>
+    <div><label class="f${kindOf(t.type)==="transfer"?" req":""}" id="${p("revlabel")}">Reversed account</label><select id="${p("reversedAccount")}">${opts(accs,t.reversedAccount,"—")}</select>
+      <div class="hint">Gets the amount with the opposite sign (e.g. transfers).</div></div>
+  </div>
+  <div class="err" id="${p("err")}"></div>`;
+}
+function datalists(){
+  const uniq = k => [...new Set(DB.transactions.map(t=>t[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+  return ["what","who","merchant"].map(k=>`<datalist id="dl-${k}">${uniq(k).map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`).join("");
+}
+function wireForm(prefix, state){
+  const g = id => document.getElementById(prefix+id);
+  const touched = new Set();
+  const fillCats = () => {
+    const cats = DB.categories.filter(c => c.type===state.type && (!c.archived || c.id===state.category));
+    const isSon = kindOf(state.type)==="sonhos";   // Sonhos: the goal is optional, without one the money comes from Free
+    g("category").innerHTML = (isSon ? `<option value="">— no goal (Free) —</option>` : cats.length ? `<option value="">— choose —</option>` : `<option value="">— no categories —</option>`) +
+      cats.map(c=>`<option value="${esc(c.id)}"${c.id===state.category?" selected":""}>${esc(catLabel(c))}${c.archived?" (archived)":""}</option>`).join("");
+    if (!cats.some(c=>c.id===state.category)) state.category = null;
+  };
+  const setSign = sg => { const b = g("sgn"); b.textContent = sg==="-" ? "−" : "+"; b.classList.toggle("minus", sg==="-"); b.classList.toggle("plus", sg!=="-"); };
+  const amountVal = () => { const v = parseAmount(g("amount").value); if (v==null) return null; return g("sgn").classList.contains("minus") ? -Math.abs(v) : Math.abs(v); };
+  g("sgn").addEventListener("click", () => { setSign(g("sgn").classList.contains("minus") ? "+" : "-"); prev(); g("amount").focus(); });
+  g("amount").addEventListener("input", () => { const el = g("amount"), m = el.value.match(/^\s*([+\-−])/);
+    if (m){ setSign(m[1]==="+" ? "+" : "-"); el.value = el.value.replace(/^\s*[+\-−]\s*/, ""); } });
+  const prev = () => {
+    const a = amountVal();
+    g("amount").classList.toggle("neg", a!=null && a<0);
+    g("amount").classList.toggle("pos", a!=null && a>0);
+  };
+  const origAcc = g("account").value;
+  const lockAcc = () => {
+    const la = linkedAcc(state.type), sel = g("account");
+    // no exceptions: a type with a fixed account always uses it, old records included
+    const verb = kindOf(state.type)==="income" ? "always goes into" : "always comes out of";
+    if (la){ sel.value = la; sel.disabled = true;
+      g("acchint").innerHTML = `${esc(typeName(state.type))} ${verb} <b>${esc(accName(la))}</b>.` + (origAcc && origAcc!==la && !state.suggest ? ` <span style="color:var(--warn)">This transaction was in ${esc(accName(origAcc))}; saving moves it.</span>` : "");
+    } else { if (sel.disabled){ sel.disabled=false; sel.value = state.suggest ? (ui.lastAccount||sel.value) : origAcc; } g("acchint").textContent = ""; }
+  };
+  const setType = id => {
+    state.type = id;
+    g("type").querySelectorAll("button").forEach(b=>{ const on=b.dataset.id===id; b.classList.toggle("on",on); b.style.background = on?typeColor(id):""; });
+    const ts = g("tysel"); ts.value = id; ts.style.background = typeColor(id);
+    fillCats(); lockAcc();
+    g("revlabel").classList.toggle("req", kindOf(id)==="transfer");   // a transfer needs both accounts
+  };
+  g("type").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ touched.add("type"); setType(b.dataset.id); } });
+  g("tysel").addEventListener("change", e => { touched.add("type"); setType(e.target.value); });
+  g("tysel").style.background = typeColor(state.type);
+  ["what","who","merchant","amount"].forEach(k => g(k).addEventListener("input", prev));
+  ["category","payment","account","reversedAccount","merchant"].forEach(k => g(k).addEventListener("change", ()=>touched.add(k)));
+  g("category").addEventListener("change", e => state.category = e.target.value || null);
+  // smart fill: same "What" as an earlier transaction fills the untouched fields
+  g("what").addEventListener("change", () => {
+    if (!state.suggest) return;
+    const w = g("what").value.trim().toLowerCase(); if (!w) return;
+    const m = [...DB.transactions].filter(t=>t.what.toLowerCase()===w).sort(sortTx)[0];
+    if (!m) return;
+    if (!touched.has("type")) setType(m.type);
+    if (!touched.has("category") && m.category){ state.category=m.category; fillCats(); }
+    if (!touched.has("account") && m.account && !linkedAcc(state.type)) g("account").value = m.account;
+    if (!touched.has("payment") && m.payment) g("payment").value = m.payment;
+    if (!touched.has("merchant") && !g("merchant").value && m.merchant) g("merchant").value = m.merchant;
+    prev();
+    g("err").innerHTML = `<span class="ok">Filled from the last “${esc(m.what)}” (${esc(m.date)}). Check before adding.</span>`;
+  });
+  fillCats(); prev(); lockAcc();
+  return function read(){
+    const amount = amountVal();
+    const t = {
+      date: g("date").value, amount,
+      what: g("what").value.trim(), who: g("who").value.trim(), merchant: g("merchant").value.trim(),
+      type: state.type, category: g("category").value || null,
+      account: g("account").value || null, reversedAccount: g("reversedAccount").value || null,
+      payment: g("payment").value || null
+    };
+    const errs = [];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date)) errs.push("date");
+    if (amount==null || amount===0) errs.push("amount (a number with a sign, up to 2 decimals)");
+    if (!t.type) errs.push("type");
+    if (!t.account) errs.push("account");
+    if (kindOf(t.type)==="transfer" && !t.reversedAccount) errs.push("reversed account (a transfer moves money between two accounts)");
+    if (t.reversedAccount && t.reversedAccount===t.account) errs.push("reversed account is the same as the account");
+    if (/[()]/.test(t.what+t.who+t.merchant)) errs.push("no brackets in the fields (the merchant has its own field)");
+    g("err").textContent = errs.length ? "Missing or wrong: " + errs.join(", ") + "." : "";
+    return errs.length ? null : t;
+  };
+}
+
+/* ---------- Record ---------- */
+function renderRecord(m){
+  const draft = {date:today(), amount:null, what:"", who:"", merchant:"", type:DB.types.find(t=>t.kind==="expense")?.id || DB.types[0]?.id, category:null, account:ui.lastAccount, reversedAccount:null, payment:null};
+  const recent = [...DB.transactions].sort(sortTx).slice(0,8);
+  const pend = DB.transactions.filter(t=>t.pending).sort((a,b)=>a.date<b.date?-1:1);
+  const txRow = (t, sub) => `<tr class="click" data-id="${esc(t.id)}"><td class="muted" style="white-space:nowrap">${esc(t.date.slice(5))}</td><td><span class="dot" style="background:${typeColor(t.type)}"></span>${esc(details(t)) || `<span class="muted">${esc(catName(t.category) || typeName(t.type))}</span>`}<div class="muted" style="font-size:12px;margin-left:14px">${sub}</div></td><td class="num ${cls(t.amount)}"><b>${signed(t.amount)}</b></td></tr>`;
+  m.innerHTML = `${datalists()}<div class="grid2">
+    <section class="pcard rcard" id="recPanel" style="--c:var(--acc)"><div class="band"><h3>New transaction</h3><span class="bandval" style="font-weight:500">${esc(monthLabel(today().slice(0,7)))}</span></div>
+      <div class="cbody">${txForm(draft,"n-")}
+      <div class="addrow"><button class="btn primary big" id="btnAdd">Add transaction</button><span class="hint">Enter adds too. Then <b>Save</b> writes to the file.</span></div></div></section>
+    <div>
+      <section class="pcard rcard" style="--c:#334155"><div class="band"><h3>Latest transactions</h3></div>
+        <div class="cbody tight">
+        ${pend.length ? `<div class="pendmini"><div class="ph"><b>Pending (${pend.length})</b><span>choose where the money comes from</span></div><table><tbody>${pend.map(t=>txRow(t, `? → ${esc(accName(t.account))}`)).join("")}</tbody></table></div>` : ""}
+        <table><tbody>${recent.map(t=>txRow(t, `${esc(catName(t.category)||typeName(t.type))} · ${esc(accName(t.account))}${t.reversedAccount?` → ${esc(accName(t.reversedAccount))}`:""}`)).join("")}</tbody></table></div></section>
+    </div></div>`;
+  const read = wireForm("n-", {type:draft.type, category:null, suggest:true});
+  const add = () => {
+    const t = read(); if (!t) return;
+    t.id = nextTxId();
+    if (!withSonhosCheck(() => DB.transactions.push(t), () => DB.transactions.pop())) return;
+    if (!linkedAcc(t.type)) ui.lastAccount = t.account;
+    setDirty(true); toast("Added: " + (details(t) || signed(t.amount))); render();
+    setTimeout(()=>$("#n-amount")?.focus(),0);
+  };
+  $("#btnAdd").onclick = add;
+  $("#recPanel").querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{ if(e.key==="Enter" && !e.isComposing){ e.preventDefault(); add(); }}));
+  m.querySelectorAll("tr.click").forEach(r=>r.onclick=()=>editTx(r.dataset.id));
+  $("#n-amount").focus();
+}
+
+/* ---------- edit ---------- */
+function editTx(id){
+  const t = byId(DB.transactions,id); if (!t) return;
+  const d = $("#dlg");
+  d.innerHTML = `${datalists()}<h3>Edit transaction <span class="muted">${esc(t.id)}</span></h3>${t.pending?`<p class="pendnote">Created in ${esc(accName(mesadaAcc())||"Mesada")} (sinking fund of ${esc(monthLabel(t.planLink?.month||t.date.slice(0,7)))}). Choose the <b>reversed account</b>: where the money comes from. The amount follows the plan.</p>`:t.planLink?`<p class="hint" style="font-size:13px">Created in ${esc(accName(mesadaAcc())||"Mesada")} (sinking fund of ${esc(monthLabel(t.planLink.month))}). The amount follows the plan.</p>`:""}${txForm(t,"e-")}
+    <div style="display:flex;gap:8px;justify-content:space-between;margin-top:6px">
+      <button class="btn" id="eDel" style="color:var(--neg)">Delete</button>
+      <span><button class="btn" id="eCancel">Cancel</button> <button class="btn primary" id="eOk">Save change</button></span></div>`;
+  const read = wireForm("e-", {type:t.type, category:t.category, suggest:false});
+  $("#eCancel").onclick = ()=>d.close();
+  const old = {...t}, undo = () => { Object.keys(t).forEach(k=>delete t[k]); Object.assign(t, old); };
+  $("#eOk").onclick = ()=>{ const n=read(); if(!n) return;
+    if (!withSonhosCheck(() => Object.assign(t,n), undo)) return;
+    if (t.pending && t.reversedAccount) delete t.pending; setDirty(true); d.close(); render(); toast("Changed"); };
+  $("#eDel").onclick = ()=>{ if(!confirm("Delete this transaction?\n\n"+details(t)+"  "+signed(t.amount))) return;
+    const i = DB.transactions.indexOf(t);
+    if (!withSonhosCheck(() => DB.transactions.splice(i,1), () => DB.transactions.splice(i,0,t))) return;
+    setDirty(true); d.close(); render(); toast("Deleted"); };
+  d.showModal();
+}
+
+/* ---------- Transactions ---------- */
+function renderTransactions(m){
+  const f = ui.filters;
+  const opt = (arr,sel,all) => `<option value="">${all}</option>` + arr.map(x=>`<option value="${esc(x.id)}"${x.id===sel?" selected":""}>${esc(x.name)}</option>`).join("");
+  const catsForType = f.type ? DB.categories.filter(c=>c.type===f.type) : DB.categories;
+  m.innerHTML = `<div class="panel">
+    <div class="filters txf">
+      <select id="fMonth"><option value="">All months</option>${months().map(x=>`<option value="${x}"${x===f.month?" selected":""}>${esc(monthLabel(x))}</option>`).join("")}</select>
+      <select id="fType">${opt(DB.types.map(t=>({id:t.id, name:typeName(t.id)})),f.type,"All types")}</select>
+      <select id="fCat">${opt(catsForType,f.category,"All categories")}</select>
+      <select id="fAcc">${opt(DB.accounts,f.account,"All accounts")}</select>
+      <input id="fQ" placeholder="Search details…" value="${esc(f.q)}">
+    </div><div id="mvTable"></div></div>`;
+  const draw = () => {
+    const q = f.q.toLowerCase();
+    const rows = DB.transactions.filter(t =>
+      (!f.month || t.date.startsWith(f.month)) && (!f.type || t.type===f.type) && (!f.category || t.category===f.category) &&
+      (!f.account || t.account===f.account || t.reversedAccount===f.account) && (!q || details(t).toLowerCase().includes(q))
+    ).sort(sortTx);
+    const sum = r2(rows.reduce((s,t)=>s+t.amount,0));
+    $("#mvTable").innerHTML = `<table class="txt"><colgroup><col class="c-day"><col class="c-amt"><col class="c-typ"><col class="c-cat"><col class="c-det"><col class="c-acc"><col class="c-pay"></colgroup><thead><tr><th class="dayh"><span>Day</span></th><th class="num">Amount</th><th>Type</th><th>Category</th><th>Details</th><th>Account</th><th><span class="full">Payment</span><span class="short">Pay</span></th></tr></thead><tbody>
+      ${rows.map((t,i)=>(i===0 || rows[i-1].date.slice(0,7)!==t.date.slice(0,7) ? (() => { const mo=t.date.slice(0,7), inMo=rows.filter(x=>x.date.startsWith(mo)), sm=r2(inMo.reduce((s,x)=>s+x.amount,0));
+          return `<tr class="msep${i?"":" first"}"><td colspan="7"><span>${esc(monthLabel(mo))}</span><span class="muted">${inMo.length} · <span class="${cls(sm)}">${signed(sm)}</span></span></td></tr>`; })() : "") +
+      `<tr class="click" data-id="${esc(t.id)}"><td class="muted" style="white-space:nowrap" title="${esc(t.date)}">${esc(t.date.slice(8))}</td>
+      <td class="num"><span class="amt ${t.amount<0?"out":"in"}">${signed(t.amount)}</span></td>
+      <td><span class="tfill" style="background:${typeColor(t.type)}"><span class="full">${esc(typeName(t.type))}</span><span class="short">${esc(TYPE_SHORT[t.type] || typeName(t.type).slice(0,4))}</span></span></td><td>${esc(catName(t.category))||'<span class="muted">—</span>'}</td>
+      <td>${esc(details(t))}${t.pending?' <span class="tag pend">pending</span>':""}</td>
+      <td>${esc(accName(t.account))}${t.reversedAccount?` <span class="muted">→ ${esc(accName(t.reversedAccount))}</span>`:t.pending?' <span class="muted">← ?</span>':""}</td><td class="muted">${esc(payName(t.payment))}</td></tr>`).join("")}
+      </tbody><tfoot><tr><td></td><td class="num ${cls(sum)}"><b>${signed(sum)}</b></td><td colspan="5" class="muted">${rows.length} shown · sum of the amounts</td></tr></tfoot></table>`;
+    $("#mvTable").querySelectorAll("tr.click").forEach(r=>r.onclick=()=>editTx(r.dataset.id));
+    setStick();
+  };
+  // sticky: header, then the filters, then the table head, then the separator of the month being read
+  const setStick = () => { m.style.setProperty("--hdr", $("header").getBoundingClientRect().height + "px"); m.style.setProperty("--flt", ($(".txf", m)?.getBoundingClientRect().height || 62) + "px");
+    m.style.setProperty("--thd", ($("#mvTable thead", m)?.getBoundingClientRect().height || 34) + "px"); };
+  setStick(); window.onresize = () => { if ($(".txf")) setStick(); };
+  $("#fMonth").onchange=e=>{f.month=e.target.value;draw();};
+  $("#fType").onchange=e=>{f.type=e.target.value;f.category="";renderTransactions(m);};
+  $("#fCat").onchange=e=>{f.category=e.target.value;draw();};
+  $("#fAcc").onchange=e=>{f.account=e.target.value;draw();};
+  $("#fQ").oninput=e=>{f.q=e.target.value;draw();};
+  draw();
+}
+
+/* ---------- Planning ---------- */
+const parsePlan = v => { const x=String(v).trim().replace(/\s/g,"").replace(",","."); if(!x) return null; if(!/^\d+(\.\d{1,2})?$/.test(x)) return NaN; return r2(+x); };
+const planOf = mo => DB.plans[mo] || {sections:{}, categories:{}};
+function syncSavingMoves(mo){
+  const st = DB.types.find(t=>t.kind==="saving"), tr = DB.types.find(t=>t.kind==="transfer");
+  if (!st?.account || !tr) return 0;
+  if (mo < today().slice(0,7)) return 0;   // past months: money already moved by hand; never create transfers there
+  const plan = DB.plans[mo] || {categories:{}}, src = mesadaAcc() !== st.account ? mesadaAcc() : null; let n = 0;
+  DB.categories.filter(c=>c.type===st.id).forEach(c => {
+    const v = plan.categories[c.id] || 0;
+    const i = DB.transactions.findIndex(t => t.planLink && t.planLink.month===mo && t.planLink.category===c.id);
+    if (!v){ if (i>=0){ DB.transactions.splice(i,1); n++; } return; }
+    // the money always comes out of Mesada, so the transfer is complete at once (pending only if there is no Mesada)
+    if (i>=0){ const t = DB.transactions[i];
+      if (t.amount!==v || t.account!==st.account || (src && (t.reversedAccount!==src || t.pending))){ t.amount = v; t.account = st.account; if (src){ t.reversedAccount = src; delete t.pending; } n++; } return; }
+    const nt = {id:nextTxId(), date: mo===today().slice(0,7) ? today() : mo+"-01", amount:v,
+      what:"Saving " + c.name, who:"", merchant:"", type:tr.id, category:null, account:st.account,
+      reversedAccount:src, payment:null, planLink:{month:mo, category:c.id}};
+    if (!src) nt.pending = true;
+    DB.transactions.push(nt);
+    n++;
+  });
+  return n;
+}
+function setPlan(mo, part, id, v){
+  const p = DB.plans[mo] || (DB.plans[mo] = {sections:{}, categories:{}});
+  if (v==null) delete p[part][id]; else p[part][id] = v;
+  if (!Object.keys(p.sections).length && !Object.keys(p.categories).length) delete DB.plans[mo];
+  setDirty(true);
+}
+const prevMonth = mo => { let [y,m]=mo.split("-").map(Number); m--; if(!m){m=12;y--;} return `${y}-${String(m).padStart(2,"0")}`; };
+const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function renderPlanning(m){
+  const curMo = today().slice(0,7);
+  if (!ui.planYear) ui.planYear = +curMo.slice(0,4);
+  const Y = ui.planYear;
+  const MOS = MONTHS_SHORT.map((_,i)=>`${Y}-${String(i+1).padStart(2,"0")}`);
+  const prevWrap = $("#pwrap");
+  const keepScroll = prevWrap && prevWrap.dataset.year==String(Y) ? {l:prevWrap.scrollLeft, t:prevWrap.scrollTop} : null;
+
+  // --- data per month
+  const txByMo = {};
+  DB.transactions.forEach(t=>{ const mo=t.date.slice(0,7); (txByMo[mo]=txByMo[mo]||[]).push(t); });
+  const TX = mo => txByMo[mo] || [];
+  const flow = (mo, pred) => r2(TX(mo).filter(pred).reduce((s,t)=>s+t.amount,0)); // signed sum
+  const incKind = new Set(DB.types.filter(t=>t.kind==="income").map(t=>t.id));
+  const lastDay = mo => { const [y,mm]=mo.split("-").map(Number); return `${mo}-${String(new Date(y,mm,0).getDate()).padStart(2,"0")}`; };
+  // what is in a sinking fund's pot: its starting balance (adjustment with that category) + allocations + what was spent from it
+  const accumulated = (cid, mo) => r2(
+    Object.entries(DB.plans).filter(([k])=>k<=mo).reduce((s,[,pl])=>s+(pl.categories[cid]||0),0) +
+    DB.adjustments.filter(a=>a.category===cid && a.date<=lastDay(mo)).reduce((s,a)=>s+a.amount,0) +
+    DB.transactions.filter(t=>t.category===cid && t.date<=lastDay(mo)).reduce((s,t)=>s+t.amount,0));
+  const pv = (mo,part,id) => planOf(mo)[part][id];
+  const yearHas = c => MOS.some(mo => pv(mo,"categories",c.id)!=null) || DB.transactions.some(t=>t.category===c.id && t.date.startsWith(String(Y)));
+  const visible = t => DB.categories.filter(c=>c.type===t.id && (!c.archived || (t.kind==="saving" ? accumulated(c.id, MOS[11]) < 0 : yearHas(c))));
+
+  const incomeTypes = DB.types.filter(t=>t.kind==="income");
+  const spendTypes = DB.types.filter(t=>t.kind==="expense" || t.kind==="saving");
+  const sumPlan = (mo, cats) => r2(cats.reduce((s,c)=>s+(pv(mo,"categories",c.id)||0),0));
+
+  const ALL = MOS;
+  const incCats = DB.categories.filter(c=>incomeTypes.some(t=>t.id===c.type));
+  // Left to spend is the Mesada balance; Spent is what the month's transactions used of the plan
+  const M = mesadaAcc();
+  const changeOf = (t, acc) => (t.account===acc ? t.amount : 0) - (t.reversedAccount===acc ? t.amount : 0);
+  const balUpTo = (acc, date) => r2(DB.adjustments.reduce((s,a)=>s + (a.account===acc && a.date<=date ? a.amount : 0), 0) +
+    DB.transactions.reduce((s,t)=>s + (!t.pending && t.date<=date ? changeOf(t,acc) : 0), 0));
+  // expenses (net of refunds) + sinking-fund transfers made by the plan
+  const spentIn = mo => r2(TX(mo).reduce((s,t)=>s + (t.pending ? 0 : kindOf(t.type)==="expense" ? -t.amount : t.planLink ? Math.abs(t.amount) : 0), 0));
+  // per month, per section
+  const S = {};
+  ALL.forEach(mo => {
+    S[mo] = {sec:{}};
+    spendTypes.forEach(t => {
+      const cats = DB.categories.filter(c=>c.type===t.id);
+      const amt = pv(mo,"sections",t.id), spec = sumPlan(mo,cats);
+      const alloc = amt!=null ? amt : spec;
+      const x = {amt, spec, alloc, rest: amt!=null ? r2(amt-spec) : null};
+      if (t.kind==="expense"){
+        const spent = -flow(mo, tx=>tx.type===t.id);
+        x.secAvail = r2(alloc - spent);
+        const allocated = cats.filter(c=>pv(mo,"categories",c.id)!=null);
+        x.catAvail = r2(allocated.reduce((s,c)=>s + pv(mo,"categories",c.id) + flow(mo, tx=>tx.category===c.id), 0));
+        // the free pool pays for categories without a plan and for what a planned category spends over its plan
+        // (per category and per month: excess = max(0, net spent − planned))
+        const unplanned = -flow(mo, tx=>tx.type===t.id && (tx.category==null || pv(mo,"categories",tx.category)==null));
+        const excess = allocated.reduce((s,c)=>s + Math.max(0, -flow(mo, tx=>tx.type===t.id && tx.category===c.id) - pv(mo,"categories",c.id)), 0);
+        x.poolSpent = r2(unplanned + excess);
+        x.poolAvail = x.rest!=null ? r2(x.rest - x.poolSpent) : null;
+      } else {
+        x.accum = r2(cats.reduce((s,c)=>s+accumulated(c.id,mo),0));
+      }
+      S[mo].sec[t.id] = x;
+    });
+    S[mo].alloc = r2(spendTypes.reduce((s,t)=>s+S[mo].sec[t.id].alloc,0));
+    // income is only an estimate, it does not feed the plan (received and shortfall are in the Dashboard)
+    S[mo].incExpected = sumPlan(mo, incCats);
+  });
+  ALL.forEach(mo => {
+    const x = S[mo];
+    x.spent = spentIn(mo);
+    // past months: Mesada at the end of the month; this month: today; future months: not started
+    x.leftToSpend = !M || mo > curMo ? null : balUpTo(M, mo < curMo ? lastDay(mo) : today());
+  });
+
+  // --- html
+  const curIdx = MOS.indexOf(curMo);
+  const pin = (mo, part, id) => `<input class="pin" data-key="${part[0]}|${mo}|${esc(id)}" value="${esc(pv(mo,part,id)==null?"":pv(mo,part,id).toFixed(2))}" inputmode="decimal">`;
+  const vcls = v => v<0 ? "neg" : "";
+  // categories come in the manual order; groups: Income alphabetical, Planned in the manual group order or by nature
+  // ("No group" / "No nature" last)
+  const GB = DB.prefs.planGroupBy==="nature" ? "nature" : "group";
+  const byGroup = (cats, how) => {
+    const label = c => how==="nature" ? (byId(DB.natures,c.nature)?.name || "No nature") : (c.group || "No group");
+    const order = how==="nature" ? DB.natures.map(n=>n.name) : how==="inc" ? [...new Set(cats.map(c=>c.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt")) : groupList("cat");
+    const rank = l => { const i = order.indexOf(l); return i<0 ? 1e6 : i; };
+    const by = {}; cats.forEach(c => (by[label(c)] = by[label(c)] || []).push(c));
+    return Object.entries(by).sort((a,b)=>rank(a[0])-rank(b[0]));
+  };
+  const nameCell = c => `<span class="nm" title="${esc(catLabel(c))}">${esc(catLabel(c))}${c.archived?'<span class="muted">(archived)</span>':""}</span>`;
+
+  const monthCol = (mo, i) => {
+    const st = S[mo], pm = prevMonth(mo), empty = !DB.plans[mo];
+    let h = `<div class="mtop"><div class="mtitle"><span>${MONTHS_LONG[i]} ${Y}</span>${empty && DB.plans[pm] ? `<button class="copyb" data-copy="${mo}">Copy ${esc(monthLabel(pm).split(" ")[0])}</button>`:""}</div>
+</div>`;
+    // the plan has two parts, each folds on its own: Income (its band is the heading) and Expenses (the four tiles)
+    const F = ui.pfold || (ui.pfold = {inc:false, exp:false});
+    const chev = open => `<span class="fold" aria-hidden="true">${open?"▾":"▸"}</span>`;
+    incomeTypes.forEach(t => {
+      const cats = visible(t);
+      h += `<section class="pcard inc${F.inc?" folded":""}" style="--c:${typeColor(t.id)}"><div class="phead">
+          <div class="band foldable" data-fold="inc" role="button" tabindex="0" title="${F.inc?"Show":"Hide"} income planning"><h3>${esc(t.name)}</h3>${pinfo("income")}<span class="bandval">Expected <b>${eur(st.incExpected)}</b></span>${chev(!F.inc)}</div>
+          ${F.inc ? `</div></section>` : `<div class="colh"><span>Source</span><span>Expected</span></div></div>
+        ${byGroup(cats,"inc").map(([g,cs]) => `<div class="prw grp tint"><span>${esc(g)}</span></div>` + cs.map(c=>`<div class="prw">${nameCell(c)}${pin(mo,"categories",c.id)}</div>`).join("")).join("") || '<div class="prw"><span class="muted">No income categories</span></div>'}
+      </section>`}`;
+    });
+    // Expenses heading, only what is needed to plan: Total to allocate (spent + Mesada balance) and Left to allocate on the left,
+    // Total allocated and Available (allocated − spent) on the right
+    const avail = r2(st.alloc - st.spent), toAlloc = st.leftToSpend==null ? null : r2(st.spent + st.leftToSpend), left = toAlloc==null ? null : r2(toAlloc - st.alloc);
+    h += `<div class="xhead foldable" data-fold="exp" role="button" tabindex="0" title="${F.exp?"Show":"Hide"} expense planning">
+        <div class="xcard"><div><div class="k">Total to allocate</div>${toAlloc==null?`<div class="v muted">—</div><div class="s">month not started</div>`:`<div class="v ${toAlloc<0?"neg":""}">${eur(toAlloc)}</div>`}</div>
+          <div><div class="k">Left to allocate</div>${left==null?`<div class="v muted">—</div>`:`<div class="v ${left<0?"neg":""}">${eur(left)}</div>`}</div></div>
+        <div class="xcard"><div><div class="k">Total allocated</div><div class="v">${eur(st.alloc)}</div></div>
+          <div><div class="k">Available</div><div class="v ${avail<0?"neg":"pos"}">${eur(avail)}</div></div></div>
+        ${pinfo("expenses")}${chev(!F.exp)}</div>`;
+    if (!F.exp) spendTypes.forEach(t => {
+      const cats = visible(t), isSav = t.kind==="saving", isOcc = t.id==="type_expense-occasional", x = st.sec[t.id];
+      const restLabel = isOcc ? "Free pool" : isSav ? "Not assigned to a goal" : "Still to distribute";
+      const restCls = x.rest==null ? "" : x.rest<0 ? "neg" : (x.rest>0 && !isOcc && !isSav) ? "warn" : "";
+      h += `<section class="pcard" style="--c:${typeColor(t.id)}"><div class="phead">
+          <div class="band"><h3>${esc(t.name)}</h3>${pinfo(t.id)}<label title="Section amount: how much this whole section gets this month">${pin(mo,"sections",t.id).replace('class="pin"','class="pin sec"').replace('inputmode=','placeholder="section" inputmode=')}</label></div>
+          <div class="strip">
+            <div><div class="k">${isSav?"In goals":"In categories"}</div><div class="v">${eur(x.spec)}</div></div>
+            <div><div class="k">${isOcc?"Free pool available":restLabel}</div><div class="v ${isOcc ? vcls(x.poolAvail ?? 0) : restCls}">${x.rest==null?'<span class="muted" style="font-size:13px;font-weight:500">set a section amount</span>':eur(isOcc ? x.poolAvail : x.rest)}</div></div>
+          </div>
+          <div class="colh"><span>${isSav?"Goal":isOcc?"Category":`<select class="gby" data-gby aria-label="Group the Planned categories by"><option value="group"${GB==="group"?" selected":""}>By group</option><option value="nature"${GB==="nature"?" selected":""}>By nature</option></select>`}</span><span>${isSav?"Accumulated":isOcc?"Spent":"Available"}</span><span>${isSav?"This month":"Planned"}</span></div></div>`;
+      if (isSav){
+        h += cats.map(c => { const ac=accumulated(c.id,mo); return `<div class="prw">${nameCell(c)}<span class="${vcls(ac)}">${eur(ac)}</span>${pin(mo,"categories",c.id)}</div>`; }).join("");
+      } else {
+        const avail = c => { const p=pv(mo,"categories",c.id), f=flow(mo,tx=>tx.category===c.id);
+          if (p!=null) return `<span class="${vcls(r2(p+f))}">${eur(r2(p+f))}</span>`;
+          if (!f) return `<span class="muted">—</span>`;
+          return `<span class="neg" title="Spent without a plan">${eur(f)}</span>`; };
+        // Flexible: net spent this month, planned or not; red when it passes the plan
+        const spentCell = c => { const p = pv(mo,"categories",c.id), sp = r2(-flow(mo,tx=>tx.category===c.id));
+          if (!sp) return `<span class="muted">—</span>`;
+          return `<span class="${p!=null && sp>p ? "neg" : ""}"${p!=null && sp>p ? ` title="${eur(r2(sp-p))} over the plan, paid from the free pool"` : ""}>${eur(sp)}</span>`; };
+        if (isOcc) // one list in the manual order, without groups
+          h += cats.map(c=>`<div class="prw">${nameCell(c)}${spentCell(c)}${pin(mo,"categories",c.id)}</div>`).join("");
+        else // Planned keeps its groups (or natures); the group is a tinted separator, without numbers
+          h += byGroup(cats, GB).map(([g,cs]) => `<div class="prw grp tint"><span>${esc(g)}</span></div>` + cs.map(c=>`<div class="prw">${nameCell(c)}${avail(c)}${pin(mo,"categories",c.id)}</div>`).join("")).join("");
+      }
+      if (!cats.length) h += `<div class="prw"><span class="muted">No categories</span></div>`;
+      h += `</section>`;
+    });
+    const cls = curIdx<0 ? (mo<curMo?"past":"") : (i<curIdx?"past":i===curIdx?"cur":"");
+    return `<div class="mcol ${cls}" data-mo="${mo}">${h}</div>`;
+  };
+
+  m.innerHTML = `<div class="pbar"><button class="btn" id="pPrev" title="Previous year">‹</button><span class="yr">${Y}</span><button class="btn" id="pNext" title="Next year">›</button>
+      <button class="btn" id="pToday">This month</button></div>
+    <div class="pscroll" id="pwrap" data-year="${Y}"><div class="pmonths">${MOS.map(monthCol).join("")}</div></div>`;
+
+  const wrap = $("#pwrap");
+  const size = () => { wrap.style.height = Math.max(360, window.innerHeight - wrap.getBoundingClientRect().top - 8) + "px";
+    wrap.style.setProperty("--top", ($(".mtop", wrap).getBoundingClientRect().height - 1) + "px"); };
+  size(); window.onresize = () => { if ($("#pwrap")) size(); };
+  document.onvisibilitychange = () => { if (!document.hidden && $("#pwrap")){ window.scrollTo(0,0); size(); } };
+  const phone = window.innerWidth < 700, curY = +curMo.slice(0,4);
+  if (!phone){
+    if (keepScroll){ wrap.scrollLeft = keepScroll.l; wrap.scrollTop = keepScroll.t; }
+    else if (Y === curY){ const el = $(`.mcol[data-mo="${curMo}"]`, wrap); wrap.scrollLeft += el.getBoundingClientRect().left - wrap.getBoundingClientRect().left - 4; }
+  } else {
+    // Phone: the months do not scroll sideways at all (iOS resets a hidden sideways scroll to January on any tap).
+    // They are moved with a transform, and the month shown is kept in ui.planMob, not read from the scroll position.
+    // A gesture is locked to one axis: vertical (native scroll) or sideways (the month follows the finger and snaps).
+    if (keepScroll) wrap.scrollTop = keepScroll.t;
+    const pm = $(".pmonths", wrap), ms = [...wrap.querySelectorAll(".mcol")], last = ms.length - 1;
+    const step = () => ms.length > 1 ? ms[1].offsetLeft - ms[0].offsetLeft : 0;
+    if (!keepScroll || !ui.planMob || ui.planMob.Y !== Y) ui.planMob = {Y, idx: Y === curY ? MOS.indexOf(curMo) : 0};
+    const place = (px, anim) => { pm.style.transition = anim ? "transform .25s ease" : "none"; pm.style.transform = `translateX(${-px}px)`; };
+    const goTo = i => { ui.planMob.idx = Math.max(0, Math.min(last, i)); place(ui.planMob.idx * step(), true); };
+    place(ui.planMob.idx * step(), false);
+    let sx=0, sy=0, axis=null;
+    wrap.addEventListener("touchstart", e => { if (e.touches.length>1){ axis=null; return; } const t=e.touches[0]; sx=t.clientX; sy=t.clientY; axis=null; }, {passive:true});
+    wrap.addEventListener("touchmove", e => { if (e.touches.length>1) return; const t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
+      if (!axis && (Math.abs(dx)>8 || Math.abs(dy)>8)) axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (axis==="x"){ e.preventDefault(); const base = ui.planMob.idx * step();
+        place(Math.max(-40, Math.min(last*step()+40, base - dx)), false); } }, {passive:false});
+    wrap.addEventListener("touchend", e => { if (axis!=="x") return; axis=null; const dx=e.changedTouches[0].clientX-sx;
+      goTo(Math.abs(dx) > window.innerWidth/5 ? ui.planMob.idx + (dx<0 ? 1 : -1) : ui.planMob.idx); }, {passive:true});
+    wrap.addEventListener("touchcancel", () => { if (axis==="x") goTo(ui.planMob.idx); axis=null; }, {passive:true});
+    // a focused box must never scroll the months sideways
+    wrap.addEventListener("scroll", () => { if (wrap.scrollLeft) wrap.scrollLeft = 0; }, {passive:true});
+  }
+  $("#pPrev").onclick = () => { ui.planYear--; renderPlanning(m); };
+  $("#pNext").onclick = () => { ui.planYear++; renderPlanning(m); };
+  $("#pToday").onclick = () => { ui.planYear = +curMo.slice(0,4); $("#pwrap").dataset.year=""; renderPlanning(m); };
+  m.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
+    const mo=b.dataset.copy, pm=prevMonth(mo); DB.plans[mo] = JSON.parse(JSON.stringify(DB.plans[pm])); const n = syncSavingMoves(mo); setDirty(true); renderPlanning(m); toast("Copied the plan of " + monthLabel(pm) + (n?` · ${n} sinking-fund transfer(s) created`:"")); });
+  // Planned by group or by nature: the same in every month, kept in the file
+  m.querySelectorAll("select[data-gby]").forEach(el => el.onchange = () => { DB.prefs.planGroupBy = el.value; setDirty(true); renderPlanning(m); });
+  // fold / unfold Income or Expenses in every month at once
+  m.querySelectorAll("[data-fold]").forEach(el => {
+    const go = () => { ui.pfold[el.dataset.fold] = !ui.pfold[el.dataset.fold]; renderPlanning(m); };
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", e => { if (e.key==="Enter" || e.key===" "){ e.preventDefault(); go(); } });
+  });
+  const inputs = [...m.querySelectorAll("input.pin")];
+  inputs.forEach(inp => {
+    inp.addEventListener("focus", () => inp.select());
+    inp.addEventListener("keydown", e => { if (e.key==="Enter"){ e.preventDefault();
+      const mo = inp.dataset.key.split("|")[1], col = inputs.filter(x=>x.dataset.key.split("|")[1]===mo);
+      (col[col.indexOf(inp)+1] || inp).focus(); } });
+    inp.addEventListener("change", () => {
+      const v = parsePlan(inp.value);
+      if (Number.isNaN(v)){ inp.style.outline = "2px solid var(--neg)"; toast("Use a positive number, e.g. 750 or 12.50"); return; }
+      const [part, mo, id] = inp.dataset.key.split("|");
+      setPlan(mo, part==="s" ? "sections" : "categories", id, v);
+      if (part==="c" && kindOf(byId(DB.categories,id)?.type)==="saving"){ const n = syncSavingMoves(mo);
+        if (n){ const sa = DB.types.find(t=>t.kind==="saving").account, src = mesadaAcc();
+          toast(src && src!==sa ? `Transfer ${accName(src)} → ${accName(sa)} updated` : `Transfer to ${accName(sa)} updated — set where it comes from in Record`); } }
+      setTimeout(() => { const k = document.activeElement?.dataset?.key; renderPlanning(m);
+        if (k){ const el = m.querySelector(`[data-key="${CSS.escape(k)}"]`); el?.focus({preventScroll:true}); } }, 0);
+    });
+  });
+}
+
+/* ---------- Accounts ---------- */
+// balance = adjustments + every transaction up to today (the account gets +amount, the reversed account −amount); pending ones don't count
+function balances(upTo){
+  const b = {}; DB.accounts.forEach(a => b[a.id] = 0);
+  DB.adjustments.forEach(a => { if (a.date<=upTo) b[a.account] = (b[a.account]||0) + a.amount; });
+  DB.transactions.forEach(t => { if (t.pending || t.date>upTo) return;
+    if (t.account) b[t.account] = (b[t.account]||0) + t.amount;
+    if (t.reversedAccount) b[t.reversedAccount] = (b[t.reversedAccount]||0) - t.amount; });
+  Object.keys(b).forEach(k => b[k] = r2(b[k]));
+  return b;
+}
+function renderAccounts(m){
+  const day = today(), bal = balances(day), R = DB.reality;
+  const future = DB.transactions.filter(t=>!t.pending && t.date>day).length, pend = DB.transactions.filter(t=>t.pending).length;
+  const shown = DB.accounts.filter(a=>!a.archived || bal[a.id]);
+  const groups = {}; shown.forEach(a => (groups[a.group||"No group"]=groups[a.group||"No group"]||[]).push(a));
+  const gOrd = groupList("acc"), gRank = g => { const i = gOrd.indexOf(g); return i<0 ? 1e6 : i; };
+  const total = r2(shown.reduce((s,a)=>s+bal[a.id],0));
+  // one side panel at a time: the reality check or the automatic distribution of the Inbox
+  const panel = ui.accPanel || null, open = panel==="reality", dOpen = panel==="distribute";
+
+  let main = `<div class="atop">
+      <div class="card"><div class="k">Total of all accounts</div><div class="v ${cls(total)}">${eur(total)}</div><div class="s">as of today, ${esc(day)}</div></div>
+      <div class="abtns"><button class="btn ${open?"primary":""}" id="rToggle">${open?"Hide reality check":"Reality check"}</button>
+        <button class="btn ${dOpen?"primary":""}" id="dToggle">${dOpen?"Hide automatic distribute":"Automatic distribute"}</button></div>
+    </div>
+    <p class="hint" style="margin-top:-8px">Balance = adjustments + all transactions up to today.${future?` ${future} future-dated transaction(s) not counted yet.`:""}${pend?` ${pend} pending transfer(s) not counted until completed.`:""}</p>
+    <div class="acccols">${Object.entries(groups).sort((a,b)=>gRank(a[0])-gRank(b[0])).map(([g,as]) => `<section class="pcard" style="--c:#334155"><div class="band"><h3>${esc(g)}</h3><span class="bandval"><b>${eur(r2(as.reduce((s,a)=>s+bal[a.id],0)))}</b></span></div>
+      ${as.map(a=>`<div class="arow ${a.archived?"arch":""}"><span>${esc(a.name)}</span><span class="${cls(bal[a.id])}">${eur(bal[a.id])}</span></div>`).join("")}</section>`).join("")}</div>`;
+
+  let side = "";
+  if (open){
+    const adj = [...DB.adjustments].sort((a,b)=>a.date<b.date?1:-1).slice(0,12);
+    side = `<aside class="rside"><section class="pcard" style="--c:var(--acc)"><div class="band"><h3>Reality check</h3><button class="ib" id="rClose" title="Close" style="color:#fff;margin-left:auto">✕</button></div>
+      <div class="cbody">
+        <div class="rcols"><div class="rcol">
+        <div class="rsub"><b>In the app</b><span class="muted">tick the accounts to compare</span></div>
+        ${shown.map(a=>`<label class="rrow"><input type="checkbox" data-inc="${esc(a.id)}"${R.include[a.id]?" checked":""}><span>${esc(a.name)}</span><span class="${cls(bal[a.id])}">${eur(bal[a.id])}</span></label>`).join("")}
+        <div class="rtot"><span>Total</span><b id="rApp"></b></div></div>
+        <div class="rcol">
+        <div class="rsub"><b>In reality</b><span class="muted">banks, wallet, anything real</span></div>
+        ${R.places.map(pl=>`<div class="rrow place" data-pl="${esc(pl.id)}"><input type="checkbox" data-pinc${pl.include?" checked":""}><input class="pname" value="${esc(pl.name)}" placeholder="Name"><input class="pbal" value="${pl.balance==null?"":esc(pl.balance.toFixed(2))}" placeholder="—" inputmode="decimal"><button class="ib del" data-pdel title="Remove">${ICON.trash}</button></div>`).join("")}
+        <button class="btn" id="rAdd" style="margin-top:8px">+ Add a place</button>
+        <div class="rtot"><span>Total</span><b id="rReal"></b></div>
+        ${R.updated?`<div class="hint">Real balances last edited ${esc(R.updated)}</div>`:""}</div></div>
+        <div class="rdiff"><div class="k">Difference (reality − app)</div><div class="v" id="rDiff"></div><div class="hint" id="rMsg"></div>
+          <div class="adjline"><select id="rTarget"></select><button class="btn primary" id="rAdj">Adjust</button></div></div>
+        ${adj.length?`<div class="rsub" style="margin-top:18px"><b>Last adjustments</b></div>${adj.map(a=>`<div class="rrow"><span class="muted">${esc(a.date)}</span><span>${esc(accName(a.account))}</span><span class="${cls(a.amount)}">${signed(a.amount)}</span><button class="ib del" data-deladj="${esc(a.id)}" title="Delete">${ICON.trash}</button></div>`).join("")}`:""}
+      </div></section></aside>`;
+  }
+  /* ---- automatic distribute: share what is in the Inbox among other accounts, by % of the balance or by amount ---- */
+  const IB = inboxAcc(), ibBal = IB ? (bal[IB] || 0) : 0;
+  const dTargets = DB.accounts.filter(a => !a.archived && a.id !== IB);
+  const DS = ui.dist || (ui.dist = {});   // per account: {mode:"pct"|"eur", v}; kept while the app is open
+  if (dOpen){
+    side = `<aside class="rside"><section class="pcard" style="--c:var(--acc)"><div class="band"><h3>Automatic distribute</h3><button class="ib" id="dClose" title="Close" style="color:#fff;margin-left:auto">✕</button></div>
+      <div class="cbody">
+        ${!IB ? `<p class="muted">Set the account Income goes into (Lists → Categories · Income) to use this.</p>` : `
+        <div class="dfrom"><span>From <b>${esc(accName(IB))}</b>, balance today</span><b class="${cls(ibBal)}">${eur(ibBal)}</b></div>
+        <div class="rsub" style="margin-top:14px"><b>To</b><span class="muted">a % of the ${esc(accName(IB))} balance, or an amount</span></div>
+        ${dTargets.map(a => { const x = DS[a.id] || {mode:"pct", v:null};
+          return `<div class="drw" data-acc="${esc(a.id)}"><span class="dnm" title="${esc(a.name)}">${esc(a.name)}</span>
+            <div class="dmode"><button type="button" data-mode="pct" class="${x.mode==="pct"?"on":""}">%</button><button type="button" data-mode="eur" class="${x.mode==="eur"?"on":""}">€</button></div>
+            <input class="dval" inputmode="decimal" value="${x.v==null?"":esc(String(x.v))}" placeholder="${x.mode==="pct"?"0 %":"0.00 €"}">
+            <b class="damt">—</b></div>`; }).join("")}
+        <div class="rtot"><span>To distribute</span><b id="dTot"></b></div>
+        <div class="rtot"><span>Left in ${esc(accName(IB))}</span><b id="dLeft"></b></div>
+        <div class="rdiff"><div class="hint" id="dMsg"></div>
+          <div class="adjline"><button class="btn primary" id="dRun">Execute transfers</button></div></div>`}
+      </div></section></aside>`;
+  }
+  m.innerHTML = `<div>${main}</div>${side}`;
+  // the side panel starts just under the top bar, whatever its height (it wraps on narrow windows)
+  { const rs = $(".rside", m), hd = $("header"); if (rs && hd) rs.style.top = Math.round(hd.getBoundingClientRect().bottom + 8) + "px"; }
+
+  $("#rToggle").onclick = () => { ui.accPanel = open ? null : "reality"; renderAccounts(m); };
+  $("#dToggle").onclick = () => { ui.accPanel = dOpen ? null : "distribute"; renderAccounts(m); };
+  if (dOpen){
+    $("#dClose").onclick = () => { ui.accPanel = null; renderAccounts(m); };
+    if (!IB) return;
+    const num = v => { const x = String(v).trim().replace(/\s/g,"").replace(",","."); if (!x) return null; return /^\d+(\.\d{1,2})?$/.test(x) ? +x : NaN; };
+    // % of the balance is rounded down to the cent, so 100% never takes more than there is
+    const amountOf = id => { const x = DS[id]; if (!x || x.v==null || Number.isNaN(x.v)) return 0;
+      return x.mode==="pct" ? Math.floor(Math.max(0,ibBal) * x.v) / 100 : r2(x.v); };
+    const recalc = () => {
+      let bad = false;
+      m.querySelectorAll(".drw").forEach(row => { const id = row.dataset.acc, x = DS[id], a = amountOf(id);
+        const wrong = x && (Number.isNaN(x.v) || (x.mode==="pct" && x.v > 100)); if (wrong) bad = true;
+        row.querySelector(".dval").style.outline = wrong ? "2px solid var(--neg)" : "";
+        row.querySelector(".damt").textContent = a ? eur(a) : "—"; });
+      const tot = r2(dTargets.reduce((s,a)=>s+amountOf(a.id),0)), left = r2(ibBal - tot);
+      $("#dTot").textContent = eur(tot); $("#dLeft").textContent = eur(left); $("#dLeft").className = left<0 ? "neg" : "";
+      const n = dTargets.filter(a=>amountOf(a.id)>0).length;
+      const msg = bad ? "Use a number: a % from 0 to 100, or an amount like 25.50." : ibBal<=0 ? `There is nothing to distribute in ${accName(IB)}.`
+        : !n ? "Fill in a % or an amount for the accounts that should get money." : left<0 ? `That is ${eur(-left)} more than there is in ${accName(IB)}.`
+        : `${n} transfer${n===1?"":"s"} from ${accName(IB)}, dated today.`;
+      $("#dMsg").textContent = msg; $("#dMsg").className = "hint" + ((bad || left<0) ? " neg" : "");
+      $("#dRun").disabled = bad || !n || left<0 || ibBal<=0;
+    };
+    m.querySelectorAll(".drw").forEach(row => {
+      const id = row.dataset.acc, inp = row.querySelector(".dval");
+      row.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { const x = DS[id] || (DS[id] = {mode:"pct", v:null}); x.mode = b.dataset.mode;
+        row.querySelectorAll("[data-mode]").forEach(o => o.classList.toggle("on", o===b)); inp.placeholder = x.mode==="pct" ? "0 %" : "0.00 €"; recalc(); });
+      inp.addEventListener("input", () => { const x = DS[id] || (DS[id] = {mode:"pct", v:null}); x.v = num(inp.value); recalc(); });
+    });
+    recalc();
+    $("#dRun").onclick = () => {
+      const tr = DB.types.find(t=>t.kind==="transfer"); if (!tr){ toast("There is no Transfer type"); return; }
+      const moves = dTargets.map(a=>({a, amt:amountOf(a.id)})).filter(x=>x.amt>0), tot = r2(moves.reduce((s,x)=>s+x.amt,0));
+      if (!moves.length || tot > ibBal) return;
+      if (!confirm(`Create ${moves.length} transfer${moves.length===1?"":"s"} from ${accName(IB)}, dated ${day}?\n\n${moves.map(x=>`${x.a.name}: ${eur(x.amt)}`).join("\n")}\n\nTotal ${eur(tot)} · left in ${accName(IB)}: ${eur(r2(ibBal-tot))}`)) return;
+      // same shape as the sinking fund transfers: the receiving account gets +amount, the Inbox is the reversed account
+      moves.forEach(x => DB.transactions.push({id:nextTxId(), date:day, amount:x.amt, what:"Distribute", who:"", merchant:"", type:tr.id,
+        category:null, account:x.a.id, reversedAccount:IB, payment:null}));
+      setDirty(true); renderAccounts(m); toast(`${moves.length} transfer${moves.length===1?"":"s"} created · ${eur(tot)} out of ${accName(IB)}`);
+    };
+    return;
+  }
+  if (!open) return;
+  $("#rClose").onclick = () => { ui.accPanel = null; renderAccounts(m); };
+  const parse = v => { const x=String(v).trim().replace(/\s/g,"").replace("−","-").replace(",","."); return /^[+-]?\d+(\.\d{1,2})?$/.test(x) ? r2(parseFloat(x)) : null; };
+  const recalc = () => {
+    const app = r2(shown.filter(a=>R.include[a.id]).reduce((s,a)=>s+bal[a.id],0));
+    const real = r2(R.places.filter(p=>p.include).reduce((s,p)=>s+(p.balance||0),0));
+    const d = r2(real - app);
+    $("#rApp").textContent = eur(app); $("#rReal").textContent = eur(real);
+    $("#rDiff").textContent = signed(d); $("#rDiff").className = "v " + (d ? cls(d) : "pos");
+    const targets = shown.filter(a=>R.include[a.id]);
+    const sel = $("#rTarget"), keep = ui.adjTarget && targets.some(a=>a.id===ui.adjTarget) ? ui.adjTarget : targets[0]?.id;
+    sel.innerHTML = targets.map(a=>`<option value="${esc(a.id)}"${a.id===keep?" selected":""}>${esc(a.name)}</option>`).join("") || '<option value="">tick an account first</option>';
+    $("#rMsg").textContent = !d ? "Everything matches — no adjustment needed." : `${d>0?"Add":"Remove"} ${eur(Math.abs(d))} ${d>0?"to":"from"} the account you choose:`;
+    $("#rAdj").disabled = !d || !targets.length; $(".adjline").style.display = d ? "" : "none";
+    return d;
+  };
+  recalc();
+  $("#rTarget").onchange = e => ui.adjTarget = e.target.value;
+  m.querySelectorAll("[data-inc]").forEach(cb => cb.onchange = () => { if (cb.checked) R.include[cb.dataset.inc] = true; else delete R.include[cb.dataset.inc]; setDirty(true); recalc(); });
+  m.querySelectorAll(".place").forEach(row => {
+    const pl = R.places.find(p=>p.id===row.dataset.pl);
+    row.querySelector("[data-pinc]").onchange = e => { pl.include = e.target.checked; setDirty(true); recalc(); };
+    row.querySelector(".pname").onchange = e => { pl.name = e.target.value.trim(); setDirty(true); };
+    const bi = row.querySelector(".pbal");
+    bi.oninput = () => { const v = parse(bi.value); bi.style.outline = (bi.value.trim() && v==null) ? "2px solid var(--neg)" : ""; if (v!=null || !bi.value.trim()){ pl.balance = v; R.updated = day; setDirty(true); recalc(); } };
+    row.querySelector("[data-pdel]").onclick = () => { R.places = R.places.filter(p=>p!==pl); setDirty(true); renderAccounts(m); };
+  });
+  $("#rAdd").onclick = () => { R.places.push({id:"pl_"+Date.now().toString(36), name:"", balance:null, include:true}); setDirty(true); renderAccounts(m); setTimeout(()=>[...m.querySelectorAll(".pname")].pop()?.focus(),0); };
+  $("#rAdj").onclick = () => {
+    const d = recalc(), acc = $("#rTarget").value; if (!d || !acc) return;
+    if (!confirm(`${d>0?"Add":"Remove"} ${eur(Math.abs(d))} ${d>0?"to":"from"} ${accName(acc)}?`)) return;
+    DB.adjustments.push({id:"adj_"+Date.now().toString(36), date:day, account:acc, amount:d, note:"reality check"});
+    ui.adjTarget = acc; setDirty(true); renderAccounts(m); toast(`${accName(acc)} adjusted by ${signed(d)}`);
+  };
+  m.querySelectorAll("[data-deladj]").forEach(b => b.onclick = () => {
+    const a = DB.adjustments.find(x=>x.id===b.dataset.deladj);
+    if (!confirm(`Delete this adjustment of ${signed(a.amount)} on ${accName(a.account)}?`)) return;
+    DB.adjustments = DB.adjustments.filter(x=>x!==a); setDirty(true); renderAccounts(m);
+  });
+}
+
+/* ---------- Dashboard ---------- */
+const vcls = v => v<0 ? "neg" : "";
+const gr = v => v<0 ? "neg" : "pos";   // green when there is still money, red when in debt
+const CH = {income:"#0d9488", expense:"#dc2626", saving:"#2563eb"};   // chart palette (validated for colour-blind separation)
+function renderSummary(m){
+  const curMo = today().slice(0,7);
+  const years = [...new Set([...DB.transactions.map(t=>t.date.slice(0,4)), ...Object.keys(DB.plans).map(k=>k.slice(0,4)), curMo.slice(0,4)])].sort().reverse();
+  if (!ui.dash) ui.dash = {period: curMo, exp:"category", inc:"category", spreadY:false, spreadM:false, savings:true};
+  const D = ui.dash, per = D.period, Y = per.slice(0,4);
+  const MOS = per.length===4 ? MONTHS_SHORT.map((_,i)=>`${Y}-${String(i+1).padStart(2,"0")}`) : [per];
+  const lastDay = mo => { const [y,mm]=mo.split("-").map(Number); return `${mo}-${String(new Date(y,mm,0).getDate()).padStart(2,"0")}`; };
+  const endOfPer = lastDay(MOS[MOS.length-1]);
+  const pl = (mo, part, id) => DB.plans[mo]?.[part]?.[id];
+  const plannedCat = cid => r2(MOS.reduce((s,mo)=>s+(pl(mo,"categories",cid)||0),0));
+  const tx = DB.transactions.filter(t=>MOS.includes(t.date.slice(0,7)) && !t.pending);
+  const natName = id => byId(DB.natures,id)?.name;
+  const typesOf = k => DB.types.filter(t=>t.kind===k);
+  const occ = DB.types.find(t=>t.id==="type_expense-occasional");
+  const pct = (a,b) => b ? Math.round(a/b*1000)/10 : null;   // one decimal
+  const fmtPct = v => v==null ? "—" : v.toFixed(1) + "%";
+
+  /* ---- expenses ---- */
+  const expTypes = typesOf("expense"), expTx = tx.filter(t=>kindOf(t.type)==="expense");
+  const expCats = DB.categories.filter(c=>kindOf(c.type)==="expense");
+  const spentOf = pred => r2(-expTx.filter(pred).reduce((s,t)=>s+t.amount,0));
+  // free pool of occasional: section amount minus what is allocated to occasional categories, per month
+  const occCats = expCats.filter(c=>c.type===occ?.id);
+  const pool = r2(MOS.reduce((s,mo)=>{ const sec = pl(mo,"sections",occ?.id); if (sec==null) return s; return s + sec - occCats.reduce((a,c)=>a+(pl(mo,"categories",c.id)||0),0); },0));
+  const inPool = t => t.type===occ?.id && !(t.category && pl(t.date.slice(0,7),"categories",t.category)!=null);
+  // what planned Flexible categories spent over their plan, per category and per month (a month's slack does not cover another's excess)
+  const occExcess = r2(MOS.reduce((s,mo)=>s + occCats.reduce((a,c)=>{ const p = pl(mo,"categories",c.id); if (p==null) return a;
+    const sp = -expTx.filter(t=>t.type===occ?.id && t.category===c.id && t.date.startsWith(mo)).reduce((x,t)=>x+t.amount,0);
+    return a + Math.max(0, sp - p); },0),0));
+  const poolSpent = r2(spentOf(inPool) + occExcess), poolAvail = r2(pool - poolSpent);
+  const expKey = {category: c => c ? catLabel(c) : "(no category)", group: c => c?.group || "No group", nature: c => natName(c?.nature) || "No nature"}[D.exp];
+
+  /* ---- income ---- */
+  const incTx = tx.filter(t=>kindOf(t.type)==="income");
+  const srcCats = DB.categories.filter(c=>kindOf(c.type)==="income");
+  const incKey = {category: c => c ? catLabel(c) : "(no category)", group: c => c ? (c.group || "No group") : "(no category)"}[D.inc];
+  const incRows = (() => {
+    const rows = {};
+    const row = k => rows[k] = rows[k] || {label:k, expected:0, received:0};
+    incTx.forEach(t => { const c = byId(DB.categories,t.category), r = row(incKey(c)); r.received += t.amount; });
+    srcCats.forEach(c => { const v = plannedCat(c.id); if (v) row(incKey(c)).expected += v; });
+    return Object.values(rows).map(r=>({...r, expected:r2(r.expected), received:r2(r.received)}))
+      .filter(r=>r.expected||r.received).sort((a,b)=>Math.max(b.expected,b.received)-Math.max(a.expected,a.received));
+  })();
+  const incSrc = incRows, incExp = r2(incSrc.reduce((s,r)=>s+r.expected,0)), incRec = r2(incSrc.reduce((s,r)=>s+r.received,0));
+  const incShort = r2(incRec - incExp);   // shortfall = received − expected, unexpected income included
+
+  /* ---- savings: progress towards the goal ---- */
+  const savCats = DB.categories.filter(c=>kindOf(c.type)==="saving");
+  const allocUpTo = cid => r2(Object.entries(DB.plans).filter(([k])=>k<=MOS[MOS.length-1]).reduce((s,[,p])=>s+(p.categories[cid]||0),0));
+  const accumUpTo = cid => r2(allocUpTo(cid) + DB.adjustments.filter(a=>a.category===cid && a.date<=endOfPer).reduce((s,a)=>s+a.amount,0) + DB.transactions.filter(t=>t.category===cid && t.date<=endOfPer).reduce((s,t)=>s+t.amount,0));
+  // progress = what is in the pot (starting balance + allocations − what was spent from it)
+  const progress = c => Math.max(0, accumUpTo(c.id));
+  const savAllocPer = r2(savCats.reduce((s,c)=>s+plannedCat(c.id),0));
+  const savRows = savCats.filter(c=>!c.archived || plannedCat(c.id))
+    .map(c=>({label:catLabel(c), prog:progress(c), goal:c.goal ?? null, month:plannedCat(c.id)}))
+    .sort((a,b)=>(b.goal?1:0)-(a.goal?1:0) || (pct(b.prog,b.goal)??-1)-(pct(a.prog,a.goal)??-1));
+
+  /* ---- balance to be spent (month) ---- */
+  const bMo = per.length===4 ? (per===curMo.slice(0,4) ? curMo : MOS[11]) : per;
+  // balance to be spent = what is in Mesada (at the end of a past month, today otherwise)
+  const bM = mesadaAcc(), bPast = bMo < curMo;
+  const bBal = bM ? (balances(bPast ? lastDay(bMo) : today())[bM] || 0) : 0;
+  const dim = +lastDay(bMo).slice(8), daysLeft = bMo===curMo ? dim - (+today().slice(8)) + 1 : bMo>curMo ? dim : 0;
+  const perDay = daysLeft ? r2(bBal/daysLeft) : null;
+
+  /* ---- charts ---- */
+  const MA = mesadaAcc(), mName = esc(accName(MA) || "Mesada");
+  const CW = window.innerWidth < 700 ? 420 : window.innerWidth >= 1100 ? 560 : 760;
+  const sumTx = (key, f) => r2(DB.transactions.reduce((s,t)=>s + (!t.pending && t.date.startsWith(key) ? f(t) : 0), 0));
+  const expOf = key => sumTx(key, t => kindOf(t.type)==="expense" ? -t.amount : 0);
+  const savMo = mo => r2(savCats.reduce((s,c)=>s+(pl(mo,"categories",c.id)||0),0));
+  // Income vs expenses (the year of the period): income records, against expenses with the sinking-fund allocations on top
+  const YM = MONTHS_SHORT.map((_,i)=>`${Y}-${String(i+1).padStart(2,"0")}`), curY = curMo.slice(0,4);
+  const incY = YM.map(mo => sumTx(mo, t => kindOf(t.type)==="income" ? t.amount : 0));
+  const expY = YM.map(expOf), savY = YM.map(savMo);
+  // "Spread income": the year's income in equal parts over the months with records,
+  // from the first month with records up to this month (December in a closed year), not always over 12
+  const recIdx = YM.map((mo,i)=>DB.transactions.some(t=>t.date.startsWith(mo) && kindOf(t.type)!=="sonhos") ? i : -1).filter(i=>i>=0);
+  const sp0 = recIdx.length ? recIdx[0] : -1;
+  const sp1 = Y < curY ? 11 : Y === curY ? YM.indexOf(curMo) : (recIdx.length ? recIdx[recIdx.length-1] : -1);
+  const canSpreadY = sp0 >= 0 && sp1 >= sp0, spreadY = !!D.spreadY && canSpreadY;
+  const incYTot = r2(incY.reduce((a,b)=>a+b,0));
+  const incYS = spreadY ? YM.map((_,i)=> i>=sp0 && i<=sp1 ? r2(incYTot/(sp1-sp0+1)) : null) : incY;
+  // Monthly (the month of the period, or this month): what came into Mesada per day, against expenses;
+  // the Mesada balance at the end of the previous month counts as money in on day 1 (subtracted if negative)
+  const mMo = per.length===7 ? per : curMo, dimM = +lastDay(mMo).slice(8), pMo = prevMonth(mMo);
+  const DM = Array.from({length:dimM},(_,i)=>`${mMo}-${String(i+1).padStart(2,"0")}`);
+  const openBal = MA ? r2(balances(lastDay(pMo))[MA] || 0) : 0;
+  const incM = DM.map((d,i) => r2(sumTx(d, t => inflow(t, MA)) + (i===0 ? openBal : 0)));
+  const incMTot = r2(incM.reduce((a,b)=>a+b,0));
+  const incMS = D.spreadM ? DM.map(()=>r2(incMTot/dimM)) : incM;
+  const expM = DM.map(expOf), savM = D.savings ? DM.map(()=>r2(savMo(mMo)/dimM)) : null;
+
+  const chartSvg = c => {
+    const W=CW, H=260, L=56, R=14, T=14, BM=30, w=W-L-R, h=H-T-BM, n=c.BL.length;
+    const top = c.exp.map((v,i)=>v + (c.sav ? c.sav[i] : 0)), iv = c.inc.filter(v=>v!=null);
+    // below zero only when it matters (a negative Mesada balance on day 1), not for a small refund
+    const hi = Math.max(10, ...iv, ...top), lo0 = Math.min(0, ...iv, ...c.exp), lo = lo0 < -hi*0.05 ? lo0 : 0;
+    const raw = (hi-lo)/4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = Math.ceil(raw/mag)*mag;
+    const y0 = Math.floor(lo/step)*step, y1 = Math.ceil(hi/step)*step;
+    const X = i => L + (i/(n-1))*w, Yv = v => T + h - ((v-y0)/(y1-y0))*h, cw = w/(n-1);
+    const line = (vals,a,b) => { let d=""; for (let i=a;i<=b;i++) d += `${i>a?"L":"M"}${X(i)},${Yv(vals[i])} `; return d; };
+    const area = (vals,base,a,b) => { let d = line(vals,a,b); for (let i=b;i>=a;i--) d += `L${X(i)},${Yv(base?base[i]:0)} `; return d + "Z"; };
+    let g = "";
+    for (let v=y0; v<=y1+1e-9; v+=step) g += `<line x1="${L}" x2="${W-R}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="${Math.abs(v)<1e-9?"#c3cad4":"#e5e9ef"}" stroke-width="1"/><text x="${L-8}" y="${Yv(v)+4}" text-anchor="end" class="ax">${Math.round(v).toLocaleString("en-IE")}</text>`;
+    if (c.sel>=0) g += `<rect x="${X(c.sel)-cw/2}" y="${T}" width="${cw}" height="${h}" fill="#0f172a" opacity=".05" rx="4"/>`;
+    g += c.BL.map((l,i)=>(!c.sparse || i===0 || i===n-1 || (i+1)%5===0 || i===c.sel) ? `<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="ax${i===c.sel?" axs":""}">${l}</text>` : "").join("");
+    // income only where it has values (the spread line covers only the months with records)
+    const ia = c.inc.findIndex(v=>v!=null), ib = c.inc.length-1-[...c.inc].reverse().findIndex(v=>v!=null);
+    if (ia>=0) g += ib>ia ? `<path d="${area(c.inc,null,ia,ib)}" fill="${CH.income}" opacity=".18"/><path d="${line(c.inc,ia,ib)}" fill="none" stroke="${CH.income}" stroke-width="2" stroke-dasharray="${c.dash?"6 4":"0"}"/>`
+      : `<circle cx="${X(ia)}" cy="${Yv(c.inc[ia])}" r="4" fill="${CH.income}"/>`;
+    g += `<path d="${area(c.exp,null,0,n-1)}" fill="${CH.expense}" opacity=".55"/><path d="${line(c.exp,0,n-1)}" fill="none" stroke="${CH.expense}" stroke-width="2"/>`;
+    if (c.sav) g += `<path d="${area(top,c.exp,0,n-1)}" fill="${CH.saving}" opacity=".5"/><path d="${line(top,0,n-1)}" fill="none" stroke="${CH.saving}" stroke-width="2"/>`;
+    g += `<line class="cx" x1="0" x2="0" y1="${T}" y2="${T+h}" stroke="#0f172a" stroke-width="1" opacity="0"/>`;
+    g += c.BL.map((_,i)=>`<rect class="hit" data-i="${i}" x="${X(i)-cw/2}" y="${T}" width="${cw}" height="${h}" fill="transparent"/>`).join("");
+    return `<svg viewBox="0 0 ${W} ${H}" class="dchart" id="${c.id}" role="img" aria-label="${c.aria}">${g}</svg>`;
+  };
+  const tipRow = (color, label, v) => `<div><i style="background:${color}"></i>${label}<span>${eur(v)}</span></div>`;
+  const tipNet = v => `<div class="net">In − out<span class="${vcls(v)}">${eur(v)}</span></div>`;
+  const charts = [
+    {id:"chY", BL:MONTHS_SHORT, BT:MONTHS_LONG.map(x=>`${x} ${Y}`), sparse:false, sel: per.length===7 ? YM.indexOf(per) : -1,
+      inc:incYS, dash:spreadY, exp:expY, sav:savY, aria:`Income, expenses and sinking funds per month of ${Y}`,
+      tip: i => (incYS[i]!=null ? tipRow(CH.income, spreadY ? "Income (spread)" : "Income", incYS[i]) : "") + tipRow(CH.expense, "Expenses", expY[i]) + tipRow(CH.saving, "Sinking funds", savY[i])
+        + (incYS[i]!=null ? tipNet(r2(incYS[i]-expY[i]-savY[i])) : "")},
+    {id:"chM", BL:DM.map(d=>String(+d.slice(8))), BT:DM.map(d=>`${+d.slice(8)} ${MONTHS_SHORT[+mMo.slice(5)-1]} ${mMo.slice(0,4)}`), sparse:true, sel: mMo===curMo ? +today().slice(8)-1 : -1,
+      inc:incMS, dash:!!D.spreadM, exp:expM, sav:savM, aria:`Money into ${mName}, expenses and sinking funds per day of ${esc(monthLabel(mMo))}`,
+      tip: i => tipRow(CH.income, `Into ${mName}${D.spreadM ? " (spread)" : ""}`, incMS[i])
+        + (i===0 && !D.spreadM && openBal ? `<span class="sub">incl. ${eur(openBal)} left at the end of ${esc(monthLabel(pMo))}</span>` : "")
+        + tipRow(CH.expense, "Expenses", expM[i]) + (savM ? tipRow(CH.saving, "Sinking funds", savM[i]) : "") + tipNet(r2(incMS[i]-expM[i]-(savM?savM[i]:0)))}
+  ];
+  const leg = (color, label) => `<span><i style="background:${color}"></i>${label}</span>`;
+  // what each area includes is in the ⓘ of the chart
+  const chartCard = (c, title, toggles, legend, note) => `<section class="pcard" style="--c:#334155"><div class="band"><h3>${title}</h3>${infoIcon(note)}${toggles}</div>
+      <div class="dleg">${legend}</div>
+      <div class="dchartwrap" style="padding-bottom:10px">${chartSvg(c)}<div class="dtip"></div></div></section>`;
+  const yearCard = chartCard(charts[0], `Income vs expenses · ${esc(Y)}`,
+    `<label class="tgl"${canSpreadY?"":` title="No records in ${esc(Y)} yet"`}><input type="checkbox" id="dSpreadY"${spreadY?" checked":""}${canSpreadY?"":" disabled"}> Spread income</label>`,
+    leg(CH.income, `Income records${spreadY?" (spread)":""}`) + leg(CH.expense, "Expenses (Planned + Flexible)") + leg(CH.saving, "Sinking funds (allocated)"),
+    `Income = records of the Income type in each month.${spreadY ? `\nSpread: the year's income in equal parts over ${MONTHS_SHORT[sp0]}–${MONTHS_SHORT[sp1]}, the months with records.` : ""}\nExpenses = Planned + Flexible spending, net of refunds.\nSinking funds = what was allocated to them in the month, shown on top of expenses.`);
+  const monthCard = chartCard(charts[1], `Monthly · ${esc(monthLabel(mMo))}`,
+    `<label class="tgl"><input type="checkbox" id="dSpreadM"${D.spreadM?" checked":""}> Spread into ${mName}</label>
+     <label class="tgl"><input type="checkbox" id="dSav"${D.savings?" checked":""}> <span class="full">Sinking funds</span><span class="short">Sinking</span></label>`,
+    leg(CH.income, `Into ${mName}${D.spreadM?" (spread)":""} + last month's balance`) + leg(CH.expense, "Expenses (Planned + Flexible)") + (savM ? leg(CH.saving, "Sinking funds (allocated)") : ""),
+    `Into ${mName} = income, transfers and loans that came into ${mName}.\n${D.spreadM
+      ? `Spread: the total, including the ${mName} balance at the end of ${esc(monthLabel(pMo))} (${eur(openBal)}), evenly over the days of the month.`
+      : `Day 1 includes the ${mName} balance at the end of ${esc(monthLabel(pMo))} (${eur(openBal)}${openBal<0?", subtracted":""}).`}\nExpenses = Planned + Flexible spending, net of refunds.${savM ? "\nSinking funds = this month's allocation, spread over the days, shown on top of expenses." : ""}`);
+
+  /* ---- html ---- */
+  const sel = (key, opts) => `<select class="dsel" data-dash="${key}">${opts.map(([v,l])=>`<option value="${v}"${D[key]===v?" selected":""}>${l}</option>`).join("")}</select>`;
+  const bar = (frac, color, over) => `<div class="dtrack"><div class="dfill" style="width:${Math.max(0,Math.min(1,frac))*100}%;background:${over?"var(--neg)":color}"></div></div>`;
+  const periodLabel = per.length===4 ? `Year ${per}` : monthLabel(per);
+  // clean top of a card: one number in large, and under it a bar when there is something to compare
+  const meter = (a, b, label, color, over) => `<div class="dmeter">${bar(b ? a/b : (a ? 1 : 0), color, over)}<span>${label}</span></div>`;
+  const dtopx = (k, v, extra="") => `<div class="dtopx"><div class="k">${k}</div><div class="v">${v}</div>${extra}</div>`;
+  const expLabel = {category:"Category", group:"Group", nature:"Nature"}[D.exp];
+
+  // one card per expense section (Planned, Flexible); the Category/Group/Nature choice applies to both
+  const expCard = ty => {
+    const isFlex = ty.id===occ?.id, cats = expCats.filter(c=>c.type===ty.id), tTx = expTx.filter(t=>t.type===ty.id);
+    const alloc = r2(MOS.reduce((s,mo)=>{ const sec = pl(mo,"sections",ty.id); return s + (sec!=null ? sec : cats.reduce((x,c)=>x+(pl(mo,"categories",c.id)||0),0)); },0));
+    const spent = r2(-tTx.reduce((s,t)=>s+t.amount,0)), avail = r2(alloc - spent);
+    const rows = {}, row = k => rows[k] = rows[k] || {label:k, planned:0, spent:0, poolSpent:0, onlyPool:true};
+    tTx.forEach(t => { const c = byId(DB.categories,t.category), r = row(expKey(c)); r.spent -= t.amount; if (inPool(t)) r.poolSpent -= t.amount; else r.onlyPool = false; });
+    cats.forEach(c => { const v = plannedCat(c.id); if (v){ const r = row(expKey(c)); r.planned += v; r.onlyPool = false; } });
+    const list = Object.values(rows).map(r=>({...r, planned:r2(r.planned), spent:r2(r.spent), poolSpent:r2(r.poolSpent)}))
+      .filter(r=>r.planned||r.spent).sort((a,b)=>Math.max(b.planned,b.spent)-Math.max(a.planned,a.spent));
+    let body = list.map(r => {
+      const isPool = r.onlyPool && r.poolSpent, p = pct(r.spent, spent);
+      const av = isPool ? `<span class="muted" title="Not planned: paid from the free pool">pool</span>` : `<b class="${gr(r2(r.planned-(r.spent-r.poolSpent)))}">${eur(r2(r.planned-(r.spent-r.poolSpent)))}</b>${r.poolSpent?`<small>+ ${eur(r.poolSpent)} from pool</small>`:""}`;
+      return `<div class="drow"><span class="dl" title="${esc(r.label)}">${esc(r.label)}</span><span class="dp">${fmtPct(p)}</span>${bar(spent?r.spent/spent:0, typeColor(ty.id))}
+        <span class="dv">${av}</span><span class="ds">${eur(r.spent)} / ${isPool?"pool":eur(r.planned)}</span></div>`; }).join("");
+    // the free pool is a line of the Flexible table, with the same name as in Planning
+    if (isFlex && (pool || poolSpent)) body += `<div class="drow dpool"><span class="dl">Free pool</span><span class="dp"></span><span></span>
+        <span class="dv"><b class="${gr(poolAvail)}">${eur(poolAvail)}</b></span><span class="ds">${eur(poolSpent)} / ${eur(pool)}</span></div>`;
+    return `<section class="pcard" style="--c:${typeColor(ty.id)}"><div class="band"><h3>${esc(ty.name)}</h3></div>
+        ${dtopx("Available", `<b class="${gr(avail)}">${eur(avail)}</b>`, meter(spent, alloc, `Spent ${eur(spent)} of ${eur(alloc)} ${isFlex ? "in pool" : "planned"}`, typeColor(ty.id), spent > alloc))}
+        <div class="dhead"><span>${expLabel}</span><span title="Share of what was spent in this section">% of total</span><span></span><span>Available</span><span>Spent / planned</span></div>
+        <div class="dbody">${body || '<p class="muted dempty">Nothing in this period.</p>'}</div></section>`;
+  };
+  const incHtml = incRows.length ? incRows.map(r => { const sh = r2(r.received - r.expected);
+    const totRec = r2(incRows.reduce((s2,x)=>s2+Math.max(0,x.received),0)), w = pct(Math.max(0,r.received), totRec);
+    return `<div class="drow"><span class="dl" title="${esc(r.label)}">${esc(r.label)}</span><span class="dp">${fmtPct(w)}</span>${bar(totRec?Math.max(0,r.received)/totRec:0, "var(--t-income)")}
+      <span class="dv"><b class="${sh<0?"neg":"pos"}">${sh>0?"+":""}${eur(sh)}</b></span><span class="ds">${eur(r.received)} / ${r.expected?eur(r.expected):"—"}</span></div>`; }).join("") : '<p class="muted dempty">Nothing in this period.</p>';
+  const savHtml = savRows.length ? savRows.map(r => { const p = pct(r.prog, r.goal);
+    return `<div class="drow sv"><span class="dl" title="${esc(r.label)}">${esc(r.label)}</span><span class="dp ${p>=100?"pos":""}">${fmtPct(p)}</span>${bar(r.goal?r.prog/r.goal:0, "var(--t-saving)")}
+      <span class="ds">${eur(r.prog)} / ${r.goal?eur(r.goal):'<span class="muted">no goal</span>'}</span></div>`; }).join("") : '<p class="muted dempty">No sinking funds.</p>';
+
+  m.innerHTML = `
+    <div class="pbar"><select id="dPer" style="max-width:240px">
+      ${years.map(y=>`<optgroup label="${y}"><option value="${y}"${per===y?" selected":""}>Whole year ${y}</option>${MONTHS_SHORT.map((_,i)=>`${y}-${String(i+1).padStart(2,"0")}`).map(x=>`<option value="${x}"${x===per?" selected":""}>${esc(monthLabel(x))}</option>`).join("")}</optgroup>`).join("")}
+    </select>
+    <label class="dby">Expenses by <select id="dExp">${[["category","Category"],["group","Group"],["nature","Nature"]].map(([v,l])=>`<option value="${v}"${D.exp===v?" selected":""}>${l}</option>`).join("")}</select></label>
+    <span class="hint">${esc(periodLabel)} · pending transfers not counted</span></div>
+
+    <div class="dbig">
+      <div class="bigcard"><div class="k">Balance to be spent</div><div class="v ${bBal<0?"neg":""}">${eur(bBal)}</div><div class="s">${esc(accName(bM) || "Mesada")} ${bPast ? "at the end of " + esc(monthLabel(bMo)) : "balance today"}</div></div>
+      <div class="bigcard"><div class="k">Per day</div><div class="v ${perDay!=null&&perDay<0?"neg":""}">${perDay==null?"—":eur(perDay)}</div><div class="s">${perDay==null?"month closed":`${daysLeft} day${daysLeft===1?"":"s"} left${bMo===curMo?", today included":""}`}</div></div>
+    </div>
+
+    <div class="dcharts">${yearCard}${monthCard}</div>
+
+    <div class="dgrid">
+      <div>${expTypes.map(expCard).join("")}</div>
+      <div>
+        <section class="pcard" style="--c:var(--t-income)"><div class="band"><h3>Income</h3>${sel("inc",[["category","Category"],["group","Group"]])}</div>
+          ${dtopx("Shortfall", `<b class="${incShort<0?"neg":"pos"}">${incShort>0?"+":""}${eur(incShort)}</b>`, meter(incRec, incExp, `Received ${eur(incRec)} of ${eur(incExp)} expected`, "var(--t-income)", false))}
+          <div class="dhead"><span>${D.inc==="group"?"Group":"Category"}</span><span title="Share of what was received in the period">% of total</span><span></span><span>Shortfall</span><span>Received / expected</span></div>
+          <div class="dbody">${incHtml}</div></section>
+        <section class="pcard" style="--c:var(--t-saving)"><div class="band"><h3>Sinking funds</h3></div>
+          ${dtopx("Allocated", `<b>${eur(savAllocPer)}</b>`)}
+          <div class="dhead sv"><span>Fund</span><span>%</span><span></span><span>Progress / goal</span></div>
+          <div class="dbody">${savHtml}</div></section>
+      </div>
+    </div>`;
+
+  $("#dPer").onchange = e => { D.period = e.target.value; renderSummary(m); };
+  $("#dExp").onchange = e => { D.exp = e.target.value; renderSummary(m); };
+  $("#dSpreadY").onchange = e => { D.spreadY = e.target.checked; renderSummary(m); };
+  $("#dSpreadM").onchange = e => { D.spreadM = e.target.checked; renderSummary(m); };
+  $("#dSav").onchange = e => { D.savings = e.target.checked; renderSummary(m); };
+  m.querySelectorAll("select[data-dash]").forEach(el => el.onchange = () => { D[el.dataset.dash] = el.value; renderSummary(m); });
+  // chart hover: crosshair + tooltip, for each chart
+  charts.forEach(c => {
+    const svg = $(`#${c.id}`, m), tip = svg.parentElement.querySelector(".dtip"), cx = svg.querySelector(".cx");
+    svg.querySelectorAll(".hit").forEach(h => {
+      h.addEventListener("mouseenter", () => { const i = +h.dataset.i, x = +h.getAttribute("x") + +h.getAttribute("width")/2;
+        cx.setAttribute("x1",x); cx.setAttribute("x2",x); cx.setAttribute("opacity",".35");
+        tip.innerHTML = `<b>${c.BT[i]}</b>${c.tip(i)}`;
+        const r = svg.getBoundingClientRect(), px = x / CW * r.width;
+        tip.style.left = Math.min(r.width-190, Math.max(0, px + 12)) + "px"; tip.style.opacity = 1; });
+      h.addEventListener("mouseleave", () => { tip.style.opacity = 0; cx.setAttribute("opacity","0"); });
+    });
+  });
+}
+
+/* ---------- manual order ---------- */
+// the order of DB.categories, DB.accounts and DB.natures is the manual order; new items go to the end.
+// Groups (of expense categories, of accounts): what is stored, then groups not stored yet at the end, in order of first appearance
+const GROUP_KEY = {cat:"groupOrder", acc:"accountGroupOrder"};
+function groupList(scope){
+  const used = [...new Set((scope==="acc" ? DB.accounts : DB.categories.filter(c=>kindOf(c.type)==="expense")).map(x=>x.group).filter(Boolean))];
+  const st = DB[GROUP_KEY[scope]] || [];
+  return [...st.filter(g=>used.includes(g)), ...used.filter(g=>!st.includes(g))];
+}
+function moveGroup(scope, name, dir){
+  const list = groupList(scope), i = list.indexOf(name), j = i + dir;
+  if (i<0 || j<0 || j>=list.length) return false;
+  [list[i], list[j]] = [list[j], list[i]];
+  DB[GROUP_KEY[scope]] = [...list, ...(DB[GROUP_KEY[scope]]||[]).filter(g=>!list.includes(g))];
+  setDirty(true); return true;
+}
+// up / down: swap places with the neighbour in the list as it is shown
+function moveItem(arr, x, peers, dir){
+  const i = peers.indexOf(x), j = i + dir; if (i<0 || j<0 || j>=peers.length) return false;
+  const a = arr.indexOf(x), b = arr.indexOf(peers[j]); [arr[a], arr[b]] = [arr[b], arr[a]];
+  setDirty(true); return true;
+}
+const arrowBtns = (data, i, n) => `<button class="ib mv" title="Move up" data-dir="-1" ${data}${i<=0?" disabled":""}>↑</button><button class="ib mv" title="Move down" data-dir="1" ${data}${i>=n-1?" disabled":""}>↓</button>`;
+
+/* ---------- fixed links ---------- */
+// each function always uses the same account; those accounts cannot be archived or deleted (name and group can change)
+function sonhosType(){ return DB.types.find(t=>t.kind==="sonhos") || null; }
+function LINKS(){
+  return [
+    {fn:"Income", note:"goes into", id: inboxAcc()},
+    {fn:"Planned and Flexible", note:"come out of", id: mesadaAcc()},
+    {fn:"Sinking funds", note:"go to", id: DB.types.find(t=>t.kind==="saving")?.account || null},
+    {fn:"Goals", note:"are kept in", id: sonhosType()?.account || null},
+    {fn:"Arcade", note:"no tab yet", id: DB.links?.arcade || null}];
+}
+function isLinked(id){ return !!id && LINKS().some(l=>l.id===id); }
+
+/* ---------- Sonhos ---------- */
+const txNum = t => parseInt(String(t.id).replace(/\D/g,"")) || 0;
+const lastTxNum = () => DB.transactions.reduce((m,t)=>Math.max(m, txNum(t)), 0);
+const goalMove = (date, category, amount, note) => ({id:"gm_"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), date, category, amount, txSeq:lastTxNum(), ...(note?{note}:{})});
+// everything that moves the goals, in order: by date and, on the same day, in the order it was recorded
+// (a move keeps the number of the last transaction that existed when it was made: txSeq)
+function goalEvents(day){
+  const ty = sonhosType(); if (!ty) return [];
+  const ids = new Set(DB.categories.filter(c=>c.type===ty.id).map(c=>c.id)), ev = [];
+  DB.goalMoves.forEach((mv,i) => { if (mv.date<=day && ids.has(mv.category)) ev.push({d:mv.date, q:(mv.txSeq||0)+0.5, i, g:mv.category, a:mv.amount}); });
+  DB.transactions.forEach((t,i) => { if (!t.pending && t.date<=day && t.category && ids.has(t.category)) ev.push({d:t.date, q:txNum(t), i, g:t.category, a:t.amount, tx:true}); });
+  return ev.sort((a,b) => a.d<b.d ? -1 : a.d>b.d ? 1 : (a.q-b.q || a.i-b.i));
+}
+// saved per goal = Add to goal − Take out + its transactions. Spending can take it below zero:
+// the goal is then shown in red, and a negative goal does not add to Free.
+function goalSaved(day){
+  const ty = sonhosType(), out = {}; if (!ty) return out;
+  DB.categories.forEach(c => { if (c.type===ty.id) out[c.id] = 0; });
+  goalEvents(day).forEach(e => out[e.g] = r2(out[e.g] + e.a));
+  return out;
+}
+// where a goal stands, always worked out from its history (editing or deleting a line changes it):
+// reached = saved got to the price; complete = it reached the price, then had a spending, and saved came back to exactly
+// zero (by the spending, or a Take out of what was left). Putting money in again after that starts it over.
+function goalStatus(g, day){
+  const p = g.goal; let v = 0, reached = false, spent = false, complete = false, spendAt = null, spendTop = 0;
+  goalEvents(day || today()).forEach(e => { if (e.g !== g.id) return;
+    const before = v; v = r2(v + e.a);
+    if (complete && e.a > 0){ reached = spent = false; spendAt = null; }
+    complete = false;
+    if (p && v >= p) reached = true;
+    if (reached && e.tx && e.a < 0 && !spent){ spent = true; spendAt = e.d; spendTop = before; }
+    if (reached && spent && v === 0) complete = true;
+  });
+  return {saved:v, complete, pinned: !complete && !!p && v >= p, spendAt, spendTop};
+}
+// a goal below zero is a debt to that goal: Free = account balance − all the goals (the negative ones too),
+// shown with the total debt next to it. What can really be added = Free − debt (= balance − the goals above zero).
+function sonhosState(){
+  const ty = sonhosType(); if (!ty?.account) return null;
+  const day = today(), saved = goalSaved(day), bal = r2(balances(day)[ty.account] || 0);
+  const inGoals = r2(Object.values(saved).reduce((s,v)=>s+Math.max(0,v),0)), debt = r2(Object.values(saved).reduce((s,v)=>s+Math.max(0,-v),0));
+  return {bal, saved, inGoals, debt, free:r2(bal - inGoals + debt), avail:r2(bal - inGoals)};
+}
+// a change that leaves Free below zero, or takes a goal (further) below zero, asks first
+function sonhosWarn(a, b){
+  if (!a || !b) return "";
+  const out = [];
+  if (b.avail < 0 && b.avail < a.avail) out.push(b.debt ? `Free minus what the goals are owed would be ${eur(b.avail)}.` : `Free would be ${eur(b.free)}.`);
+  Object.keys(b.saved).forEach(id => { if (b.saved[id] < 0 && b.saved[id] < (a.saved[id] ?? 0)) out.push(`${catName(id)} has ${eur(a.saved[id] ?? 0)} saved: it would be at ${eur(b.saved[id])}, below zero.`); });
+  return out.join("\n");
+}
+function withSonhosCheck(apply, undo){
+  const a = sonhosState(); apply();
+  const w = sonhosWarn(a, sonhosState());
+  if (w && !confirm(w + "\n\nKeep the change anyway?")){ undo(); return false; }
+  return true;
+}
+const WARN = '<span class="gwarn" title="Below zero: spending passed what was saved">⚠</span>';
+// a small window in #dlg, with the look of a card (coloured band); it redraws the current tab when it closes
+function goalDialog(html, wire){
+  const d = $("#dlg"); d.innerHTML = html; d.classList.add("card-dlg");
+  const finish = () => { d.onclose = null; d.classList.remove("card-dlg"); if (d.open) d.close(); render(); };
+  d.onclose = () => { if (!d.open) finish(); };   // a late close event from the window before is ignored
+  wire(finish, d); d.showModal();
+}
+// Add to goal: the same window everywhere (the band button, a goal, editing a move in Activity).
+// + adds to the goal from Free, − takes it out back to Free. Never more than Free, never more than the goal has.
+function moveWindow({goal, move}){
+  const ty = sonhosType(), day = today();
+  const goals = DB.categories.filter(c=>c.type===ty.id && (!c.archived || c.id===(move?.category ?? goal)));
+  if (!goals.length) return;
+  const sel = move?.category ?? goal ?? goals[0].id, neg0 = move ? move.amount < 0 : false;
+  goalDialog(`<section class="pcard" style="--c:var(--t-sonhos)"><div class="band"><h3>${move ? "Edit move" : "Add to goal"}</h3></div>
+    <div class="cbody">
+      <div class="row c12">
+        <div><label class="f req">Date</label><input type="date" id="gmDate" value="${esc(move?.date ?? day)}" max="${esc(day)}"></div>
+        <div><label class="f req">Amount</label><div class="amtwrap"><button type="button" class="sgn ${neg0?"minus":"plus"}" id="gmSgn" title="Switch sign">${neg0?"−":"+"}</button><input class="amount" id="gmAmt" inputmode="decimal" placeholder="1.00" autocomplete="off" value="${move ? esc(Math.abs(move.amount).toFixed(2)) : ""}"></div>
+          <div class="hint"><b>+</b> adds to the goal from Free, <b>−</b> takes it out, back to Free.</div></div>
+      </div>
+      <div class="row"><div><label class="f req">Goal</label><select id="gmGoal">${goals.map(g=>`<option value="${esc(g.id)}"${g.id===sel?" selected":""}>${esc(g.name)}</option>`).join("")}</select></div></div>
+      <div class="gmstat" id="gmStat"></div>
+      <div class="err" id="gmErr"></div>
+      <div class="addrow"><button class="btn big" id="gmOk"></button><button class="btn" id="gmClose">Cancel</button></div>
+    </div></section>`, (finish) => {
+    // the limits are those without the move being edited
+    const base = () => { if (!move) return sonhosState(); const i = DB.goalMoves.indexOf(move); DB.goalMoves.splice(i,1);
+      try { return sonhosState(); } finally { DB.goalMoves.splice(i,0,move); } };
+    const B = base();
+    const neg = () => $("#gmSgn").classList.contains("minus");
+    const setSign = m => { const b = $("#gmSgn"); b.classList.toggle("minus", m); b.classList.toggle("plus", !m); b.textContent = m ? "−" : "+";
+      const ok = $("#gmOk"); ok.textContent = m ? "Take out" : "Add to goal"; ok.className = "btn big " + (m ? "bneg" : "bpos"); stat(); };
+    const stat = () => { const g = $("#gmGoal").value, s = B.saved[g] || 0;
+      $("#gmStat").innerHTML = `<div><span class="k">In ${esc(catName(g))}</span><b class="${s<0?"neg":""}">${eur(s)}</b></div><div><span class="k">Free</span><b class="${B.free<0?"neg":""}">${eur(B.free)}${B.debt?` <span class="gdebt">${eur(-B.debt)}</span>`:""}</b></div>`; };
+    $("#gmSgn").onclick = () => { setSign(!neg()); $("#gmAmt").focus(); };
+    $("#gmAmt").addEventListener("input", e => { const el = e.target, mm = el.value.match(/^\s*([+\-−])/);
+      if (mm){ setSign(mm[1] !== "+"); el.value = el.value.replace(/^\s*[+\-−]\s*/, ""); } });
+    $("#gmGoal").onchange = stat;
+    setSign(neg0);
+    const err = t => { $("#gmErr").textContent = t; };
+    const ok = () => {
+      const date = $("#gmDate").value, v = parsePlan($("#gmAmt").value), g = $("#gmGoal").value, s = B.saved[g] || 0;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > day) return err("Pick a date up to today.");
+      if (v==null || Number.isNaN(v) || !v) return err("Use a positive amount, e.g. 50 or 12.50.");
+      if (neg()){
+        if (s <= 0) return err(`${catName(g)} has nothing saved, so nothing can be taken out.`);
+        if (v > s) return err(`${catName(g)} only has ${eur(s)} saved: you can take out up to that.`);
+      } else {
+        // only the part above zero comes from Free (a goal below zero is brought back to zero first)
+        // never more than exists: Free − all the debts, plus this goal's own debt
+        const most = r2(Math.max(0, B.avail) + Math.max(0, -s));
+        if (v > most) return err(most <= 0 ? "There is nothing free to add: Free is used up by what the goals are owed." :
+          `You can add up to ${eur(most)} to ${catName(g)}: Free${B.debt ? ` minus what the goals are owed (${eur(B.avail)})` : ` (${eur(B.avail)})`}${s<0 ? `, plus the ${eur(-s)} this goal is owed` : ""}.`);
+      }
+      const amount = neg() ? -v : v;
+      if (move) Object.assign(move, {date, category:g, amount});
+      else DB.goalMoves.push(goalMove(date, g, amount));
+      setDirty(true); finish(); toast(neg() ? `${eur(v)} taken out of ${catName(g)}, back to Free` : `${eur(v)} added to ${catName(g)}`);
+    };
+    $("#gmOk").onclick = ok; $("#gmClose").onclick = finish;
+    $("#gmAmt").addEventListener("keydown", e => { if (e.key==="Enter"){ e.preventDefault(); ok(); } });
+    setTimeout(()=>$("#gmAmt").focus(), 0);
+  });
+}
+// a goal: progress circle, the price, saved and what is missing, and a line of what was saved over time
+function goalWindow(g){
+  const day = today(), gs = goalStatus(g, day), s = gs.saved, p = g.goal, done = gs.complete, pc = p && !done ? Math.max(0, s/p) : 0;
+  const R = 46, C = 2*Math.PI*R;
+  const donut = p ? `<svg viewBox="0 0 120 120" class="gdonut" aria-label="${(Math.round(pc*1000)/10).toFixed(1)}% of the price"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#eef1f5" stroke-width="13"/>
+      ${pc > 0 ? `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${pc>=1?"var(--pos)":"var(--t-sonhos)"}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${Math.min(1,pc)*C} ${C}" transform="rotate(-90 60 60)"/>` : ""}
+      <text x="60" y="66" text-anchor="middle" class="gdpct">${(Math.round(pc*1000)/10).toFixed(1)}%</text></svg>` : "";
+  // saved over time: a step line from the first move to today; the price as a dashed line. No numbers, only the two dates.
+  const ev = goalEvents(day).filter(e=>e.g===g.id);
+  let chart = '<p class="muted gempty">Nothing added yet.</p>';
+  if (ev.length){
+    const t = d => new Date(d+"T00:00:00").getTime(), t0 = t(ev[0].d), t1 = Math.max(t(day), t0 + 864e5);
+    const pts = []; let v = 0; ev.forEach(e => { pts.push([t(e.d), v]); v = r2(v + e.a); pts.push([t(e.d), v]); }); pts.push([t1, v]);
+    const vals = pts.map(x=>x[1]).concat([0], p ? [p] : []), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi-lo || 1) * .08;
+    const W = 520, H = 150, X = x => 4 + (x-t0)/(t1-t0)*(W-8), Y = y => H - 4 - (y-(lo-pad))/((hi+pad)-(lo-pad))*(H-8);
+    const path = pts.map((q,i)=>`${i?"L":"M"}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(" ");
+    const fmt = d => new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+    chart = `<svg viewBox="0 0 ${W} ${H}" class="gline" preserveAspectRatio="none" role="img" aria-label="Saved over time">
+        ${lo<0 ? `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#c3cad4" stroke-width="1" vector-effect="non-scaling-stroke"/>` : ""}
+        ${p ? `<line x1="0" x2="${W}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" opacity=".55"/>` : ""}
+        ${done && gs.spendAt ? `<rect x="${X(t(gs.spendAt)).toFixed(1)}" y="${Y(gs.spendTop).toFixed(1)}" width="${Math.max(2, Math.min(W*.07, X(t1)-X(t(gs.spendAt)))).toFixed(1)}" height="${(Y(0)-Y(gs.spendTop)).toFixed(1)}" fill="var(--pos)" fill-opacity=".12" stroke="var(--pos)" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"><title>Spent</title></rect>` : ""}
+        <path d="${path}" fill="none" stroke="${s<0?"var(--neg)":"var(--t-sonhos)"}" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+      <div class="glinex"><span>${fmt(t0)}</span><span>${fmt(t(day))}</span></div>`;
+  }
+  goalDialog(`<section class="pcard" style="--c:${s<0?"var(--neg)":"var(--t-sonhos)"}"><div class="band"><h3>${esc(g.name)}</h3>${s<0?WARN:""}</div>
+    <div class="cbody">
+      <div class="gdet">${donut}
+        <div class="gdnum">${p ? `<div class="k">Price</div><div class="gprice">${eur(p)}</div>` : ""}
+          <div class="gdpair"><div><div class="k">Saved</div><b class="${s<0?"neg":""}">${eur(s)}</b></div>${done ? `<div><div class="k">Status</div><b class="pos">Complete</b></div>` : p ? `<div><div class="k">Missing</div><b>${eur(r2(Math.max(0, p - s)))}</b></div>` : ""}</div></div>
+      </div>
+      <div class="gchart">${chart}</div>
+      <div class="addrow"><button class="btn big bpos" id="gdAdd"${g.archived?" disabled":""}>Add to goal</button><button class="btn" id="gdClose">Close</button></div>
+    </div></section>`, (finish, d) => {
+    $("#gdClose").onclick = finish;
+    // the close event comes later: open the next window only after it
+    $("#gdAdd").onclick = () => { d.onclose = null; d.addEventListener("close", () => setTimeout(() => moveWindow({goal:g.id}), 0), {once:true}); d.close(); d.classList.remove("card-dlg"); };
+  });
+}
+function renderSonhos(m){
+  const ty = sonhosType(), day = today();
+  if (!ty || !ty.account){ m.innerHTML = `<div class="panel"><p class="muted">This file has no Sonhos type or account.</p></div>`; return; }
+  const A = ty.account, AN = accName(A), {bal, saved, inGoals, debt, free} = sonhosState();
+  const goals = DB.categories.filter(c=>c.type===ty.id), arch = goals.filter(g=>g.archived);
+  const GS = Object.fromEntries(goals.map(g => [g.id, goalStatus(g, day)]));
+  const pinned = goals.filter(g=>!g.archived && GS[g.id].pinned), rest = goals.filter(g=>!g.archived && !GS[g.id].pinned), act = pinned.concat(rest);
+  const peersOf = g => g.archived ? [] : GS[g.id].pinned ? pinned : rest;   // ↑↓ move a goal within its part
+  const hasHist = g => DB.goalMoves.some(x=>x.category===g.id) || DB.transactions.some(t=>t.category===g.id);
+  const SINFO = `${AN} balance = what is in the ${AN} account today.\nIn goals = what is saved in the goals that are above zero.\nA goal below zero (red, ⚠) is a debt: it was spent, or an Add to goal was removed, beyond what it had.\nFree = ${AN} balance − all the goals, the ones below zero too. Next to it, in red, what the goals are owed.\nAdd to goal: + from Free, up to Free − what is owed (for a goal below zero, plus its own debt); − back to Free, up to what the goal has.\nSaved, per goal = added − taken out + its transactions.\nProgress = saved ÷ price, when the goal has a price.`;
+  const row = g => { const s = saved[g.id] || 0, p = g.goal, peers = peersOf(g), i = peers.indexOf(g), pc = p ? Math.round(s/p*1000)/10 : null, neg = s < 0, done = GS[g.id].complete;
+    return `<div class="grow${g.archived?" arch":""}${neg?" gneg":""}${GS[g.id].pinned?" gpin":""}" data-goal="${esc(g.id)}">
+      <span class="nm" title="${esc(g.name)}">${esc(g.name)}</span>
+      <div class="gprog">${neg ? `${WARN}<span>below zero</span>` : done ? `<b class="pos gdone">Complete</b>` : p ? `<div class="dtrack"><div class="dfill" style="width:${Math.min(1,s/p)*100}%;background:var(--t-sonhos)"></div></div><b class="${pc>=100?"pos":""}">${pc.toFixed(1)}%</b>` : `<span class="muted">no price</span>`}</div>
+      <span class="gnum"><b>${eur(s)}</b> <span>/ ${p ? eur(p) : "no price"}</span></span>
+      <div class="icons">${g.archived ? "" : arrowBtns(`data-gact="mv" data-id="${esc(g.id)}"`, i, peers.length)}
+        <button class="ib" title="Edit name and price" data-gact="edit" data-id="${esc(g.id)}">${ICON.edit}</button>
+        <button class="ib" title="${g.archived?"Unarchive":"Archive"}" data-gact="arch" data-id="${esc(g.id)}">${g.archived?ICON.unarchive:ICON.archive}</button>
+        ${hasHist(g) ? "" : `<button class="ib del" title="Delete" data-gact="del" data-id="${esc(g.id)}">${ICON.trash}</button>`}</div></div>`; };
+
+  // Activity: everything that moves the goals — Add to goal, Take out and spending of this type (with or without a goal)
+  const acts = [
+    ...DB.goalMoves.map((mv,i) => ({d:mv.date, q:(mv.txSeq||0)+0.5, i, mv})),
+    ...DB.transactions.map((t,i) => ({d:t.date, q:txNum(t), i, t})).filter(x => x.t.type===ty.id)
+  ].sort((a,b) => a.d<b.d ? 1 : a.d>b.d ? -1 : (b.q-a.q || b.i-a.i));
+  const dm = d => new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  const actRow = (x, k) => (k===0 || acts[k-1].d.slice(0,4)!==x.d.slice(0,4) ? `<div class="ayear">${esc(x.d.slice(0,4))}</div>` : "") + actLine(x);
+  const actLine = x => {
+    if (x.mv){ const mv = x.mv, add = mv.amount > 0;
+      return `<div class="arw" data-mv="${esc(mv.id)}"><span class="ad">${esc(dm(mv.date))}</span><b class="amt ${add?"pos":"neg"}">${signed(mv.amount)}</b><span class="ag">${esc(catName(mv.category))}</span><span class="aw">${add?"Add to goal":"Take out"}${mv.note==="archived"?' <span class="muted">(archived)</span>':""}</span>
+        <div class="icons"><button class="ib" title="Edit" data-aact="emv" data-id="${esc(mv.id)}">${ICON.edit}</button><button class="ib del" title="Delete" data-aact="dmv" data-id="${esc(mv.id)}">${ICON.trash}</button></div></div>`; }
+    const t = x.t;
+    return `<div class="arw" data-tx="${esc(t.id)}"><span class="ad">${esc(dm(t.date))}</span><b class="amt ${cls(t.amount)}">${signed(t.amount)}</b><span class="ag">${t.category ? esc(catName(t.category)) : "Free"}</span><span class="aw">${esc(details(t)) || (t.amount<0 ? "Spending" : "Refund")}</span>
+      <div class="icons"><button class="ib" title="Edit" data-aact="etx" data-id="${esc(t.id)}">${ICON.edit}</button><button class="ib del" title="Delete" data-aact="dtx" data-id="${esc(t.id)}">${ICON.trash}</button></div></div>`;
+  };
+
+  m.innerHTML = `<div class="scards">
+      <div class="card"><div class="k">${esc(AN)} balance</div><div class="v ${bal<0?"neg":""}">${eur(bal)}</div></div>
+      <div class="card"><div class="k">In goals</div><div class="v">${eur(inGoals)}</div></div>
+      <div class="card"><div class="k">Free</div><div class="v ${free<0?"neg":""}">${eur(free)}${debt ? ` <span class="gdebt" title="Owed to goals below zero">${eur(-debt)}</span>` : ""}</div></div>
+    </div>
+    <section class="pcard" style="--c:var(--t-sonhos)"><div class="band"><h3>Goals</h3>${infoIcon(SINFO)}<button class="btn bandbtn" id="gAddTo"${act.length?"":" disabled"}>Add to goal</button></div>
+      <div class="ghead"><span>Goal</span><span>Progress</span><span>Saved / Price</span><span></span></div>
+      ${act.map(row).join("") || '<p class="muted gempty">No goals yet.</p>'}
+      <div class="gadd"><input id="gNew" placeholder="New goal" autocomplete="off"><input id="gNewP" placeholder="Price (optional)" inputmode="decimal" style="max-width:170px"><button class="btn" id="gAdd">Add</button></div>
+      ${arch.length ? `<div class="gsub">Archived</div>${arch.map(row).join("")}` : ""}
+    </section>
+    <section class="pcard" style="--c:#334155"><div class="band"><h3>Activity</h3></div>
+      <div class="ahead"><span>Date</span><span>Amount</span><span>Goal</span><span>What</span><span></span></div>
+      ${acts.map(actRow).join("") || '<p class="muted gempty">Nothing yet.</p>'}
+    </section>`;
+
+  // new goal
+  const add = () => {
+    const name = $("#gNew").value.trim(); if (!name) return;
+    const pr = parsePlan($("#gNewP").value);
+    if (Number.isNaN(pr)){ $("#gNewP").style.outline = "2px solid var(--neg)"; toast("Use a positive number for the price, e.g. 250"); return; }
+    if (goals.some(g=>g.name.toLowerCase()===name.toLowerCase())){ alert("That name already exists."); return; }
+    DB.categories.push({id:newId("cat", "sonhos-" + name), name, type:ty.id, group:null, nature:null, goal:pr || null, archived:false});
+    setDirty(true); renderSonhos(m); setTimeout(()=>$("#gNew")?.focus(), 0);
+  };
+  $("#gAdd").onclick = add;
+  ["#gNew","#gNewP"].forEach(k => $(k).addEventListener("keydown", e => { if (e.key==="Enter"){ e.preventDefault(); add(); } }));
+  $("#gAddTo").onclick = () => moveWindow({});
+  m.querySelectorAll(".grow:not(.arch)").forEach(r => r.onclick = e => { if (e.target.closest(".icons, input")) return; goalWindow(byId(DB.categories, r.dataset.goal)); });
+
+  // edit a goal: name and price
+  const editGoal = g => goalDialog(`<section class="pcard" style="--c:var(--t-sonhos)"><div class="band"><h3>Edit goal</h3></div><div class="cbody">
+      <div class="row c2"><div><label class="f">Name</label><input id="geName" value="${esc(g.name)}" autocomplete="off"></div>
+      <div><label class="f">Price</label><input id="gePrice" inputmode="decimal" placeholder="optional" value="${g.goal==null?"":esc(Number(g.goal).toFixed(2))}"></div></div>
+      <div class="err" id="gmErr"></div>
+      <div class="addrow"><button class="btn big primary" id="gmOk">Save</button><button class="btn" id="gmClose">Cancel</button></div></div></section>`, finish => {
+    const err = t => { $("#gmErr").textContent = t; };
+    const ok = () => { const name = $("#geName").value.trim(), pr = parsePlan($("#gePrice").value);
+      if (!name) return err("The goal needs a name.");
+      if (goals.some(x=>x!==g && x.name.toLowerCase()===name.toLowerCase())) return err("That name already exists.");
+      if (Number.isNaN(pr)) return err("Use a positive number for the price, e.g. 250, or leave it empty.");
+      if (name!==g.name || (pr||null)!==(g.goal??null)){ g.name = name; g.goal = pr || null; setDirty(true); }
+      finish(); };
+    $("#gmOk").onclick = ok; $("#gmClose").onclick = finish;
+    ["#geName","#gePrice"].forEach(k => $(k).addEventListener("keydown", e => { if (e.key==="Enter"){ e.preventDefault(); ok(); } }));
+    setTimeout(()=>$("#geName").focus(), 0); });
+
+  m.querySelectorAll("button[data-gact]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const g = byId(DB.categories, b.dataset.id), s = saved[g.id] || 0, a = b.dataset.gact;
+    if (a==="mv"){ if (moveItem(DB.categories, g, peersOf(g), +b.dataset.dir)) renderSonhos(m); return; }
+    if (a==="edit") return editGoal(g);
+    if (a==="arch"){
+      if (g.archived){ g.archived = false; setDirty(true); renderSonhos(m); return; }
+      // archiving gives what is in the goal back to Free: a Take out, dated today
+      if (!confirm(`Archive “${g.name}”?${s>0 ? `\n\nIts ${eur(s)} go back to Free.` : s<0 ? `\n\nIt is at ${eur(s)}, below zero; that stays in its history.` : ""}`)) return;
+      if (s > 0) DB.goalMoves.push(goalMove(day, g.id, -s, "archived"));
+      g.archived = true; setDirty(true); renderSonhos(m); toast(`${g.name} archived${s>0 ? ` · ${eur(s)} back to Free` : ""}`);
+      return;
+    }
+    if (a==="del"){
+      if (hasHist(g)) return;   // only a goal without moves or transactions can be deleted
+      if (!confirm(`Delete the goal “${g.name}”? It has no moves or transactions.`)) return;
+      DB.categories.splice(DB.categories.indexOf(g), 1); setDirty(true); renderSonhos(m);
+    }
+  });
+
+  // Activity: edit or delete a line; spending opens the Record form. Nothing leaves Free or a goal below zero without asking.
+  m.querySelectorAll("button[data-aact]").forEach(b => b.onclick = () => {
+    const a = b.dataset.aact, id = b.dataset.id;
+    if (a==="emv") return moveWindow({move: DB.goalMoves.find(x=>x.id===id)});
+    if (a==="etx") return editTx(id);
+    if (a==="dmv"){ const mv = DB.goalMoves.find(x=>x.id===id), i = DB.goalMoves.indexOf(mv);
+      if (!confirm(`Delete this ${mv.amount>0?"Add to goal":"Take out"} of ${eur(Math.abs(mv.amount))} (${catName(mv.category)}, ${mv.date})?`)) return;
+      if (!withSonhosCheck(() => DB.goalMoves.splice(i,1), () => DB.goalMoves.splice(i,0,mv))) return;
+      setDirty(true); renderSonhos(m); toast("Deleted"); return; }
+    if (a==="dtx"){ const t = byId(DB.transactions, id), i = DB.transactions.indexOf(t);
+      if (!confirm("Delete this transaction?\n\n" + (details(t) || catName(t.category) || typeName(t.type)) + "  " + signed(t.amount))) return;
+      if (!withSonhosCheck(() => DB.transactions.splice(i,1), () => DB.transactions.splice(i,0,t))) return;
+      setDirty(true); renderSonhos(m); toast("Deleted"); }
+  });
+}
+
+/* ---------- Lists ---------- */
+function renderLists(m){
+  const txUsing = (kind, id) => DB.transactions.filter(t =>
+    kind==="cat" ? t.category===id : kind==="acc" ? (t.account===id || t.reversedAccount===id) : kind==="pay" ? t.payment===id : false);
+  // four sections that open and close; the state stays while the app is open
+  const L = ui.listsOpen || (ui.listsOpen = {inc:false, exp:false, acc:false, lnk:false, oth:false});
+  // the list an item moves up and down in: categories of the same type, accounts of the same group, natures (archived ones do not move)
+  const peersOf = (kind, x) => x.archived ? [] : kind==="cat" ? DB.categories.filter(c=>c.type===x.type && !c.archived)
+    : kind==="acc" ? DB.accounts.filter(a=>(a.group||null)===(x.group||null) && !a.archived) : kind==="nat" ? DB.natures : [];
+  const icons = (kind, x) => { const P = peersOf(kind, x), i = P.indexOf(x);
+    return `<div class="icons">${i>=0 ? arrowBtns(`data-act="mv" data-kind="${kind}" data-id="${esc(x.id)}"`, i, P.length) : ""}
+    <button class="ib" title="Rename" data-act="ren" data-kind="${kind}" data-id="${esc(x.id)}">${ICON.edit}</button>
+    ${kind==="acc" && isLinked(x.id) ? `<span class="lk" title="Linked to a function (see Linked): it cannot be archived or deleted">${ICON.lock}</span>` : `
+    ${kind!=="nat"?`<button class="ib" title="${x.archived?"Unarchive":"Archive"}" data-act="arch" data-kind="${kind}" data-id="${esc(x.id)}">${x.archived?ICON.unarchive:ICON.archive}</button>`:""}
+    <button class="ib del" title="Delete" data-act="del" data-kind="${kind}" data-id="${esc(x.id)}">${ICON.trash}</button>`}</div>`; };
+  const gIcons = (scope, g, list) => `<div class="icons">${arrowBtns(`data-gmv="${scope}" data-name="${esc(g)}"`, list.indexOf(g), list.length)}</div>`;
+  const groupsOf = arr => [...new Set(arr.map(x=>x.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+  const sortArch = arr => [...arr].sort((a,b)=>(a.archived?1:0)-(b.archived?1:0));
+  const byKind = k => DB.types.filter(t=>t.kind===k);
+
+  const catPanel = t => {
+    const isExp = t.kind==="expense", isLoan = t.kind==="loan", isSav = t.kind==="saving";
+    const gcls = isExp ? "g-exp" : isLoan ? "g-loan" : isSav ? "g-sav" : "g-cat";
+    const cats = sortArch(DB.categories.filter(c=>c.type===t.id));
+    const dl = `dl-g-${esc(t.id)}`;
+    // the accounts are fixed: they are shown, read only, under Linked
+    return `<div class="panel lsec" style="--c:${typeColor(t.id)}"><div class="lsechead"><h3 style="display:flex;align-items:center;gap:6px">${isExp||isSav?"Expense categories":"Categories"} · ${esc(t.name)}${info(t.id)}</h3></div>
+      <datalist id="${dl}">${groupsOf(DB.categories.filter(c=>byId(DB.types,c.type)?.kind===t.kind)).map(g=>`<option value="${esc(g)}">`).join("")}</datalist>
+      <div class="lhead ${gcls}"><span>Name</span>${(isLoan||isSav)?"":"<span>Group</span>"}${isExp?`<span class="nath">Nature ${infoIcon("Manage natures under Expenses, below the categories.")}</span>`:""}${isSav?"<span>Goal</span>":""}<span></span></div>
+      ${cats.map(c=>`<div class="lrow ${gcls} ${c.archived?"arch":""}" data-id="${esc(c.id)}">
+        <span class="nm" title="${esc(c.name)}">${esc(c.name)}</span>
+        ${(isLoan||isSav)?"":`<input data-field="group" data-kind="cat" data-id="${esc(c.id)}" list="${dl}" value="${esc(c.group||"")}" placeholder="—">`}
+        ${isSav?`<input data-field="goal" data-kind="cat" data-id="${esc(c.id)}" value="${c.goal==null?"":esc(Number(c.goal).toFixed(2))}" placeholder="—" inputmode="decimal" style="text-align:right">`:""}
+        ${isExp?`<select data-field="nature" data-kind="cat" data-id="${esc(c.id)}"><option value="">—</option>${DB.natures.map(n=>`<option value="${esc(n.id)}"${n.id===c.nature?" selected":""}>${esc(n.name)}</option>`).join("")}</select>`:""}
+        ${icons("cat",c)}</div>`).join("") || '<p class="muted" style="padding:6px 4px">No categories yet.</p>'}
+      <div class="ladd"><input placeholder="New category" data-new="cat" data-type="${esc(t.id)}">${(isLoan||isSav)?"":`<input placeholder="Group" list="${dl}" data-newgroup style="max-width:200px">`}<button class="btn" data-addbtn>Add</button></div>
+      </div>`;
+  };
+  const natPanel = `<div class="panel lsec" style="--c:#334155"><div class="lsechead"><h3>Natures <span style="font-weight:400;opacity:.85">(used by expense categories)</span></h3></div>
+    <div class="lhead g-pay"><span>Name</span><span></span></div>
+    ${DB.natures.map(n=>`<div class="lrow g-pay" data-id="${esc(n.id)}"><span class="nm">${esc(n.name)}</span>${icons("nat",n)}</div>`).join("")}
+    <div class="ladd"><input placeholder="New nature" data-new="nat"><button class="btn" data-addbtn>Add</button></div></div>`;
+  const eg = groupList("cat");
+  const groupPanel = `<div class="panel lsec" style="--c:#334155"><div class="lsechead"><h3>Group order <span style="font-weight:400;opacity:.85">(Planned and Flexible)</span></h3></div>
+    ${eg.map(g=>`<div class="lrow g-pay"><span class="nm" title="${esc(g)}">${esc(g)}</span>${gIcons("cat",g,eg)}</div>`).join("") || '<p class="muted" style="padding:6px 4px">No groups yet.</p>'}</div>`;
+  const adl = "dl-g-acc", ag = groupList("acc");
+  const accRows = g => sortArch(DB.accounts.filter(a=>(a.group||null)===g)).map(a=>`<div class="lrow g-acc ${a.archived?"arch":""}" data-id="${esc(a.id)}">
+      <span class="nm" title="${esc(a.name)}">${esc(a.name)}</span>
+      <input data-field="group" data-kind="acc" data-id="${esc(a.id)}" list="${adl}" value="${esc(a.group||"")}" placeholder="—">
+      ${icons("acc",a)}</div>`).join("");
+  // accounts under their group; groups and accounts inside a group move up and down
+  const accPanel = `<div class="panel lsec" style="--c:#334155"><div class="lsechead"><h3>Accounts</h3></div>
+    <datalist id="${adl}">${groupsOf(DB.accounts).map(g=>`<option value="${esc(g)}">`).join("")}</datalist>
+    <div class="lhead g-acc"><span>Name</span><span>Group</span><span></span></div>
+    ${ag.map(g=>`<div class="lgrow"><span>${esc(g)}</span>${gIcons("acc",g,ag)}</div>${accRows(g)}`).join("")}
+    ${DB.accounts.some(a=>!a.group) ? `<div class="lgrow"><span>No group</span></div>${accRows(null)}` : ""}
+    <div class="ladd"><input placeholder="New account" data-new="acc"><input placeholder="Group" list="${adl}" data-newgroup style="max-width:200px"><button class="btn" data-addbtn>Add</button></div></div>`;
+  const payPanel = `<div class="panel lsec" style="--c:#334155"><div class="lsechead"><h3>Payment methods</h3></div>
+    <div class="lhead g-pay"><span>Name</span><span></span></div>
+    ${sortArch(DB.paymentMethods).map(p=>`<div class="lrow g-pay ${p.archived?"arch":""}" data-id="${esc(p.id)}"><span class="nm">${esc(p.name)}</span>${icons("pay",p)}</div>`).join("")}
+    <div class="ladd"><input placeholder="New payment method" data-new="pay"><button class="btn" data-addbtn>Add</button></div></div>`;
+  // Linked: each function and its account, read only (a rename of the account shows here too)
+  const linkPanel = `<div class="panel lsec" style="--c:#334155"><div class="lsechead"><h3>Linked</h3></div>
+    <div class="lhead g-link"><span>Function</span><span>Account</span><span></span></div>
+    ${LINKS().map(l=>`<div class="lrow g-link"><span class="nm">${esc(l.fn)}<span class="fnote">${esc(l.note)}</span></span><span>${l.id ? esc(accName(l.id)) : '<span class="muted">—</span>'}</span><span class="lk" title="Fixed: it cannot be changed">${ICON.lock}</span></div>`).join("")}</div>`;
+  const sec = (key, title, body) => `<section class="lgroup${L[key]?" open":""}"><button class="lgh" data-lg="${key}" aria-expanded="${!!L[key]}"><span>${title}</span><span class="fold" aria-hidden="true">${L[key]?"▾":"▸"}</span></button>${L[key]?`<div class="lgb">${body()}</div>`:""}</section>`;
+
+  m.innerHTML = `<p class="hint" style="margin-top:0">Rename changes the name everywhere (transactions keep the id, not the name). Archive hides it from new records and keeps the history. Delete removes it <b>and every transaction that uses it</b>.</p>`
+    + sec("inc", "Income", () => byKind("income").map(catPanel).join(""))
+    + sec("exp", "Expenses", () => [...byKind("expense"), ...byKind("saving")].map(catPanel).join("") + natPanel + groupPanel)
+    + sec("acc", "Accounts", () => accPanel)
+    + sec("lnk", "Linked", () => linkPanel)
+    + sec("oth", "Others", () => byKind("loan").map(catPanel).join("") + payPanel);
+
+  m.querySelectorAll("[data-lg]").forEach(b => b.onclick = () => { L[b.dataset.lg] = !L[b.dataset.lg]; renderLists(m); });
+  m.querySelectorAll("button[data-gmv]").forEach(b => b.onclick = () => { if (moveGroup(b.dataset.gmv, b.dataset.name, +b.dataset.dir)) renderLists(m); });
+
+  const listOf = k => ({cat:DB.categories, acc:DB.accounts, pay:DB.paymentMethods, nat:DB.natures})[k];
+  // inline fields: group, nature, goal
+  m.querySelectorAll("[data-field]").forEach(el => el.addEventListener("change", () => {
+    const x = byId(listOf(el.dataset.kind), el.dataset.id), f = el.dataset.field, v = el.value.trim() || null;
+    if (f==="goal"){
+      const g = v==null ? null : parsePlan(v);
+      if (Number.isNaN(g)){ el.style.outline="2px solid var(--neg)"; toast("Use a positive number, e.g. 150"); return; }
+      el.style.outline=""; x.goal = g; setDirty(true); return;
+    }
+    x[f] = v; setDirty(true);
+    if (f==="group") renderLists(m);   // an account moves under its new group; the group order follows
+  }));
+  m.querySelectorAll("button[data-act]").forEach(b => b.onclick = () => {
+    const kind = b.dataset.kind, list = listOf(kind), x = byId(list, b.dataset.id);
+    if (kind==="acc" && isLinked(x.id) && (b.dataset.act==="arch" || b.dataset.act==="del")) return;   // linked accounts stay
+    if (b.dataset.act==="mv"){
+      if (moveItem(list, x, peersOf(kind, x), +b.dataset.dir)) renderLists(m);
+    } else if (b.dataset.act==="ren"){
+      const nm = b.closest(".lrow").querySelector(".nm");
+      const inp = document.createElement("input"); inp.value = x.name; nm.replaceWith(inp); inp.focus(); inp.select();
+      const done = ok => { const v=inp.value.trim(); if (ok && v && v!==x.name){ x.name=v; setDirty(true); } renderLists(m); };
+      inp.addEventListener("keydown", e => { if (e.key==="Enter") done(true); if (e.key==="Escape") done(false); });
+      inp.addEventListener("blur", () => done(true));
+    } else if (b.dataset.act==="arch"){
+      x.archived = !x.archived; setDirty(true); renderLists(m);
+    } else {
+      if (kind==="nat"){
+        const n = DB.categories.filter(c=>c.nature===x.id);
+        if (!confirm(`Delete the nature “${x.name}”?\n${n.length} categories will be left without a nature.`)) return;
+        n.forEach(c=>c.nature=null); list.splice(list.indexOf(x),1);
+      } else {
+        const n = txUsing(kind, x.id);
+        if (!confirm(`Delete “${x.name}”?\n\nThis also deletes ${n.length} transaction${n.length===1?"":"s"} that use${n.length===1?"s":""} it. This cannot be undone after you save.`)) return;
+        DB.transactions = DB.transactions.filter(t => !n.includes(t) && !(kind==="cat" && t.planLink?.category===x.id));
+        if (kind==="acc") DB.adjustments = DB.adjustments.filter(a => a.account!==x.id);
+        list.splice(list.indexOf(x),1);
+        if (kind==="cat") Object.keys(DB.plans).forEach(mo => { if (DB.plans[mo].categories[x.id]!=null) setPlan(mo,"categories",x.id,null); });
+        toast(`Deleted “${x.name}” and ${n.length} transactions`);
+      }
+      setDirty(true); renderLists(m);
+    }
+  });
+  m.querySelectorAll("button[data-addbtn]").forEach(b => b.onclick = () => {
+    const box=b.parentElement, inp=box.querySelector("[data-new]"), name=inp.value.trim(), kind=inp.dataset.new;
+    const group = box.querySelector("[data-newgroup]")?.value.trim() || null;
+    if (!name) return;
+    if (listOf(kind).some(x=>x.name.toLowerCase()===name.toLowerCase() && (kind!=="cat"||x.type===inp.dataset.type))){ alert("That name already exists."); return; }
+    if (kind==="cat"){ const c = {id:newId("cat", typeName(inp.dataset.type)+"-"+name), name, type:inp.dataset.type, group, nature:null, archived:false};
+      DB.categories.push(c); }
+    if (kind==="acc") DB.accounts.push({id:newId("acc",name), name, group, archived:false});
+    if (kind==="pay") DB.paymentMethods.push({id:newId("pay",name), name, archived:false});
+    if (kind==="nat") DB.natures.push({id:newId("nat",name), name});
+    setDirty(true); renderLists(m);
+  });
+  m.querySelectorAll("[data-new]").forEach(i => i.addEventListener("keydown", e => { if (e.key==="Enter") i.parentElement.querySelector("[data-addbtn]").click(); }));
+}
+
+render();
+</script>
+</body>
+</html>
