@@ -3,6 +3,7 @@ data/
 backups/
 exports/
 *.json
+!/transactions.empty.json
 !/transactions.example.json
 *.csv
 *.xlsx

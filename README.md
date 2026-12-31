@@ -50,13 +50,15 @@ Mealheiro is built around five fixed accounts. You can rename them, but not remo
 
 ## Getting started
 
-1. Download `mealheiro.html` and `transactions.example.json` from the [latest release](https://github.com/Nespre/mealheiro/releases/latest).
-2. Make a copy of `transactions.example.json` and name it `transactions.json`. This is your data file.
+1. Download `mealheiro.html` and `transactions.empty.json` from the [latest release](https://github.com/Nespre/mealheiro/releases/latest).
+2. Make a copy of `transactions.empty.json` and name it `transactions.json`. This is your data file.
 3. Open `mealheiro.html` in your browser, select **Open file** and choose your copy.
 4. In **Lists**, create your categories.
 5. In **Record**, choose **Income**, enter an amount and select **Add transaction**.
 6. Before spending, record a **Transfer** with *Account* set to Allowance and *Reversed account* set to Inbox.
 7. Select **Save**.
+
+Want to look around first? Open `transactions.example.json` instead: it is a demo file with fictional data.
 
 Already have money set aside? Go to **Accounts > Reality check** to enter your real balances and adjust.
 

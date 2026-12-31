@@ -1,31 +1,1737 @@
 {
   "schema": 10,
   "types": [
-    {"id": "type_income", "name": "Income", "kind": "income", "account": "acc_fundos-livres"},
-    {"id": "type_expense-recurring", "name": "Planned", "kind": "expense", "account": "acc_mensal"},
-    {"id": "type_expense-occasional", "name": "Flexible", "kind": "expense", "account": "acc_mensal"},
-    {"id": "type_saving", "name": "Sinking funds", "kind": "saving", "account": "acc_objetivos"},
-    {"id": "type_sonhos", "name": "Wishes", "kind": "sonhos", "account": "acc_sonhos"},
-    {"id": "type_loan", "name": "Loan", "kind": "loan", "account": null},
-    {"id": "type_transfer", "name": "Transfer", "kind": "transfer", "account": null}
+    {
+      "id": "type_income",
+      "name": "Income",
+      "kind": "income",
+      "account": "acc_fundos-livres"
+    },
+    {
+      "id": "type_expense-recurring",
+      "name": "Planned",
+      "kind": "expense",
+      "account": "acc_mensal"
+    },
+    {
+      "id": "type_expense-occasional",
+      "name": "Flexible",
+      "kind": "expense",
+      "account": "acc_mensal"
+    },
+    {
+      "id": "type_saving",
+      "name": "Sinking funds",
+      "kind": "saving",
+      "account": "acc_objetivos"
+    },
+    {
+      "id": "type_sonhos",
+      "name": "Wishes",
+      "kind": "sonhos",
+      "account": "acc_sonhos"
+    },
+    {
+      "id": "type_loan",
+      "name": "Loan",
+      "kind": "loan",
+      "account": null
+    },
+    {
+      "id": "type_transfer",
+      "name": "Transfer",
+      "kind": "transfer",
+      "account": null
+    }
   ],
-  "natures": [],
-  "categories": [],
+  "natures": [
+    {
+      "id": "nat_essential",
+      "name": "Essential"
+    },
+    {
+      "id": "nat_comfort",
+      "name": "Comfort"
+    },
+    {
+      "id": "nat_fun",
+      "name": "Fun"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_salary",
+      "name": "Salary",
+      "type": "type_income",
+      "group": "Work",
+      "nature": null,
+      "archived": false
+    },
+    {
+      "id": "cat_side",
+      "name": "Side gigs",
+      "type": "type_income",
+      "group": "Work",
+      "nature": null,
+      "archived": false
+    },
+    {
+      "id": "cat_gifts_in",
+      "name": "Gifts received",
+      "type": "type_income",
+      "group": "Other",
+      "nature": null,
+      "archived": false
+    },
+    {
+      "id": "cat_rent",
+      "name": "Rent",
+      "type": "type_expense-recurring",
+      "group": "Home",
+      "nature": "nat_essential",
+      "archived": false
+    },
+    {
+      "id": "cat_internet",
+      "name": "Internet",
+      "type": "type_expense-recurring",
+      "group": "Home",
+      "nature": "nat_essential",
+      "archived": false
+    },
+    {
+      "id": "cat_phone",
+      "name": "Phone",
+      "type": "type_expense-recurring",
+      "group": "Home",
+      "nature": "nat_essential",
+      "archived": false
+    },
+    {
+      "id": "cat_groceries",
+      "name": "Groceries",
+      "type": "type_expense-recurring",
+      "group": "Food",
+      "nature": "nat_essential",
+      "archived": false
+    },
+    {
+      "id": "cat_transit",
+      "name": "Transit pass",
+      "type": "type_expense-recurring",
+      "group": "Transport",
+      "nature": "nat_essential",
+      "archived": false
+    },
+    {
+      "id": "cat_gym",
+      "name": "Gym",
+      "type": "type_expense-recurring",
+      "group": "Wellbeing",
+      "nature": "nat_comfort",
+      "archived": false
+    },
+    {
+      "id": "cat_books",
+      "name": "Books and games",
+      "type": "type_expense-occasional",
+      "group": "Leisure",
+      "nature": "nat_fun",
+      "archived": false
+    },
+    {
+      "id": "cat_clothes",
+      "name": "Clothes",
+      "type": "type_expense-occasional",
+      "group": "Shopping",
+      "nature": "nat_comfort",
+      "archived": false
+    },
+    {
+      "id": "cat_eatout",
+      "name": "Eating out",
+      "type": "type_expense-occasional",
+      "group": "Food",
+      "nature": "nat_fun",
+      "archived": false
+    },
+    {
+      "id": "cat_health",
+      "name": "Health",
+      "type": "type_expense-occasional",
+      "group": "Wellbeing",
+      "nature": "nat_essential",
+      "archived": false
+    },
+    {
+      "id": "cat_presents",
+      "name": "Presents",
+      "type": "type_expense-occasional",
+      "group": "Shopping",
+      "nature": "nat_comfort",
+      "archived": false
+    },
+    {
+      "id": "cat_snacks",
+      "name": "Snacks",
+      "type": "type_expense-occasional",
+      "group": "Food",
+      "nature": "nat_fun",
+      "archived": false
+    },
+    {
+      "id": "cat_bike",
+      "name": "Bike service",
+      "type": "type_saving",
+      "group": null,
+      "nature": null,
+      "archived": false,
+      "goal": 90
+    },
+    {
+      "id": "cat_xmas",
+      "name": "Holiday presents",
+      "type": "type_saving",
+      "group": null,
+      "nature": null,
+      "archived": false,
+      "goal": 150
+    },
+    {
+      "id": "cat_domain",
+      "name": "Domain renewal",
+      "type": "type_saving",
+      "group": null,
+      "nature": null,
+      "archived": false,
+      "goal": 24
+    },
+    {
+      "id": "cat_hair",
+      "name": "Haircut",
+      "type": "type_saving",
+      "group": null,
+      "nature": null,
+      "archived": false,
+      "goal": 30
+    },
+    {
+      "id": "goal_camera",
+      "name": "Film camera",
+      "type": "type_sonhos",
+      "group": null,
+      "nature": null,
+      "archived": false,
+      "goal": 180
+    },
+    {
+      "id": "goal_trip",
+      "name": "Weekend by the sea",
+      "type": "type_sonhos",
+      "group": null,
+      "nature": null,
+      "archived": false,
+      "goal": 260
+    },
+    {
+      "id": "goal_keys",
+      "name": "Mechanical keyboard",
+      "type": "type_sonhos",
+      "group": null,
+      "nature": null,
+      "archived": false,
+      "goal": 90
+    },
+    {
+      "id": "goal_plants",
+      "name": "Balcony plants",
+      "type": "type_sonhos",
+      "group": null,
+      "nature": null,
+      "archived": false,
+      "goal": 45
+    },
+    {
+      "id": "cat_lent",
+      "name": "Lent",
+      "type": "type_loan",
+      "group": null,
+      "nature": null,
+      "archived": false
+    },
+    {
+      "id": "cat_repaid",
+      "name": "Repaid to me",
+      "type": "type_loan",
+      "group": null,
+      "nature": null,
+      "archived": false
+    }
+  ],
   "accounts": [
-    {"id": "acc_fundos-livres", "name": "Inbox", "group": "Manage", "archived": false},
-    {"id": "acc_mensal", "name": "Allowance", "group": "Manage", "archived": false},
-    {"id": "acc_objetivos", "name": "Sinking funds", "group": "Manage", "archived": false},
-    {"id": "acc_sonhos", "name": "Wishes", "group": "Manage", "archived": false},
-    {"id": "acc_arcade", "name": "Arcade", "group": "Manage", "archived": false}
+    {
+      "id": "acc_fundos-livres",
+      "name": "Inbox",
+      "group": "Manage",
+      "archived": false
+    },
+    {
+      "id": "acc_mensal",
+      "name": "Allowance",
+      "group": "Manage",
+      "archived": false
+    },
+    {
+      "id": "acc_objetivos",
+      "name": "Sinking funds",
+      "group": "Manage",
+      "archived": false
+    },
+    {
+      "id": "acc_sonhos",
+      "name": "Wishes",
+      "group": "Manage",
+      "archived": false
+    },
+    {
+      "id": "acc_arcade",
+      "name": "Arcade",
+      "group": "Manage",
+      "archived": false
+    },
+    {
+      "id": "acc_emergency",
+      "name": "Emergency",
+      "group": "Reserves",
+      "archived": false
+    }
   ],
-  "paymentMethods": [],
-  "transactions": [],
-  "plans": {},
-  "adjustments": [],
-  "reality": {"include": {}, "places": [], "updated": null},
-  "goalMoves": [],
-  "groupOrder": [],
-  "accountGroupOrder": ["Manage"],
-  "prefs": {"planGroupBy": "group"},
-  "links": {"arcade": "acc_arcade"}
+  "paymentMethods": [
+    {
+      "id": "pay_card",
+      "name": "Card",
+      "archived": false
+    },
+    {
+      "id": "pay_cash",
+      "name": "Cash",
+      "archived": false
+    },
+    {
+      "id": "pay_bank",
+      "name": "Bank transfer",
+      "archived": false
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_00001",
+      "date": "2026-10-01",
+      "amount": 15.0,
+      "what": "Saving Bike service",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-10",
+        "category": "cat_bike"
+      }
+    },
+    {
+      "id": "tx_00002",
+      "date": "2026-10-01",
+      "amount": 30.0,
+      "what": "Saving Holiday presents",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-10",
+        "category": "cat_xmas"
+      }
+    },
+    {
+      "id": "tx_00003",
+      "date": "2026-10-01",
+      "amount": 2.0,
+      "what": "Saving Domain renewal",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-10",
+        "category": "cat_domain"
+      }
+    },
+    {
+      "id": "tx_00004",
+      "date": "2026-10-01",
+      "amount": 15.0,
+      "what": "Saving Haircut",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-10",
+        "category": "cat_hair"
+      }
+    },
+    {
+      "id": "tx_00005",
+      "date": "2026-10-01",
+      "amount": 1450.0,
+      "what": "",
+      "who": "",
+      "merchant": "Northwind Studio",
+      "type": "type_income",
+      "category": "cat_salary",
+      "account": "acc_fundos-livres",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00006",
+      "date": "2026-10-01",
+      "amount": 770.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_mensal",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00007",
+      "date": "2026-10-01",
+      "amount": 160.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_sonhos",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00008",
+      "date": "2026-10-01",
+      "amount": 120.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_arcade",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00009",
+      "date": "2026-10-01",
+      "amount": 250.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_emergency",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00010",
+      "date": "2026-10-02",
+      "amount": -420.0,
+      "what": "",
+      "who": "",
+      "merchant": "Harbour Homes",
+      "type": "type_expense-recurring",
+      "category": "cat_rent",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00011",
+      "date": "2026-10-03",
+      "amount": -30.0,
+      "what": "",
+      "who": "",
+      "merchant": "City Transit",
+      "type": "type_expense-recurring",
+      "category": "cat_transit",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00012",
+      "date": "2026-10-04",
+      "amount": -27.89,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00013",
+      "date": "2026-10-05",
+      "amount": -30.0,
+      "what": "",
+      "who": "",
+      "merchant": "FibreNet",
+      "type": "type_expense-recurring",
+      "category": "cat_internet",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00014",
+      "date": "2026-10-06",
+      "amount": -23.0,
+      "what": "",
+      "who": "",
+      "merchant": "Pulse Gym",
+      "type": "type_expense-recurring",
+      "category": "cat_gym",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00015",
+      "date": "2026-10-07",
+      "amount": -14.36,
+      "what": "Lunch",
+      "who": "",
+      "merchant": "Corner Café",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00016",
+      "date": "2026-10-08",
+      "amount": -12.0,
+      "what": "",
+      "who": "",
+      "merchant": "TalkMobile",
+      "type": "type_expense-recurring",
+      "category": "cat_phone",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00017",
+      "date": "2026-10-09",
+      "amount": -3.52,
+      "what": "Chocolate",
+      "who": "",
+      "merchant": "",
+      "type": "type_expense-occasional",
+      "category": "cat_snacks",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_cash"
+    },
+    {
+      "id": "tx_00018",
+      "date": "2026-10-11",
+      "amount": -25.81,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00019",
+      "date": "2026-10-13",
+      "amount": -24.5,
+      "what": "Novel",
+      "who": "",
+      "merchant": "Paper Owl",
+      "type": "type_expense-occasional",
+      "category": "cat_books",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00020",
+      "date": "2026-10-14",
+      "amount": -12.66,
+      "what": "Pizza",
+      "who": "Alex",
+      "merchant": "Forno Verde",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00021",
+      "date": "2026-10-16",
+      "amount": 85.0,
+      "what": "Logo design",
+      "who": "",
+      "merchant": "",
+      "type": "type_income",
+      "category": "cat_side",
+      "account": "acc_fundos-livres",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00022",
+      "date": "2026-10-18",
+      "amount": -31.81,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00023",
+      "date": "2026-10-19",
+      "amount": -2.11,
+      "what": "Ice cream",
+      "who": "",
+      "merchant": "",
+      "type": "type_expense-occasional",
+      "category": "cat_snacks",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_cash"
+    },
+    {
+      "id": "tx_00024",
+      "date": "2026-10-21",
+      "amount": -9.58,
+      "what": "Brunch",
+      "who": "",
+      "merchant": "Corner Café",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00025",
+      "date": "2026-10-22",
+      "amount": -38.0,
+      "what": "T-shirts",
+      "who": "",
+      "merchant": "Thread & Co",
+      "type": "type_expense-occasional",
+      "category": "cat_clothes",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00026",
+      "date": "2026-10-24",
+      "amount": -90.0,
+      "what": "Keyboard",
+      "who": "",
+      "merchant": "Keystone Tech",
+      "type": "type_sonhos",
+      "category": "goal_keys",
+      "account": "acc_sonhos",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00027",
+      "date": "2026-10-25",
+      "amount": -24.87,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00028",
+      "date": "2026-10-26",
+      "amount": -15.0,
+      "what": "",
+      "who": "",
+      "merchant": "Sharp Cuts",
+      "type": "type_saving",
+      "category": "cat_hair",
+      "account": "acc_objetivos",
+      "reversedAccount": null,
+      "payment": "pay_cash"
+    },
+    {
+      "id": "tx_00029",
+      "date": "2026-11-01",
+      "amount": 15.0,
+      "what": "Saving Bike service",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-11",
+        "category": "cat_bike"
+      }
+    },
+    {
+      "id": "tx_00030",
+      "date": "2026-11-01",
+      "amount": 30.0,
+      "what": "Saving Holiday presents",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-11",
+        "category": "cat_xmas"
+      }
+    },
+    {
+      "id": "tx_00031",
+      "date": "2026-11-01",
+      "amount": 2.0,
+      "what": "Saving Domain renewal",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-11",
+        "category": "cat_domain"
+      }
+    },
+    {
+      "id": "tx_00032",
+      "date": "2026-11-01",
+      "amount": 15.0,
+      "what": "Saving Haircut",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-11",
+        "category": "cat_hair"
+      }
+    },
+    {
+      "id": "tx_00033",
+      "date": "2026-11-01",
+      "amount": 1450.0,
+      "what": "",
+      "who": "",
+      "merchant": "Northwind Studio",
+      "type": "type_income",
+      "category": "cat_salary",
+      "account": "acc_fundos-livres",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00034",
+      "date": "2026-11-01",
+      "amount": 770.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_mensal",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00035",
+      "date": "2026-11-01",
+      "amount": 160.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_sonhos",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00036",
+      "date": "2026-11-01",
+      "amount": 120.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_arcade",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00037",
+      "date": "2026-11-01",
+      "amount": 250.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_emergency",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00038",
+      "date": "2026-11-02",
+      "amount": -420.0,
+      "what": "",
+      "who": "",
+      "merchant": "Harbour Homes",
+      "type": "type_expense-recurring",
+      "category": "cat_rent",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00039",
+      "date": "2026-11-03",
+      "amount": -30.0,
+      "what": "",
+      "who": "",
+      "merchant": "City Transit",
+      "type": "type_expense-recurring",
+      "category": "cat_transit",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00040",
+      "date": "2026-11-04",
+      "amount": -29.2,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00041",
+      "date": "2026-11-05",
+      "amount": -30.0,
+      "what": "",
+      "who": "",
+      "merchant": "FibreNet",
+      "type": "type_expense-recurring",
+      "category": "cat_internet",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00042",
+      "date": "2026-11-06",
+      "amount": -23.0,
+      "what": "",
+      "who": "",
+      "merchant": "Pulse Gym",
+      "type": "type_expense-recurring",
+      "category": "cat_gym",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00043",
+      "date": "2026-11-07",
+      "amount": -17.27,
+      "what": "Lunch",
+      "who": "",
+      "merchant": "Corner Café",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00044",
+      "date": "2026-11-08",
+      "amount": -12.0,
+      "what": "",
+      "who": "",
+      "merchant": "TalkMobile",
+      "type": "type_expense-recurring",
+      "category": "cat_phone",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00045",
+      "date": "2026-11-09",
+      "amount": -3.88,
+      "what": "Chocolate",
+      "who": "",
+      "merchant": "",
+      "type": "type_expense-occasional",
+      "category": "cat_snacks",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_cash"
+    },
+    {
+      "id": "tx_00046",
+      "date": "2026-11-10",
+      "amount": -14.2,
+      "what": "Vitamins",
+      "who": "",
+      "merchant": "Oak Pharmacy",
+      "type": "type_expense-occasional",
+      "category": "cat_health",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00047",
+      "date": "2026-11-11",
+      "amount": -24.84,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00048",
+      "date": "2026-11-12",
+      "amount": -20.0,
+      "what": "Concert ticket",
+      "who": "Sam",
+      "merchant": "",
+      "type": "type_loan",
+      "category": "cat_lent",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00049",
+      "date": "2026-11-14",
+      "amount": -10.24,
+      "what": "Pizza",
+      "who": "Alex",
+      "merchant": "Forno Verde",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00050",
+      "date": "2026-11-18",
+      "amount": -25.09,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00051",
+      "date": "2026-11-19",
+      "amount": -4.84,
+      "what": "Ice cream",
+      "who": "",
+      "merchant": "",
+      "type": "type_expense-occasional",
+      "category": "cat_snacks",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_cash"
+    },
+    {
+      "id": "tx_00052",
+      "date": "2026-11-20",
+      "amount": -28.0,
+      "what": "Birthday gift",
+      "who": "Mum",
+      "merchant": "Paper Owl",
+      "type": "type_expense-occasional",
+      "category": "cat_presents",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00053",
+      "date": "2026-11-21",
+      "amount": -11.23,
+      "what": "Brunch",
+      "who": "",
+      "merchant": "Corner Café",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00054",
+      "date": "2026-11-24",
+      "amount": -22.0,
+      "what": "",
+      "who": "",
+      "merchant": "HostPoint",
+      "type": "type_saving",
+      "category": "cat_domain",
+      "account": "acc_objetivos",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00055",
+      "date": "2026-11-25",
+      "amount": -29.09,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00056",
+      "date": "2026-11-27",
+      "amount": 20.0,
+      "what": "",
+      "who": "Sam",
+      "merchant": "",
+      "type": "type_loan",
+      "category": "cat_repaid",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00057",
+      "date": "2026-11-28",
+      "amount": -72.0,
+      "what": "Brakes and chain",
+      "who": "",
+      "merchant": "Spoke Workshop",
+      "type": "type_saving",
+      "category": "cat_bike",
+      "account": "acc_objetivos",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00058",
+      "date": "2026-12-01",
+      "amount": 15.0,
+      "what": "Saving Bike service",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-12",
+        "category": "cat_bike"
+      }
+    },
+    {
+      "id": "tx_00059",
+      "date": "2026-12-01",
+      "amount": 30.0,
+      "what": "Saving Holiday presents",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-12",
+        "category": "cat_xmas"
+      }
+    },
+    {
+      "id": "tx_00060",
+      "date": "2026-12-01",
+      "amount": 2.0,
+      "what": "Saving Domain renewal",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-12",
+        "category": "cat_domain"
+      }
+    },
+    {
+      "id": "tx_00061",
+      "date": "2026-12-01",
+      "amount": 15.0,
+      "what": "Saving Haircut",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_objetivos",
+      "reversedAccount": "acc_mensal",
+      "payment": null,
+      "planLink": {
+        "month": "2026-12",
+        "category": "cat_hair"
+      }
+    },
+    {
+      "id": "tx_00062",
+      "date": "2026-12-01",
+      "amount": 1450.0,
+      "what": "",
+      "who": "",
+      "merchant": "Northwind Studio",
+      "type": "type_income",
+      "category": "cat_salary",
+      "account": "acc_fundos-livres",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00063",
+      "date": "2026-12-01",
+      "amount": 770.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_mensal",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00064",
+      "date": "2026-12-01",
+      "amount": 160.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_sonhos",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00065",
+      "date": "2026-12-01",
+      "amount": 120.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_arcade",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00066",
+      "date": "2026-12-01",
+      "amount": 250.0,
+      "what": "Distribute",
+      "who": "",
+      "merchant": "",
+      "type": "type_transfer",
+      "category": null,
+      "account": "acc_emergency",
+      "reversedAccount": "acc_fundos-livres",
+      "payment": null
+    },
+    {
+      "id": "tx_00067",
+      "date": "2026-12-02",
+      "amount": -420.0,
+      "what": "",
+      "who": "",
+      "merchant": "Harbour Homes",
+      "type": "type_expense-recurring",
+      "category": "cat_rent",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00068",
+      "date": "2026-12-03",
+      "amount": -30.0,
+      "what": "",
+      "who": "",
+      "merchant": "City Transit",
+      "type": "type_expense-recurring",
+      "category": "cat_transit",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00069",
+      "date": "2026-12-04",
+      "amount": -30.93,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00070",
+      "date": "2026-12-05",
+      "amount": -30.0,
+      "what": "",
+      "who": "",
+      "merchant": "FibreNet",
+      "type": "type_expense-recurring",
+      "category": "cat_internet",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00071",
+      "date": "2026-12-06",
+      "amount": -23.0,
+      "what": "",
+      "who": "",
+      "merchant": "Pulse Gym",
+      "type": "type_expense-recurring",
+      "category": "cat_gym",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00072",
+      "date": "2026-12-07",
+      "amount": -17.58,
+      "what": "Lunch",
+      "who": "",
+      "merchant": "Corner Café",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00073",
+      "date": "2026-12-08",
+      "amount": -12.0,
+      "what": "",
+      "who": "",
+      "merchant": "TalkMobile",
+      "type": "type_expense-recurring",
+      "category": "cat_phone",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00074",
+      "date": "2026-12-09",
+      "amount": -2.35,
+      "what": "Chocolate",
+      "who": "",
+      "merchant": "",
+      "type": "type_expense-occasional",
+      "category": "cat_snacks",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_cash"
+    },
+    {
+      "id": "tx_00075",
+      "date": "2026-12-10",
+      "amount": -45.0,
+      "what": "Winter scarf",
+      "who": "",
+      "merchant": "Thread & Co",
+      "type": "type_expense-occasional",
+      "category": "cat_clothes",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00076",
+      "date": "2026-12-11",
+      "amount": -28.76,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00077",
+      "date": "2026-12-12",
+      "amount": -11.5,
+      "what": "Treat",
+      "who": "",
+      "merchant": "Corner Café",
+      "type": "type_sonhos",
+      "category": null,
+      "account": "acc_sonhos",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00078",
+      "date": "2026-12-14",
+      "amount": -11.9,
+      "what": "Pizza",
+      "who": "Alex",
+      "merchant": "Forno Verde",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00079",
+      "date": "2026-12-15",
+      "amount": 60.0,
+      "what": "",
+      "who": "Grandma",
+      "merchant": "",
+      "type": "type_income",
+      "category": "cat_gifts_in",
+      "account": "acc_fundos-livres",
+      "reversedAccount": null,
+      "payment": "pay_cash"
+    },
+    {
+      "id": "tx_00080",
+      "date": "2026-12-16",
+      "amount": 120.0,
+      "what": "Poster design",
+      "who": "",
+      "merchant": "",
+      "type": "type_income",
+      "category": "cat_side",
+      "account": "acc_fundos-livres",
+      "reversedAccount": null,
+      "payment": "pay_bank"
+    },
+    {
+      "id": "tx_00081",
+      "date": "2026-12-18",
+      "amount": -35.72,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00082",
+      "date": "2026-12-18",
+      "amount": -118.0,
+      "what": "",
+      "who": "",
+      "merchant": "Paper Owl",
+      "type": "type_saving",
+      "category": "cat_xmas",
+      "account": "acc_objetivos",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00083",
+      "date": "2026-12-19",
+      "amount": -2.93,
+      "what": "Ice cream",
+      "who": "",
+      "merchant": "",
+      "type": "type_expense-occasional",
+      "category": "cat_snacks",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_cash"
+    },
+    {
+      "id": "tx_00084",
+      "date": "2026-12-21",
+      "amount": -10.44,
+      "what": "Brunch",
+      "who": "",
+      "merchant": "Corner Café",
+      "type": "type_expense-occasional",
+      "category": "cat_eatout",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00085",
+      "date": "2026-12-23",
+      "amount": -19.9,
+      "what": "Puzzle",
+      "who": "",
+      "merchant": "Paper Owl",
+      "type": "type_expense-occasional",
+      "category": "cat_books",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    },
+    {
+      "id": "tx_00086",
+      "date": "2026-12-25",
+      "amount": -24.56,
+      "what": "",
+      "who": "",
+      "merchant": "Green Market",
+      "type": "type_expense-recurring",
+      "category": "cat_groceries",
+      "account": "acc_mensal",
+      "reversedAccount": null,
+      "payment": "pay_card"
+    }
+  ],
+  "plans": {
+    "2026-10": {
+      "sections": {
+        "type_expense-recurring": 655,
+        "type_expense-occasional": 230,
+        "type_saving": 62
+      },
+      "categories": {
+        "cat_salary": 1450,
+        "cat_side": 80,
+        "cat_rent": 420,
+        "cat_internet": 30,
+        "cat_phone": 12,
+        "cat_groceries": 140,
+        "cat_transit": 30,
+        "cat_gym": 23,
+        "cat_eatout": 70,
+        "cat_clothes": 50,
+        "cat_presents": 30,
+        "cat_bike": 15,
+        "cat_xmas": 30,
+        "cat_domain": 2,
+        "cat_hair": 15
+      }
+    },
+    "2026-11": {
+      "sections": {
+        "type_expense-recurring": 655,
+        "type_expense-occasional": 230,
+        "type_saving": 62
+      },
+      "categories": {
+        "cat_salary": 1450,
+        "cat_side": 80,
+        "cat_rent": 420,
+        "cat_internet": 30,
+        "cat_phone": 12,
+        "cat_groceries": 140,
+        "cat_transit": 30,
+        "cat_gym": 23,
+        "cat_eatout": 70,
+        "cat_clothes": 50,
+        "cat_presents": 30,
+        "cat_bike": 15,
+        "cat_xmas": 30,
+        "cat_domain": 2,
+        "cat_hair": 15
+      }
+    },
+    "2026-12": {
+      "sections": {
+        "type_expense-recurring": 655,
+        "type_expense-occasional": 230,
+        "type_saving": 62
+      },
+      "categories": {
+        "cat_salary": 1450,
+        "cat_side": 80,
+        "cat_rent": 420,
+        "cat_internet": 30,
+        "cat_phone": 12,
+        "cat_groceries": 140,
+        "cat_transit": 30,
+        "cat_gym": 23,
+        "cat_eatout": 70,
+        "cat_clothes": 50,
+        "cat_presents": 30,
+        "cat_bike": 15,
+        "cat_xmas": 30,
+        "cat_domain": 2,
+        "cat_hair": 15
+      }
+    }
+  },
+  "adjustments": [
+    {
+      "id": "adj_demo1",
+      "date": "2026-09-30",
+      "account": "acc_mensal",
+      "amount": 240,
+      "note": "starting balance"
+    },
+    {
+      "id": "adj_demo2",
+      "date": "2026-09-30",
+      "account": "acc_sonhos",
+      "amount": 210,
+      "note": "starting balance"
+    },
+    {
+      "id": "adj_demo3",
+      "date": "2026-09-30",
+      "account": "acc_arcade",
+      "amount": 120,
+      "note": "starting balance"
+    },
+    {
+      "id": "adj_demo4",
+      "date": "2026-09-30",
+      "account": "acc_emergency",
+      "amount": 600,
+      "note": "starting balance"
+    },
+    {
+      "id": "adj_demo5",
+      "date": "2026-09-30",
+      "account": "acc_objetivos",
+      "amount": 45,
+      "note": "starting balance",
+      "category": "cat_bike"
+    },
+    {
+      "id": "adj_demo6",
+      "date": "2026-09-30",
+      "account": "acc_objetivos",
+      "amount": 60,
+      "note": "starting balance",
+      "category": "cat_xmas"
+    },
+    {
+      "id": "adj_demo7",
+      "date": "2026-09-30",
+      "account": "acc_objetivos",
+      "amount": 8,
+      "note": "starting balance",
+      "category": "cat_domain"
+    },
+    {
+      "id": "adj_demo8",
+      "date": "2026-09-30",
+      "account": "acc_objetivos",
+      "amount": 15,
+      "note": "starting balance",
+      "category": "cat_hair"
+    }
+  ],
+  "reality": {
+    "include": {
+      "acc_fundos-livres": true,
+      "acc_mensal": true,
+      "acc_objetivos": true,
+      "acc_sonhos": true,
+      "acc_arcade": true,
+      "acc_emergency": true
+    },
+    "places": [
+      {
+        "id": "pl_bank",
+        "name": "Bank account",
+        "balance": 3181.44,
+        "include": true
+      },
+      {
+        "id": "pl_wallet",
+        "name": "Wallet",
+        "balance": 35,
+        "include": true
+      },
+      {
+        "id": "pl_online",
+        "name": "Savings app",
+        "balance": 180,
+        "include": true
+      }
+    ],
+    "updated": "2026-12-30"
+  },
+  "goalMoves": [
+    {
+      "id": "gm_demo0",
+      "date": "2026-10-02",
+      "category": "goal_camera",
+      "amount": 60,
+      "txSeq": 10
+    },
+    {
+      "id": "gm_demo1",
+      "date": "2026-10-02",
+      "category": "goal_keys",
+      "amount": 90,
+      "txSeq": 10
+    },
+    {
+      "id": "gm_demo2",
+      "date": "2026-10-03",
+      "category": "goal_trip",
+      "amount": 50,
+      "txSeq": 11
+    },
+    {
+      "id": "gm_demo3",
+      "date": "2026-11-02",
+      "category": "goal_camera",
+      "amount": 55,
+      "txSeq": 38
+    },
+    {
+      "id": "gm_demo4",
+      "date": "2026-11-02",
+      "category": "goal_trip",
+      "amount": 70,
+      "txSeq": 38
+    },
+    {
+      "id": "gm_demo5",
+      "date": "2026-12-02",
+      "category": "goal_camera",
+      "amount": 40,
+      "txSeq": 67
+    },
+    {
+      "id": "gm_demo6",
+      "date": "2026-12-02",
+      "category": "goal_trip",
+      "amount": 60,
+      "txSeq": 67
+    },
+    {
+      "id": "gm_demo7",
+      "date": "2026-12-02",
+      "category": "goal_plants",
+      "amount": 45,
+      "txSeq": 67
+    }
+  ],
+  "groupOrder": [
+    "Home",
+    "Food",
+    "Transport",
+    "Wellbeing",
+    "Shopping",
+    "Leisure"
+  ],
+  "accountGroupOrder": [
+    "Manage",
+    "Reserves"
+  ],
+  "prefs": {
+    "planGroupBy": "group"
+  },
+  "links": {
+    "arcade": "acc_arcade"
+  }
 }

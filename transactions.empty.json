@@ -1,0 +1,31 @@
+{
+  "schema": 10,
+  "types": [
+    {"id": "type_income", "name": "Income", "kind": "income", "account": "acc_fundos-livres"},
+    {"id": "type_expense-recurring", "name": "Planned", "kind": "expense", "account": "acc_mensal"},
+    {"id": "type_expense-occasional", "name": "Flexible", "kind": "expense", "account": "acc_mensal"},
+    {"id": "type_saving", "name": "Sinking funds", "kind": "saving", "account": "acc_objetivos"},
+    {"id": "type_sonhos", "name": "Wishes", "kind": "sonhos", "account": "acc_sonhos"},
+    {"id": "type_loan", "name": "Loan", "kind": "loan", "account": null},
+    {"id": "type_transfer", "name": "Transfer", "kind": "transfer", "account": null}
+  ],
+  "natures": [],
+  "categories": [],
+  "accounts": [
+    {"id": "acc_fundos-livres", "name": "Inbox", "group": "Manage", "archived": false},
+    {"id": "acc_mensal", "name": "Allowance", "group": "Manage", "archived": false},
+    {"id": "acc_objetivos", "name": "Sinking funds", "group": "Manage", "archived": false},
+    {"id": "acc_sonhos", "name": "Wishes", "group": "Manage", "archived": false},
+    {"id": "acc_arcade", "name": "Arcade", "group": "Manage", "archived": false}
+  ],
+  "paymentMethods": [],
+  "transactions": [],
+  "plans": {},
+  "adjustments": [],
+  "reality": {"include": {}, "places": [], "updated": null},
+  "goalMoves": [],
+  "groupOrder": [],
+  "accountGroupOrder": ["Manage"],
+  "prefs": {"planGroupBy": "group"},
+  "links": {"arcade": "acc_arcade"}
+}
