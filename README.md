@@ -8,6 +8,8 @@ No account · No bank connection · No network requests · Free and open source
 
 [**Download the latest release**](https://github.com/Nespre/mealheiro/releases/latest)
 
+![Allowance screen showing a monthly spending plan](docs/allowance.png)
+
 ## Why it exists
 
 I managed my money for years with other people's apps, and then with a spreadsheet I built myself. They could tell me where my money was. I wanted to decide what it was for.
@@ -39,6 +41,12 @@ Mealheiro is built around five fixed accounts. You can rename them, but not remo
 - **Prepare for recurring expenses** with automatic transfers to sinking funds.
 - **Compare with reality:** check your balances against your real ones and adjust the difference.
 - **See your month** on a dashboard with what is left to spend, the amount per day and charts.
+
+| Wishes | Dashboard |
+|---|---|
+| ![Wishes screen with goals and their progress](docs/wishes.png) | ![Dashboard with a summary of the month](docs/dashboard.png) |
+
+*All screenshots use fictional data. Mealheiro is currently in development, so its appearance may vary.*
 
 ## Getting started
 
