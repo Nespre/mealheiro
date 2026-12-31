@@ -82,7 +82,7 @@ That also means you are the one looking after it:
 - No import from banks or CSV files
 - A purchase cannot be split across categories
 
-Version 1.0.0 was checked in Chromium on Linux. Other browsers and systems have not been verified yet, so reports are welcome.
+Version 1.1.0 was checked in Chromium on Linux, at computer and phone sizes. Other browsers and systems have not been verified yet, so reports are welcome.
 
 ## Feedback
 

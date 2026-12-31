@@ -180,11 +180,32 @@ tr.msep.first td{padding-top:6px}
 tr.msep td{display:table-cell;position:sticky;top:calc(var(--hdr,57px) + var(--flt,62px) + var(--thd,34px) - 2px);z-index:2;background:#eef1f5;border-bottom-color:#e2e7ee}
 tr.msep td>span:first-child{margin-right:10px}
 tr.msep td>span.muted{font-weight:500;font-size:12px}
-.amtwrap{display:flex;gap:8px}
-.amtwrap .amount{flex:1;min-width:0}
+#txPanel #mvTable{margin:0 -18px}
+#txPanel table.txt tr>:first-child{padding-left:18px}
+#txPanel table.txt tr>:last-child{padding-right:18px}
+#txPanel table.txt th.dayh>span{left:18px}
+.amtwrap{display:flex;gap:0}
+.amtwrap .amount{flex:1;min-width:0;border-radius:0 8px 8px 0}
+.amtwrap .sgn{border-radius:8px 0 0 8px;border-right:0}
 .sgn{flex:none;width:52px;border-radius:8px;border:1px solid var(--line);font-size:26px;font-weight:700;cursor:pointer;line-height:1}
 .sgn.plus{background:#dcfce7;color:var(--pos);border-color:#86efac}
 .sgn.minus{background:#fee2e2;color:var(--neg);border-color:#fca5a5}
+.sgn.locked{border-color:transparent;cursor:default}
+/* Record: Summary beside the form */
+.rstop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
+.rstop>div{background:var(--bg);border-radius:10px;padding:10px 12px;min-width:0}
+.rstop .k,.rsk{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600}
+.rstop .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 1px;white-space:nowrap}
+.rstop .k small{font-size:9.5px;text-transform:none;letter-spacing:0;font-weight:500}
+.rsh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0 6px;margin-top:4px;border-bottom:2px solid var(--c);font-weight:700;color:var(--c)}
+.rsh b{font-variant-numeric:tabular-nums;font-size:15px}
+.rsl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rsl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#sumPanel [data-go]{cursor:pointer}
+#sumPanel .rsl[data-go]:hover span,#sumPanel .rsh[data-go]:hover span{text-decoration:underline}
+.rsnone{margin:8px 0;font-size:13px}
+.savemini{display:none}
+.moremenu .mopen{border-top:1px solid var(--line);border-radius:0 0 7px 7px;margin-top:4px;padding-top:12px}
 .more{display:none}
 .moremenu{position:fixed;z-index:50;top:52px;right:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.18);padding:6px;display:flex;flex-direction:column;min-width:180px}
 .moremenu[hidden]{display:none}
@@ -213,9 +234,10 @@ select:disabled{background:var(--bg);color:var(--muted)}
 .foldable{cursor:pointer;user-select:none}
 .fold{flex:none;margin-left:8px;font-size:15px;line-height:1;opacity:.9}
 .pcard.folded .band{border-radius:11px}
-.xhead{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:18px}
-.xhead>.fold{position:absolute;top:10px;right:12px;margin:0;color:var(--muted)}
-.xhead>.info{position:absolute;top:7px;right:30px;color:var(--muted)}
+.xhead{position:sticky;top:var(--top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-bottom:14px;margin-bottom:4px}
+.xhead>.info{position:absolute;top:7px;right:12px;color:var(--muted)}
+.pcard.sec .band .fold{margin-left:2px}
+.pmon{display:none}
 .xcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .xcard>div{padding:8px 14px;height:66px;display:flex;flex-direction:column;justify-content:center}
 .xcard>div+div{border-top:1px solid var(--line)}
@@ -224,7 +246,7 @@ select:disabled{background:var(--bg);color:var(--muted)}
 .xcard .s{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcol.cur .xcard{background:#111827;border-color:#111827;color:#fff}
 .mcol.cur .xcard>div+div{border-top-color:#fff}
-.mcol.cur .xcard .k,.mcol.cur .xcard .s,.mcol.cur .xhead>.fold,.mcol.cur .xhead>.info{color:#c7cdd6}
+.mcol.cur .xcard .k,.mcol.cur .xcard .s,.mcol.cur .xhead>.info{color:#c7cdd6}
 .mcol.cur .xcard .v.pos{color:#4ade80}.mcol.cur .xcard .v.neg{color:#f87171}
 .tcards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:150px;overflow:hidden}
@@ -241,7 +263,7 @@ select:disabled{background:var(--bg);color:var(--muted)}
 .mcol.cur .tcard .k,.mcol.cur .tcard .s{color:#c7cdd6}
 .mcol.cur .tcard .v.pos{color:#4ade80}.mcol.cur .tcard .v.neg{color:#f87171}.mcol.cur .tcard .v.warn{color:#fbbf24}
 .pcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;--c:var(--muted)}
-.phead{position:sticky;top:var(--top,0px);z-index:3;background:var(--panel);border-radius:12px 12px 0 0}
+.phead{position:sticky;top:calc(var(--top,0px) + var(--xh,0px));z-index:3;background:var(--panel);border-radius:12px 12px 0 0}
 .band{background:var(--c);color:#fff;border-radius:11px 11px 0 0;height:54px;display:flex;align-items:center;gap:12px;padding:0 14px}
 .band h3{margin:0;font-size:17px;font-weight:750;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 .band label{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;opacity:.95;font-weight:600}
@@ -254,11 +276,12 @@ select:disabled{background:var(--bg);color:var(--muted)}
 .colh,.prw{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px;align-items:center;gap:8px;padding:0 14px}
 .colh{height:28px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650;border-bottom:1px solid var(--line)}
 .colh span+span,.prw>span+span{text-align:right;font-variant-numeric:tabular-nums}
-.prw{height:38px;border-bottom:1px solid var(--line);font-size:13px}
+.prw{height:38px;font-size:13px}
 .prw:last-child{border-bottom:0;border-radius:0 0 12px 12px}
 .prw .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .prw.grp{height:24px;align-items:end;padding-bottom:3px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .pcard.inc .colh,.pcard.inc .prw{grid-template-columns:minmax(0,1fr) 104px}
+.pcard.inc .phead{top:var(--top,0px)}
 .prw.grp.tint{background:color-mix(in srgb,var(--c) 7%,white)}
 .prw .pool{font-size:11px;color:var(--muted)}
 input.pin{width:100%;text-align:right;font-variant-numeric:tabular-nums;padding:5px 8px;font-size:13px;border:0;border-radius:7px;background:#f1f4f8;font-weight:600}
@@ -266,8 +289,8 @@ input.pin:focus{outline:2px solid var(--acc);outline-offset:-1px;background:#fff
 .warn{color:var(--warn)}
 .lrow .bal{font-size:14px;font-weight:650;color:var(--ink)}.lrow .bal.neg{color:var(--neg)}
 .abar{display:flex;margin-bottom:12px}
-.atop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
-.atop .card{flex:0 1 320px;min-width:0}
+.atop{display:flex;align-items:stretch;justify-content:space-between;gap:12px;margin-bottom:20px}
+.atop .card{flex:0 1 320px;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .abtns{display:flex;flex-direction:column;gap:8px}
 .dfrom{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:13px}
 .dfrom>b{font-size:20px;font-variant-numeric:tabular-nums}
@@ -338,7 +361,8 @@ input.pin:focus{outline:2px solid var(--acc);outline-offset:-1px;background:#fff
 /* Mesada: Planned grouped by group or nature */
 select.gby{width:auto;border:0;background:transparent;padding:0 2px;margin-left:-2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650;cursor:pointer}
 /* Sonhos */
-.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:-10px 0 8px;padding:10px 0;position:sticky;top:var(--hdr,57px);z-index:4;background:var(--bg)}
+.gdact{display:none}
 .scards .card{margin:0}
 .ghead,.grow{display:grid;grid-template-columns:minmax(120px,1fr) minmax(200px,2fr) 200px 170px;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .ghead{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:650;padding-top:6px;padding-bottom:6px}
@@ -412,24 +436,34 @@ button.btn.bneg{background:var(--neg);border-color:var(--neg);color:#fff}
 .grow.gneg{background:#fef2f2}
 .grow.gneg .gprog{color:var(--neg);font-size:13px;gap:6px}
 @media (max-width:700px){
-  /* Record: the whole form fits on one screen. Two columns: Date | Amount, Details, Type | Category,
-     Account | Reversed account, Payment | Add transaction. No hints (the computer still shows them). */
-  #recPanel .cbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px;padding:12px}
-  #recPanel .row{display:contents}
+  /* Record: grey background, the title band, and under it white rounded blocks, without lines between them
+     (only the input boxes keep their borders). Blocks: Date | Amount (1/3 | 2/3), Details, Type, Category | Payment,
+     Account | Reversed account, Add transaction. No hints (the computer still shows them).
+     Summary is built the same way, with a bigger gap so the two sections stand apart. */
+  main.rec{padding:0 0 18px}
+  main.rec .grid2{gap:0}
+  main.rec .pcard{background:transparent;border:0;border-radius:0;margin:0}
+  main.rec #recPanel{background:color-mix(in srgb,var(--acc) 9%,white);padding-bottom:12px;border-bottom:16px solid #fff}
+  main.rec .band{border-radius:0;height:46px}
+  #recPanel .cbody{padding:8px 10px 0;display:flex;flex-direction:column;gap:8px}
+  #recPanel .row,#sumPanel .cbody{background:var(--panel);border-radius:14px;border:0;margin:0}
+  #recPanel .row{padding:12px;gap:10px}
   #recPanel .row>div{min-width:0}
-  #recPanel .row:not(.c2):not(.c12)>div{grid-column:1/-1}
-  #recPanel .row:not(.c2):not(.c12)>div:has(>.tysel){grid-column:auto}
   #recPanel .amount{font-size:20px}
   #recPanel .hint,#recPanel .seg,#recPanel .err:empty{display:none}
   #recPanel .tysel{display:block}
   #recPanel label.f{font-size:10.5px;margin-bottom:3px}
   #recPanel input,#recPanel select{padding:8px 9px}
+  #recPanel input[type=date]{padding:8px 4px 8px 7px;font-size:12.5px}
   #recPanel .sgn{width:42px;font-size:22px}
-  #recPanel .pair{margin-top:6px}
-  #recPanel .f-pay{order:8}
-  #recPanel .addrow{order:9;margin:0;align-self:end}
-  #recPanel .addrow .btn{width:100%;padding:9px 10px}
-  #recPanel .err{order:10;grid-column:1/-1}
+  #recPanel .pair{margin-top:8px;gap:10px}
+  #recPanel .err{padding:0 4px}
+  #recPanel .addrow{margin:0;padding:2px 0 0}
+  #recPanel .addrow .btn{width:100%;padding:11px 10px}
+  #sumPanel .cbody{margin:8px 10px 0;padding:12px}
+  .rstop .v{font-size:19px}
+  .rsh{border-bottom:0;padding:10px 0 4px}
+  .rsl{border-bottom:0;padding:6px 0}
 
   .gdet{gap:12px}.gdonut{width:92px;height:92px}.gprice{font-size:23px}.gdpair{gap:6px}.gdpair>div{padding:8px 9px}.gdpair b,.gmstat b{font-size:15px;white-space:nowrap}
   dialog.card-dlg .cbody{padding:14px}
@@ -442,34 +476,61 @@ button.btn.bneg{background:var(--neg);border-color:var(--neg);color:#fff}
   .more{display:inline-block;font-size:20px!important;line-height:1;padding:5px 12px!important}
   .more.on{background:var(--acc-soft);color:var(--acc)}
   #btnOpen,#btnSave{flex:1;padding:7px 8px;font-size:13px}
+  html.hasfile #btnOpen,html.hasfile #btnSave{display:none}
+  html.hasfile .savemini{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;width:34px;height:32px;padding:0!important;border-radius:8px;background:var(--pos);color:#fff}
+  html.hasfile .savemini svg{width:18px;height:18px}
+  html.hasfile .savemini:disabled{opacity:.4}
+  html.hasfile .savemini:hover{background:var(--pos);color:#fff}
   main{padding:12px}
   .full{display:none}.short{display:inline}
-  /* Transactions: small, inside the screen */
   #main .panel{padding:10px}
-  .txf{margin:-10px -10px 0;padding:8px 10px;gap:6px}
+  /* Transactions on the phone: from edge to edge, one grey separator per day, no lines between the records,
+     four columns (Amount, Category, Details, Account); a coloured dot gives the type */
+  main.txm{padding:0 0 12px}
+  #main #txPanel{padding:0;border:0;border-radius:0;background:transparent}
+  #txPanel #mvTable{margin:0}
+  .txf{margin:0;padding:8px 10px;gap:6px;border-radius:0}
   .txf>*{flex:1 1 45%;padding:6px 8px;font-size:12px}
-  table.txt{font-size:10.5px;table-layout:fixed;width:100%}
-  table.txt col.c-day{width:15px}table.txt col.c-amt{width:19%}table.txt col.c-typ{width:10%}table.txt col.c-cat{width:16%}
-  table.txt col.c-det{width:auto}table.txt col.c-acc{width:16%}table.txt col.c-pay{width:8%}
-  table.txt th.dayh>span{left:1px}
-  table.txt td{overflow-wrap:break-word}
-  table.txt td.num,.amt{white-space:nowrap}
-  .amt{font-size:10.5px}
-  table.txt th{font-size:9px;padding:4px 2px}
-  table.txt td:last-child,table.txt th:last-child{font-size:9.5px;padding-right:0}
+  .txmhead,.txr{display:grid;grid-template-columns:24% 28% minmax(0,1fr) 21%;gap:0 6px;align-items:center}
+  .txmhead{position:sticky;top:calc(var(--hdr,57px) + var(--flt,62px));z-index:3;background:var(--panel);padding:7px 20px 6px;font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;font-weight:650;color:var(--muted)}
+  .txday{position:sticky;top:calc(var(--hdr,57px) + var(--flt,62px) + var(--thd,24px) - 1px);z-index:2;background:var(--bg);padding:10px 12px 6px;font-weight:700;font-size:13px}
+  .txbox{background:var(--panel);border-radius:14px;margin:0 10px;padding:4px 0}
+  .txr{padding:8px 10px;font-size:12.5px;overflow-wrap:anywhere;cursor:pointer}
+  .txmhead .num,.txr>.num{text-align:right;white-space:nowrap}
+  .txr .amt{font-size:12.5px}
+  .tcat{display:inline-block;max-width:100%;color:#fff;font-weight:600;font-size:11.5px;line-height:1.25;padding:3px 8px;border-radius:8px}
+  .txmfoot{display:flex;gap:10px;align-items:baseline;padding:14px 20px 4px;font-size:12.5px}
   input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;box-sizing:border-box;padding:8px 6px;font-size:13px;min-height:38px}
   input[type=date]::-webkit-date-and-time-value{text-align:left}
-  table.txt td{padding:6px 3px;overflow-wrap:break-word}
-  table.txt th:first-child,table.txt td:first-child{padding-left:1px;padding-right:1px;text-align:center}
-  table.txt tr.msep td{text-align:left;width:auto}
-  .tfill{font-size:9px;padding:2px 6px}
-  tr.msep td{font-size:12px!important;padding:12px 3px 4px}
   /* Planning: one month per screen */
   .pbar .hint{display:none}
   .pbar .yr{font-size:18px;min-width:52px}
   .pscroll{scroll-snap-type:none;touch-action:pan-y;overflow-x:hidden}
-  .pmonths{--mw:calc(100vw - 24px);gap:12px;padding:0 0 16px}
-  .mtitle{font-size:15px;height:30px}
+  /* Mesada on the phone: year, month and This month on one line; title bands from edge to edge and,
+     under each band, its content in white rounded blocks without lines (the input boxes keep theirs) */
+  main.wide{padding:0}
+  .pbar{padding:8px 10px;margin:0;gap:6px;flex-wrap:nowrap}
+  #main:not(.wide) .pbar{padding:0 0 10px}
+  .pbar .btn{padding:6px 10px;flex:none}
+  .pbar .yr{min-width:44px}
+  .pmon{display:block;flex:1;min-width:0;text-align:center;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pmonths{--mw:100vw;gap:0;padding:0 0 16px}
+  .mtop{padding:0}
+  .mtitle{height:auto;justify-content:flex-end;padding:0 10px 8px}
+  .mtitle>span:first-child{display:none}
+  .mtitle:not(:has(.copyb)){display:none}
+  .mcol .pcard{background:color-mix(in srgb,var(--c) 9%,white);border:0;border-radius:0;margin:0 0 14px;padding-bottom:10px}
+  .mcol .pcard.folded{padding-bottom:0}
+  .mcol .band,.mcol .pcard.folded .band{border-radius:0}
+  .mcol .phead{background:color-mix(in srgb,var(--c) 9%,white);border-radius:0}
+  .mcol .strip{margin:0;border-radius:0;border-bottom:0}
+  .mcol .colh,.mcol .prw{background:var(--panel);margin:0 10px;border-bottom:0}
+  .mcol .prw.grp.tint{background:color-mix(in srgb,var(--c) 9%,white)}
+  .mcol .colh{margin-top:8px;border-radius:14px 14px 0 0;border-bottom:1px solid var(--line)}
+  .mcol .pcard>.prw:last-child{border-radius:0 0 14px 14px;height:40px}
+  .mcol .pcard.sec{margin-bottom:0;border-bottom:14px solid #fff}
+  .mcol>.pcard.sec:last-child{border-bottom:0}
+  .xhead{margin:0 0 4px;padding:8px 10px 10px}
   .tcards{gap:8px}
   .tcard{padding:8px 10px;height:112px}
   .tcard .k{font-size:9.5px}
@@ -480,8 +541,7 @@ button.btn.bneg{background:var(--neg);border-color:var(--neg);color:#fff}
   .xhead{gap:8px;margin-bottom:12px}
   .xcard>div{padding:6px 10px;height:54px}
   .xcard .k{font-size:9.5px}.xcard .v{font-size:16px;margin:2px 0 1px}.xcard .s{font-size:9.5px}
-  .xhead>.fold{top:7px;right:9px}
-  .xhead>.info{top:4px;right:24px}
+  .xhead>.info{top:12px;right:19px}
   .tcard.tc2 .v.sm{font-size:14px;margin:1px 0 3px}
   /* Lists: the fixed-account selector goes under the title */
   .lsechead{height:auto;min-height:50px;flex-wrap:wrap;padding:8px 12px;gap:6px}
@@ -505,7 +565,35 @@ button.btn.bneg{background:var(--neg);border-color:var(--neg);color:#fff}
   .lgh{padding:12px 14px;font-size:15px}
   .lgrow{padding:10px 2px 3px}
   /* Sonhos on the phone: name and buttons on top, progress, saved and price under them */
-  .scards{gap:8px;margin-bottom:12px}
+  .scards{gap:8px;margin:-12px 0 4px;padding:8px 0}
+  .grow .icons [data-gact="edit"],.grow .icons [data-gact="arch"]{display:none}
+  .gdact{display:flex;margin-left:auto;gap:2px}
+  .gdact .ib{color:#fff}
+  main.son{padding:0 0 16px}
+  main.son .scards{margin:0 0 4px;padding:8px 10px}
+  main.son .pcard{background:transparent;border:0;border-radius:0;margin:0 0 14px}
+  main.son .band{border-radius:0}
+  .gbox,.abox{background:var(--panel);border-radius:14px;margin:8px 10px 0;overflow:hidden}
+  main.son .pcard.gsec{background:color-mix(in srgb,var(--c) 9%,white);padding-bottom:10px;margin-bottom:0;border-bottom:14px solid #fff}
+  .grow,.arw,.gadd{border-bottom:0}
+  main.son .ayear{background:transparent;border:0;padding:12px 12px 0;font-size:13px}
+  main.son .gempty{margin:0;padding:12px}
+  /* Lists on the phone: the section bars and the title bands go from edge to edge; the rows are white blocks */
+  main.lst{padding:0 0 16px}
+  main.lst>p,main.lst>.hint{padding:10px 12px 0;margin-top:0}
+  main.lst .lgroup{margin-bottom:8px}
+  main.lst .lgh{border-radius:0;border-left:0;border-right:0}
+  main.lst .lgroup.open>.lgh{margin-bottom:8px}
+  #main.lst .lsec{background:transparent;border:0;border-radius:0;padding:0;margin-bottom:14px}
+  main.lst .lsechead{border-radius:0;margin-bottom:8px}
+  main.lst .lsec>*:not(.lsechead){background:var(--panel)}
+  main.lst .lsec>.lsechead+*{border-radius:14px 14px 0 0}
+  main.lst .lsec>:last-child{border-radius:0 0 14px 14px}
+  main.lst .lsec>.lsechead+*:last-child{border-radius:14px}
+  main.lst .lhead,main.lst .lrow,main.lst .lgrow{border-bottom:0}
+  main.lst .lrow.arch{background:#f5f7fa}
+  main.lst .lsub{border-top:0;margin-top:0;padding-top:12px}
+  main.lst .ladd{padding:10px 8px 12px}
   .scards .card{padding:10px}.scards .card .k{font-size:9.5px}.scards .card .v{font-size:16px}
   .ghead{display:none}
   .grow{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;padding:10px 10px}
@@ -565,12 +653,21 @@ button.btn.bneg{background:var(--neg);border-color:var(--neg);color:#fff}
   .dsum{font-size:11.5px;gap:10px;padding:8px 10px}
   .dsum b{font-size:13px}.dsum .big b{font-size:17px}
   /* phone: no room for the bar, the numbers matter more */
-  .dhead,.drow{grid-template-columns:minmax(50px,1fr) 38px 0 64px 100px;gap:5px;padding:0 10px}
-  .dhead.sv,.drow.sv{grid-template-columns:minmax(60px,1fr) 40px 44px 96px}
+  .dhead,.drow{grid-template-columns:minmax(50px,1fr) 44px 64px 100px;gap:5px;padding:0 10px}
+  .dhead.sv,.drow.sv{grid-template-columns:minmax(60px,1fr) 60px 96px}
+  .dhead>:nth-child(3),.drow>:nth-child(3){display:none}
+  .dgrid .pcard{margin-left:-12px;margin-right:-12px;border:0;border-radius:0;background:color-mix(in srgb,var(--c) 9%,white);padding-bottom:10px}
+  .dgrid .pcard .band{border-radius:0}
+  .dgrid .dtopx{border-bottom:0}
+  .dgrid .dtrack{background:#fff}
+  .dtbl{background:var(--panel);border-radius:14px;margin:0 10px;overflow:hidden}
+  .dtbl .dhead{border-bottom:1px solid var(--line)}
   .dhead{font-size:9px}
   .drow{font-size:11.5px}
   .drow .dv b{font-size:12px}.drow .ds{font-size:9.5px;white-space:nowrap}
-  .dgrid{gap:12px}
+  .dgrid{gap:0}
+  .dgrid .pcard{margin-bottom:0;border-bottom:14px solid #fff}
+  .dgrid>div:last-child>.pcard:last-child{border-bottom:0}
 }
 </style>
 </head>
@@ -585,6 +682,7 @@ button.btn.bneg{background:var(--neg);border-color:var(--neg);color:#fff}
     <button data-tab="sonhos" class="sec">Sonhos</button>
     <button data-tab="accounts" class="sec">Accounts</button>
     <button data-tab="lists" class="sec">Lists</button>
+    <button id="saveMini" class="savemini" type="button" aria-label="Save" title="Save" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></button>
     <button id="moreBtn" class="more" aria-label="More tabs" title="More">≣</button>
   </nav>
   <div id="moreMenu" class="moremenu" hidden>
@@ -592,6 +690,7 @@ button.btn.bneg{background:var(--neg);border-color:var(--neg);color:#fff}
     <button data-tab="sonhos">Sonhos</button>
     <button data-tab="accounts">Accounts</button>
     <button data-tab="lists">Lists</button>
+    <button type="button" id="menuOpen" class="mopen">Open file</button>
   </div>
   <span class="spacer"></span>
   <span class="file" id="fileinfo">No file open</span>
@@ -812,6 +911,8 @@ function copyDialog(text){
 }
 $("#btnOpen").onclick = openFile;
 $("#btnSave").onclick = saveFile;
+$("#saveMini").onclick = saveFile;
+$("#menuOpen").onclick = () => { $("#moreMenu").hidden = true; openFile(); };
 window.addEventListener("beforeunload", e => { if (dirty){ e.preventDefault(); e.returnValue=""; } });
 document.addEventListener("keydown", e => { if ((e.ctrlKey||e.metaKey) && e.key==="s"){ e.preventDefault(); saveFile(); } });
 
@@ -834,13 +935,18 @@ function renderHeader(){
   const fi = $("#fileinfo");
   if (!DB) fi.textContent = "No file open";
   else fi.innerHTML = esc(fileName) + " · " + DB.transactions.length + " transactions" + (dirty ? ' · <span class="dirty">unsaved</span>' : "");
-  $("#btnSave").disabled = !DB || !dirty;
+  $("#btnSave").disabled = $("#saveMini").disabled = !DB || !dirty;
+  document.documentElement.classList.toggle("hasfile", !!DB);
   $("#btnSave").textContent = fileHandle || !DB ? "Save" : IS_IOS ? "Save" : "Save (download)";
 }
 function render(){
   renderHeader();
   const m = $("#main");
   m.classList.toggle("wide", tab==="planning");
+  m.classList.toggle("rec", tab==="record" && !!DB);
+  m.classList.toggle("txm", tab==="transactions" && !!DB);
+  m.classList.toggle("son", tab==="sonhos" && !!DB);
+  m.classList.toggle("lst", tab==="lists" && !!DB);
   document.documentElement.classList.toggle("lock", tab==="planning");
   if (tab==="planning") window.scrollTo(0,0);
   if (!DB){
@@ -899,11 +1005,19 @@ function wireForm(prefix, state){
       cats.map(c=>`<option value="${esc(c.id)}"${c.id===state.category?" selected":""}>${esc(catLabel(c))}${c.archived?" (archived)":""}</option>`).join("");
     if (!cats.some(c=>c.id===state.category)) state.category = null;
   };
+  // Planned, Flexible and Sinking funds always take money out: the sign is locked on −.
+  // A record that is already positive (an old refund) keeps its sign when it is edited.
+  const NEG_KINDS = new Set(["expense","saving"]);
+  const signLocked = () => NEG_KINDS.has(kindOf(state.type)) && !state.freeSign;
+  let userSign = g("sgn").classList.contains("minus") ? "-" : "+";
   const setSign = sg => { const b = g("sgn"); b.textContent = sg==="-" ? "−" : "+"; b.classList.toggle("minus", sg==="-"); b.classList.toggle("plus", sg!=="-"); };
   const amountVal = () => { const v = parseAmount(g("amount").value); if (v==null) return null; return g("sgn").classList.contains("minus") ? -Math.abs(v) : Math.abs(v); };
-  g("sgn").addEventListener("click", () => { setSign(g("sgn").classList.contains("minus") ? "+" : "-"); prev(); g("amount").focus(); });
+  const lockSign = () => { const b = g("sgn"), on = signLocked();
+    b.disabled = on; b.classList.toggle("locked", on); b.title = on ? `${typeName(state.type)} always takes money out` : "Switch sign";
+    setSign(on ? "-" : userSign); };
+  g("sgn").addEventListener("click", () => { if (signLocked()) return; userSign = g("sgn").classList.contains("minus") ? "+" : "-"; setSign(userSign); prev(); g("amount").focus(); });
   g("amount").addEventListener("input", () => { const el = g("amount"), m = el.value.match(/^\s*([+\-−])/);
-    if (m){ setSign(m[1]==="+" ? "+" : "-"); el.value = el.value.replace(/^\s*[+\-−]\s*/, ""); } });
+    if (m){ if (!signLocked()){ userSign = m[1]==="+" ? "+" : "-"; setSign(userSign); } el.value = el.value.replace(/^\s*[+\-−]\s*/, ""); } });
   const prev = () => {
     const a = amountVal();
     g("amount").classList.toggle("neg", a!=null && a<0);
@@ -922,7 +1036,7 @@ function wireForm(prefix, state){
     state.type = id;
     g("type").querySelectorAll("button").forEach(b=>{ const on=b.dataset.id===id; b.classList.toggle("on",on); b.style.background = on?typeColor(id):""; });
     const ts = g("tysel"); ts.value = id; ts.style.background = typeColor(id);
-    fillCats(); lockAcc();
+    fillCats(); lockAcc(); lockSign(); prev();
     g("revlabel").classList.toggle("req", kindOf(id)==="transfer");   // a transfer needs both accounts
   };
   g("type").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ touched.add("type"); setType(b.dataset.id); } });
@@ -945,7 +1059,7 @@ function wireForm(prefix, state){
     prev();
     g("err").innerHTML = `<span class="ok">Filled from the last “${esc(m.what)}” (${esc(m.date)}). Check before adding.</span>`;
   });
-  fillCats(); prev(); lockAcc();
+  fillCats(); lockSign(); prev(); lockAcc();
   return function read(){
     const amount = amountVal();
     const t = {
@@ -969,21 +1083,58 @@ function wireForm(prefix, state){
 }
 
 /* ---------- Record ---------- */
+// Summary of this month, beside the form: the Mesada balance, what can be spent per day,
+// what is available in each Planned category and in Flexible as a whole (the same numbers as Mesada and Dashboard)
+function recordSummary(){
+  const mo = today().slice(0,7), M = mesadaAcc(), plan = planOf(mo);
+  const bal = M ? r2(balances(today())[M] || 0) : 0;
+  const [y, mm] = mo.split("-").map(Number), daysLeft = new Date(y, mm, 0).getDate() - (+today().slice(8)) + 1;
+  const perDay = r2(bal / daysLeft);
+  const moTx = DB.transactions.filter(t => t.date.startsWith(mo));
+  const flowOf = cid => r2(moTx.filter(t => t.category===cid).reduce((s,t)=>s+t.amount, 0));
+  const pt = DB.types.find(t=>t.id==="type_expense-recurring"), ft = DB.types.find(t=>t.id==="type_expense-occasional");
+  // Planned: Available = plan + what moved in the category this month; without a plan, only what was spent (red)
+  const pRows = pt ? DB.categories.filter(c=>c.type===pt.id).map(c => {
+      const pl = plan.categories[c.id], f = flowOf(c.id);
+      if (pl==null && !f) return "";
+      const v = pl!=null ? r2(pl + f) : f;
+      if (!v) return "";   // used up exactly: nothing to show
+      return `<div class="rsl" data-go="${esc(pt.id)}"><span>${esc(catLabel(c))}</span><b class="${pl!=null ? gr(v) : "neg"}"${pl==null ? ' title="Spent without a plan"' : ""}>${eur(v)}</b></div>`;
+    }).join("") : "";
+  // Flexible as a whole: what is allocated to the section (or to its categories) − what was spent in it
+  let fHtml = "";
+  if (ft){
+    const fc = DB.categories.filter(c=>c.type===ft.id), sec = plan.sections[ft.id];
+    const alloc = r2(sec!=null ? sec : fc.reduce((s,c)=>s+(plan.categories[c.id]||0), 0));
+    const spent = r2(-moTx.filter(t=>t.type===ft.id).reduce((s,t)=>s+t.amount, 0)), av = r2(alloc - spent);
+    fHtml = `<div class="rsh" data-go="${esc(ft.id)}" style="--c:${typeColor(ft.id)}"><span>${esc(typeName(ft.id))}</span><b class="${gr(av)}">${eur(av)}</b></div>`;
+  }
+  return `<section class="pcard rcard" id="sumPanel" style="--c:#334155"><div class="band"><h3>Summary</h3><span class="bandval" style="font-weight:500">${esc(monthLabel(mo))}</span></div>
+    <div class="cbody">
+      <div class="rstop">
+        <div data-go="top"><div class="k">${esc(accName(M) || "Mesada")} balance</div><div class="v ${bal<0?"neg":""}">${eur(bal)}</div></div>
+        <div data-go="top"><div class="k">Per day <small>(today included)</small></div><div class="v ${perDay<0?"neg":""}">${eur(perDay)}</div></div>
+      </div>
+      ${pt ? `<div class="rsh" style="--c:${typeColor(pt.id)}"><span>${esc(typeName(pt.id))}</span><span class="rsk">Available</span></div>${pRows || `<p class="muted rsnone">${Object.keys(plan.categories).some(id=>byId(DB.categories,id)?.type===pt.id) ? "Nothing left in the categories." : "Nothing planned this month."}</p>`}` : ""}
+      ${fHtml}
+    </div></section>`;
+}
+function goDash(go){
+  if (ui.dash) ui.dash.period = today().slice(0,7);
+  tab = "summary"; render(); window.scrollTo(0,0);
+  const card = go!=="top" && document.querySelector(`.pcard[data-dcard="${CSS.escape(go)}"]`);
+  if (card){ const h = document.querySelector("header")?.offsetHeight || 0; window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - h - 10); }
+}
 function renderRecord(m){
   const draft = {date:today(), amount:null, what:"", who:"", merchant:"", type:DB.types.find(t=>t.kind==="expense")?.id || DB.types[0]?.id, category:null, account:ui.lastAccount, reversedAccount:null, payment:null};
-  const recent = [...DB.transactions].sort(sortTx).slice(0,8);
-  const pend = DB.transactions.filter(t=>t.pending).sort((a,b)=>a.date<b.date?-1:1);
-  const txRow = (t, sub) => `<tr class="click" data-id="${esc(t.id)}"><td class="muted" style="white-space:nowrap">${esc(t.date.slice(5))}</td><td><span class="dot" style="background:${typeColor(t.type)}"></span>${esc(details(t)) || `<span class="muted">${esc(catName(t.category) || typeName(t.type))}</span>`}<div class="muted" style="font-size:12px;margin-left:14px">${sub}</div></td><td class="num ${cls(t.amount)}"><b>${signed(t.amount)}</b></td></tr>`;
+  const sumHtml = recordSummary();
   m.innerHTML = `${datalists()}<div class="grid2">
     <section class="pcard rcard" id="recPanel" style="--c:var(--acc)"><div class="band"><h3>New transaction</h3><span class="bandval" style="font-weight:500">${esc(monthLabel(today().slice(0,7)))}</span></div>
       <div class="cbody">${txForm(draft,"n-")}
       <div class="addrow"><button class="btn primary big" id="btnAdd">Add transaction</button><span class="hint">Enter adds too. Then <b>Save</b> writes to the file.</span></div></div></section>
-    <div>
-      <section class="pcard rcard" style="--c:#334155"><div class="band"><h3>Latest transactions</h3></div>
-        <div class="cbody tight">
-        ${pend.length ? `<div class="pendmini"><div class="ph"><b>Pending (${pend.length})</b><span>choose where the money comes from</span></div><table><tbody>${pend.map(t=>txRow(t, `? → ${esc(accName(t.account))}`)).join("")}</tbody></table></div>` : ""}
-        <table><tbody>${recent.map(t=>txRow(t, `${esc(catName(t.category)||typeName(t.type))} · ${esc(accName(t.account))}${t.reversedAccount?` → ${esc(accName(t.reversedAccount))}`:""}`)).join("")}</tbody></table></div></section>
-    </div></div>`;
+    ${sumHtml}</div>`;
+  // Summary: the balance and Per day open the Dashboard; a Planned category or Flexible opens it at that table (this month)
+  $("#sumPanel").onclick = e => { const g = e.target.closest("[data-go]"); if (g) goDash(g.dataset.go); };
   const read = wireForm("n-", {type:draft.type, category:null, suggest:true});
   const add = () => {
     const t = read(); if (!t) return;
@@ -995,7 +1146,6 @@ function renderRecord(m){
   };
   $("#btnAdd").onclick = add;
   $("#recPanel").querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{ if(e.key==="Enter" && !e.isComposing){ e.preventDefault(); add(); }}));
-  m.querySelectorAll("tr.click").forEach(r=>r.onclick=()=>editTx(r.dataset.id));
   $("#n-amount").focus();
 }
 
@@ -1007,7 +1157,7 @@ function editTx(id){
     <div style="display:flex;gap:8px;justify-content:space-between;margin-top:6px">
       <button class="btn" id="eDel" style="color:var(--neg)">Delete</button>
       <span><button class="btn" id="eCancel">Cancel</button> <button class="btn primary" id="eOk">Save change</button></span></div>`;
-  const read = wireForm("e-", {type:t.type, category:t.category, suggest:false});
+  const read = wireForm("e-", {type:t.type, category:t.category, suggest:false, freeSign: t.amount>0 && ["expense","saving"].includes(kindOf(t.type))});
   $("#eCancel").onclick = ()=>d.close();
   const old = {...t}, undo = () => { Object.keys(t).forEach(k=>delete t[k]); Object.assign(t, old); };
   $("#eOk").onclick = ()=>{ const n=read(); if(!n) return;
@@ -1025,7 +1175,7 @@ function renderTransactions(m){
   const f = ui.filters;
   const opt = (arr,sel,all) => `<option value="">${all}</option>` + arr.map(x=>`<option value="${esc(x.id)}"${x.id===sel?" selected":""}>${esc(x.name)}</option>`).join("");
   const catsForType = f.type ? DB.categories.filter(c=>c.type===f.type) : DB.categories;
-  m.innerHTML = `<div class="panel">
+  m.innerHTML = `<div class="panel" id="txPanel">
     <div class="filters txf">
       <select id="fMonth"><option value="">All months</option>${months().map(x=>`<option value="${x}"${x===f.month?" selected":""}>${esc(monthLabel(x))}</option>`).join("")}</select>
       <select id="fType">${opt(DB.types.map(t=>({id:t.id, name:typeName(t.id)})),f.type,"All types")}</select>
@@ -1040,6 +1190,21 @@ function renderTransactions(m){
       (!f.account || t.account===f.account || t.reversedAccount===f.account) && (!q || details(t).toLowerCase().includes(q))
     ).sort(sortTx);
     const sum = r2(rows.reduce((s,t)=>s+t.amount,0));
+    txPhone = window.innerWidth < 700;
+    if (txPhone){
+      // Phone: one separator per day, and only Amount, Category, Details and Account; the type is the colour of the dot
+      const dayLabel = d => `${+d.slice(8)} ${MONTHS_SHORT[+d.slice(5,7)-1]} ${d.slice(0,4)}`;
+      const days = []; rows.forEach(t => { const l = days[days.length-1]; if (l && l.d===t.date) l.ts.push(t); else days.push({d:t.date, ts:[t]}); });
+      $("#mvTable").innerHTML = `<div class="txmhead"><span class="num">Amount</span><span>Category</span><span>Details</span><span>Account</span></div>
+        ${days.map(g => `<div class="txday">${esc(dayLabel(g.d))}</div><div class="txbox">${g.ts.map(t => `<div class="txr" data-id="${esc(t.id)}">
+          <span class="num"><span class="amt ${t.amount<0?"out":"in"}">${signed(t.amount)}</span></span>
+          <span><span class="tcat" style="background:${typeColor(t.type)}" title="${esc(typeName(t.type))}">${esc(catName(t.category) || typeName(t.type))}</span></span>
+          <span>${esc(details(t))}${t.pending?' <span class="tag pend">pending</span>':""}</span>
+          <span>${esc(accName(t.account))}${t.reversedAccount?` <span class="muted">→ ${esc(accName(t.reversedAccount))}</span>`:t.pending?' <span class="muted">← ?</span>':""}</span></div>`).join("")}</div>`).join("")}
+        <div class="txmfoot"><b class="${cls(sum)}">${signed(sum)}</b><span class="muted">${rows.length} shown · sum of the amounts</span></div>`;
+      $("#mvTable").querySelectorAll(".txr").forEach(r=>r.onclick=()=>editTx(r.dataset.id));
+      setStick(); return;
+    }
     $("#mvTable").innerHTML = `<table class="txt"><colgroup><col class="c-day"><col class="c-amt"><col class="c-typ"><col class="c-cat"><col class="c-det"><col class="c-acc"><col class="c-pay"></colgroup><thead><tr><th class="dayh"><span>Day</span></th><th class="num">Amount</th><th>Type</th><th>Category</th><th>Details</th><th>Account</th><th><span class="full">Payment</span><span class="short">Pay</span></th></tr></thead><tbody>
       ${rows.map((t,i)=>(i===0 || rows[i-1].date.slice(0,7)!==t.date.slice(0,7) ? (() => { const mo=t.date.slice(0,7), inMo=rows.filter(x=>x.date.startsWith(mo)), sm=r2(inMo.reduce((s,x)=>s+x.amount,0));
           return `<tr class="msep${i?"":" first"}"><td colspan="7"><span>${esc(monthLabel(mo))}</span><span class="muted">${inMo.length} · <span class="${cls(sm)}">${signed(sm)}</span></span></td></tr>`; })() : "") +
@@ -1054,8 +1219,9 @@ function renderTransactions(m){
   };
   // sticky: header, then the filters, then the table head, then the separator of the month being read
   const setStick = () => { m.style.setProperty("--hdr", $("header").getBoundingClientRect().height + "px"); m.style.setProperty("--flt", ($(".txf", m)?.getBoundingClientRect().height || 62) + "px");
-    m.style.setProperty("--thd", ($("#mvTable thead", m)?.getBoundingClientRect().height || 34) + "px"); };
-  setStick(); window.onresize = () => { if ($(".txf")) setStick(); };
+    m.style.setProperty("--thd", (($("#mvTable thead", m) || $("#mvTable .txmhead", m))?.getBoundingClientRect().height || 34) + "px"); };
+  let txPhone = null;
+  setStick(); window.onresize = () => { if (!$(".txf")) return; if ((window.innerWidth < 700) !== txPhone) draw(); else setStick(); };
   $("#fMonth").onchange=e=>{f.month=e.target.value;draw();};
   $("#fType").onchange=e=>{f.type=e.target.value;f.category="";renderTransactions(m);};
   $("#fCat").onchange=e=>{f.category=e.target.value;draw();};
@@ -1190,8 +1356,9 @@ function renderPlanning(m){
     const st = S[mo], pm = prevMonth(mo), empty = !DB.plans[mo];
     let h = `<div class="mtop"><div class="mtitle"><span>${MONTHS_LONG[i]} ${Y}</span>${empty && DB.plans[pm] ? `<button class="copyb" data-copy="${mo}">Copy ${esc(monthLabel(pm).split(" ")[0])}</button>`:""}</div>
 </div>`;
-    // the plan has two parts, each folds on its own: Income (its band is the heading) and Expenses (the four tiles)
-    const F = ui.pfold || (ui.pfold = {inc:false, exp:false});
+    // Income and each expense section (Planned, Flexible, Sinking funds) fold on their own, in every month at once;
+    // the Expenses heading (the four tiles) does not fold and stays pinned
+    const F = ui.pfold || (ui.pfold = {inc:false});
     const chev = open => `<span class="fold" aria-hidden="true">${open?"▾":"▸"}</span>`;
     incomeTypes.forEach(t => {
       const cats = visible(t);
@@ -1204,23 +1371,25 @@ function renderPlanning(m){
     // Expenses heading, only what is needed to plan: Total to allocate (spent + Mesada balance) and Left to allocate on the left,
     // Total allocated and Available (allocated − spent) on the right
     const avail = r2(st.alloc - st.spent), toAlloc = st.leftToSpend==null ? null : r2(st.spent + st.leftToSpend), left = toAlloc==null ? null : r2(toAlloc - st.alloc);
-    h += `<div class="xhead foldable" data-fold="exp" role="button" tabindex="0" title="${F.exp?"Show":"Hide"} expense planning">
+    h += `<div class="xhead">
         <div class="xcard"><div><div class="k">Total to allocate</div>${toAlloc==null?`<div class="v muted">—</div><div class="s">month not started</div>`:`<div class="v ${toAlloc<0?"neg":""}">${eur(toAlloc)}</div>`}</div>
           <div><div class="k">Left to allocate</div>${left==null?`<div class="v muted">—</div>`:`<div class="v ${left<0?"neg":""}">${eur(left)}</div>`}</div></div>
         <div class="xcard"><div><div class="k">Total allocated</div><div class="v">${eur(st.alloc)}</div></div>
           <div><div class="k">Available</div><div class="v ${avail<0?"neg":"pos"}">${eur(avail)}</div></div></div>
-        ${pinfo("expenses")}${chev(!F.exp)}</div>`;
-    if (!F.exp) spendTypes.forEach(t => {
+        ${pinfo("expenses")}</div>`;
+    spendTypes.forEach(t => {
       const cats = visible(t), isSav = t.kind==="saving", isOcc = t.id==="type_expense-occasional", x = st.sec[t.id];
       const restLabel = isOcc ? "Free pool" : isSav ? "Not assigned to a goal" : "Still to distribute";
       const restCls = x.rest==null ? "" : x.rest<0 ? "neg" : (x.rest>0 && !isOcc && !isSav) ? "warn" : "";
-      h += `<section class="pcard" style="--c:${typeColor(t.id)}"><div class="phead">
-          <div class="band"><h3>${esc(t.name)}</h3>${pinfo(t.id)}<label title="Section amount: how much this whole section gets this month">${pin(mo,"sections",t.id).replace('class="pin"','class="pin sec"').replace('inputmode=','placeholder="section" inputmode=')}</label></div>
-          <div class="strip">
+      const fo = !!F[t.id];
+      h += `<section class="pcard sec${fo?" folded":""}" style="--c:${typeColor(t.id)}"><div class="phead">
+          <div class="band foldable" data-fold="${esc(t.id)}" role="button" tabindex="0" title="${fo?"Show":"Hide"} ${esc(t.name)}"><h3>${esc(t.name)}</h3>${pinfo(t.id)}<label title="Section amount: how much this whole section gets this month">${pin(mo,"sections",t.id).replace('class="pin"','class="pin sec"').replace('inputmode=','placeholder="section" inputmode=')}</label>${chev(!fo)}</div>
+          ${fo ? `</div></section>` : `<div class="strip">
             <div><div class="k">${isSav?"In goals":"In categories"}</div><div class="v">${eur(x.spec)}</div></div>
             <div><div class="k">${isOcc?"Free pool available":restLabel}</div><div class="v ${isOcc ? vcls(x.poolAvail ?? 0) : restCls}">${x.rest==null?'<span class="muted" style="font-size:13px;font-weight:500">set a section amount</span>':eur(isOcc ? x.poolAvail : x.rest)}</div></div>
           </div>
-          <div class="colh"><span>${isSav?"Goal":isOcc?"Category":`<select class="gby" data-gby aria-label="Group the Planned categories by"><option value="group"${GB==="group"?" selected":""}>By group</option><option value="nature"${GB==="nature"?" selected":""}>By nature</option></select>`}</span><span>${isSav?"Accumulated":isOcc?"Spent":"Available"}</span><span>${isSav?"This month":"Planned"}</span></div></div>`;
+          <div class="colh"><span>${isSav?"Goal":isOcc?"Category":`<select class="gby" data-gby aria-label="Group the Planned categories by"><option value="group"${GB==="group"?" selected":""}>By group</option><option value="nature"${GB==="nature"?" selected":""}>By nature</option></select>`}</span><span>${isSav?"Accumulated":isOcc?"Spent":"Available"}</span><span>${isSav?"This month":"Planned"}</span></div></div>`}`;
+      if (fo) return;   // folded: only the band
       if (isSav){
         h += cats.map(c => { const ac=accumulated(c.id,mo); return `<div class="prw">${nameCell(c)}<span class="${vcls(ac)}">${eur(ac)}</span>${pin(mo,"categories",c.id)}</div>`; }).join("");
       } else {
@@ -1245,12 +1414,13 @@ function renderPlanning(m){
   };
 
   m.innerHTML = `<div class="pbar"><button class="btn" id="pPrev" title="Previous year">‹</button><span class="yr">${Y}</span><button class="btn" id="pNext" title="Next year">›</button>
-      <button class="btn" id="pToday">This month</button></div>
+      <span class="pmon" id="pMon"></span><button class="btn" id="pToday">This month</button></div>
     <div class="pscroll" id="pwrap" data-year="${Y}"><div class="pmonths">${MOS.map(monthCol).join("")}</div></div>`;
 
   const wrap = $("#pwrap");
   const size = () => { wrap.style.height = Math.max(360, window.innerHeight - wrap.getBoundingClientRect().top - 8) + "px";
-    wrap.style.setProperty("--top", ($(".mtop", wrap).getBoundingClientRect().height - 1) + "px"); };
+    wrap.style.setProperty("--top", ($(".mtop", wrap).getBoundingClientRect().height - 1) + "px");
+    wrap.style.setProperty("--xh", (($(".xhead", wrap)?.getBoundingClientRect().height || 1) - 1) + "px"); };
   size(); window.onresize = () => { if ($("#pwrap")) size(); };
   document.onvisibilitychange = () => { if (!document.hidden && $("#pwrap")){ window.scrollTo(0,0); size(); } };
   const phone = window.innerWidth < 700, curY = +curMo.slice(0,4);
@@ -1266,8 +1436,9 @@ function renderPlanning(m){
     const step = () => ms.length > 1 ? ms[1].offsetLeft - ms[0].offsetLeft : 0;
     if (!keepScroll || !ui.planMob || ui.planMob.Y !== Y) ui.planMob = {Y, idx: Y === curY ? MOS.indexOf(curMo) : 0};
     const place = (px, anim) => { pm.style.transition = anim ? "transform .25s ease" : "none"; pm.style.transform = `translateX(${-px}px)`; };
-    const goTo = i => { ui.planMob.idx = Math.max(0, Math.min(last, i)); place(ui.planMob.idx * step(), true); };
-    place(ui.planMob.idx * step(), false);
+    const label = () => { $("#pMon").textContent = MONTHS_LONG[ui.planMob.idx]; };
+    const goTo = i => { ui.planMob.idx = Math.max(0, Math.min(last, i)); place(ui.planMob.idx * step(), true); label(); };
+    place(ui.planMob.idx * step(), false); label();
     let sx=0, sy=0, axis=null;
     wrap.addEventListener("touchstart", e => { if (e.touches.length>1){ axis=null; return; } const t=e.touches[0]; sx=t.clientX; sy=t.clientY; axis=null; }, {passive:true});
     wrap.addEventListener("touchmove", e => { if (e.touches.length>1) return; const t=e.touches[0], dx=t.clientX-sx, dy=t.clientY-sy;
@@ -1290,8 +1461,8 @@ function renderPlanning(m){
   // fold / unfold Income or Expenses in every month at once
   m.querySelectorAll("[data-fold]").forEach(el => {
     const go = () => { ui.pfold[el.dataset.fold] = !ui.pfold[el.dataset.fold]; renderPlanning(m); };
-    el.addEventListener("click", go);
-    el.addEventListener("keydown", e => { if (e.key==="Enter" || e.key===" "){ e.preventDefault(); go(); } });
+    el.addEventListener("click", e => { if (!e.target.closest("input,label,select")) go(); });
+    el.addEventListener("keydown", e => { if (e.target===el && (e.key==="Enter" || e.key===" ")){ e.preventDefault(); go(); } });
   });
   const inputs = [...m.querySelectorAll("input.pin")];
   inputs.forEach(inp => {
@@ -1335,9 +1506,9 @@ function renderAccounts(m){
   const panel = ui.accPanel || null, open = panel==="reality", dOpen = panel==="distribute";
 
   let main = `<div class="atop">
-      <div class="card"><div class="k">Total of all accounts</div><div class="v ${cls(total)}">${eur(total)}</div><div class="s">as of today, ${esc(day)}</div></div>
+      <div class="card"><div class="k">Total of all accounts</div><div class="v ${cls(total)}">${eur(total)}</div></div>
       <div class="abtns"><button class="btn ${open?"primary":""}" id="rToggle">${open?"Hide reality check":"Reality check"}</button>
-        <button class="btn ${dOpen?"primary":""}" id="dToggle">${dOpen?"Hide automatic distribute":"Automatic distribute"}</button></div>
+        <button class="btn ${dOpen?"primary":""}" id="dToggle">${dOpen?"Hide inbox distribute":"Inbox distribute"}</button></div>
     </div>
     <p class="hint" style="margin-top:-8px">Balance = adjustments + all transactions up to today.${future?` ${future} future-dated transaction(s) not counted yet.`:""}${pend?` ${pend} pending transfer(s) not counted until completed.`:""}</p>
     <div class="acccols">${Object.entries(groups).sort((a,b)=>gRank(a[0])-gRank(b[0])).map(([g,as]) => `<section class="pcard" style="--c:#334155"><div class="band"><h3>${esc(g)}</h3><span class="bandval"><b>${eur(r2(as.reduce((s,a)=>s+bal[a.id],0)))}</b></span></div>
@@ -1363,12 +1534,12 @@ function renderAccounts(m){
         ${adj.length?`<div class="rsub" style="margin-top:18px"><b>Last adjustments</b></div>${adj.map(a=>`<div class="rrow"><span class="muted">${esc(a.date)}</span><span>${esc(accName(a.account))}</span><span class="${cls(a.amount)}">${signed(a.amount)}</span><button class="ib del" data-deladj="${esc(a.id)}" title="Delete">${ICON.trash}</button></div>`).join("")}`:""}
       </div></section></aside>`;
   }
-  /* ---- automatic distribute: share what is in the Inbox among other accounts, by % of the balance or by amount ---- */
+  /* ---- inbox distribute: share what is in the Inbox among other accounts, by % of the balance or by amount ---- */
   const IB = inboxAcc(), ibBal = IB ? (bal[IB] || 0) : 0;
   const dTargets = DB.accounts.filter(a => !a.archived && a.id !== IB);
   const DS = ui.dist || (ui.dist = {});   // per account: {mode:"pct"|"eur", v}; kept while the app is open
   if (dOpen){
-    side = `<aside class="rside"><section class="pcard" style="--c:var(--acc)"><div class="band"><h3>Automatic distribute</h3><button class="ib" id="dClose" title="Close" style="color:#fff;margin-left:auto">✕</button></div>
+    side = `<aside class="rside"><section class="pcard" style="--c:var(--acc)"><div class="band"><h3>Inbox distribute</h3><button class="ib" id="dClose" title="Close" style="color:#fff;margin-left:auto">✕</button></div>
       <div class="cbody">
         ${!IB ? `<p class="muted">Set the account Income goes into (Lists → Categories · Income) to use this.</p>` : `
         <div class="dfrom"><span>From <b>${esc(accName(IB))}</b>, balance today</span><b class="${cls(ibBal)}">${eur(ibBal)}</b></div>
@@ -1479,7 +1650,7 @@ const CH = {income:"#0d9488", expense:"#dc2626", saving:"#2563eb"};   // chart p
 function renderSummary(m){
   const curMo = today().slice(0,7);
   const years = [...new Set([...DB.transactions.map(t=>t.date.slice(0,4)), ...Object.keys(DB.plans).map(k=>k.slice(0,4)), curMo.slice(0,4)])].sort().reverse();
-  if (!ui.dash) ui.dash = {period: curMo, exp:"category", inc:"category", spreadY:false, spreadM:false, savings:true};
+  if (!ui.dash) ui.dash = {period: curMo, inc:"category", spreadY:false, spreadM:false, savings:true};
   const D = ui.dash, per = D.period, Y = per.slice(0,4);
   const MOS = per.length===4 ? MONTHS_SHORT.map((_,i)=>`${Y}-${String(i+1).padStart(2,"0")}`) : [per];
   const lastDay = mo => { const [y,mm]=mo.split("-").map(Number); return `${mo}-${String(new Date(y,mm,0).getDate()).padStart(2,"0")}`; };
@@ -1506,7 +1677,7 @@ function renderSummary(m){
     const sp = -expTx.filter(t=>t.type===occ?.id && t.category===c.id && t.date.startsWith(mo)).reduce((x,t)=>x+t.amount,0);
     return a + Math.max(0, sp - p); },0),0));
   const poolSpent = r2(spentOf(inPool) + occExcess), poolAvail = r2(pool - poolSpent);
-  const expKey = {category: c => c ? catLabel(c) : "(no category)", group: c => c?.group || "No group", nature: c => natName(c?.nature) || "No nature"}[D.exp];
+  const expKeys = {category: c => c ? catLabel(c) : "(no category)", group: c => c?.group || "No group", nature: c => natName(c?.nature) || "No nature"};
 
   /* ---- income ---- */
   const incTx = tx.filter(t=>kindOf(t.type)==="income");
@@ -1631,10 +1802,12 @@ function renderSummary(m){
   // clean top of a card: one number in large, and under it a bar when there is something to compare
   const meter = (a, b, label, color, over) => `<div class="dmeter">${bar(b ? a/b : (a ? 1 : 0), color, over)}<span>${label}</span></div>`;
   const dtopx = (k, v, extra="") => `<div class="dtopx"><div class="k">${k}</div><div class="v">${v}</div>${extra}</div>`;
-  const expLabel = {category:"Category", group:"Group", nature:"Nature"}[D.exp];
+  const EXP_BY = [["category","Category"],["group","Group"],["nature","Nature"]];
 
-  // one card per expense section (Planned, Flexible); the Category/Group/Nature choice applies to both
+  // one card per expense section (Planned, Flexible), each with its own Category/Group/Nature choice
   const expCard = ty => {
+    const by = "exp:" + ty.id; if (!D[by]) D[by] = "category";
+    const expKey = expKeys[D[by]], expLabel = Object.fromEntries(EXP_BY)[D[by]];
     const isFlex = ty.id===occ?.id, cats = expCats.filter(c=>c.type===ty.id), tTx = expTx.filter(t=>t.type===ty.id);
     const alloc = r2(MOS.reduce((s,mo)=>{ const sec = pl(mo,"sections",ty.id); return s + (sec!=null ? sec : cats.reduce((x,c)=>x+(pl(mo,"categories",c.id)||0),0)); },0));
     const spent = r2(-tTx.reduce((s,t)=>s+t.amount,0)), avail = r2(alloc - spent);
@@ -1651,10 +1824,10 @@ function renderSummary(m){
     // the free pool is a line of the Flexible table, with the same name as in Planning
     if (isFlex && (pool || poolSpent)) body += `<div class="drow dpool"><span class="dl">Free pool</span><span class="dp"></span><span></span>
         <span class="dv"><b class="${gr(poolAvail)}">${eur(poolAvail)}</b></span><span class="ds">${eur(poolSpent)} / ${eur(pool)}</span></div>`;
-    return `<section class="pcard" style="--c:${typeColor(ty.id)}"><div class="band"><h3>${esc(ty.name)}</h3></div>
+    return `<section class="pcard" data-dcard="${esc(ty.id)}" style="--c:${typeColor(ty.id)}"><div class="band"><h3>${esc(ty.name)}</h3>${sel(by, EXP_BY)}</div>
         ${dtopx("Available", `<b class="${gr(avail)}">${eur(avail)}</b>`, meter(spent, alloc, `Spent ${eur(spent)} of ${eur(alloc)} ${isFlex ? "in pool" : "planned"}`, typeColor(ty.id), spent > alloc))}
-        <div class="dhead"><span>${expLabel}</span><span title="Share of what was spent in this section">% of total</span><span></span><span>Available</span><span>Spent / planned</span></div>
-        <div class="dbody">${body || '<p class="muted dempty">Nothing in this period.</p>'}</div></section>`;
+        <div class="dtbl"><div class="dhead"><span>${expLabel}</span><span title="Share of what was spent in this section">% of total</span><span></span><span>Available</span><span>Spent / planned</span></div>
+        <div class="dbody">${body || '<p class="muted dempty">Nothing in this period.</p>'}</div></div></section>`;
   };
   const incHtml = incRows.length ? incRows.map(r => { const sh = r2(r.received - r.expected);
     const totRec = r2(incRows.reduce((s2,x)=>s2+Math.max(0,x.received),0)), w = pct(Math.max(0,r.received), totRec);
@@ -1668,7 +1841,6 @@ function renderSummary(m){
     <div class="pbar"><select id="dPer" style="max-width:240px">
       ${years.map(y=>`<optgroup label="${y}"><option value="${y}"${per===y?" selected":""}>Whole year ${y}</option>${MONTHS_SHORT.map((_,i)=>`${y}-${String(i+1).padStart(2,"0")}`).map(x=>`<option value="${x}"${x===per?" selected":""}>${esc(monthLabel(x))}</option>`).join("")}</optgroup>`).join("")}
     </select>
-    <label class="dby">Expenses by <select id="dExp">${[["category","Category"],["group","Group"],["nature","Nature"]].map(([v,l])=>`<option value="${v}"${D.exp===v?" selected":""}>${l}</option>`).join("")}</select></label>
     <span class="hint">${esc(periodLabel)} · pending transfers not counted</span></div>
 
     <div class="dbig">
@@ -1683,17 +1855,16 @@ function renderSummary(m){
       <div>
         <section class="pcard" style="--c:var(--t-income)"><div class="band"><h3>Income</h3>${sel("inc",[["category","Category"],["group","Group"]])}</div>
           ${dtopx("Shortfall", `<b class="${incShort<0?"neg":"pos"}">${incShort>0?"+":""}${eur(incShort)}</b>`, meter(incRec, incExp, `Received ${eur(incRec)} of ${eur(incExp)} expected`, "var(--t-income)", false))}
-          <div class="dhead"><span>${D.inc==="group"?"Group":"Category"}</span><span title="Share of what was received in the period">% of total</span><span></span><span>Shortfall</span><span>Received / expected</span></div>
-          <div class="dbody">${incHtml}</div></section>
+          <div class="dtbl"><div class="dhead"><span>${D.inc==="group"?"Group":"Category"}</span><span title="Share of what was received in the period">% of total</span><span></span><span>Shortfall</span><span>Received / expected</span></div>
+          <div class="dbody">${incHtml}</div></div></section>
         <section class="pcard" style="--c:var(--t-saving)"><div class="band"><h3>Sinking funds</h3></div>
           ${dtopx("Allocated", `<b>${eur(savAllocPer)}</b>`)}
-          <div class="dhead sv"><span>Fund</span><span>%</span><span></span><span>Progress / goal</span></div>
-          <div class="dbody">${savHtml}</div></section>
+          <div class="dtbl"><div class="dhead sv"><span>Fund</span><span>% of progress</span><span></span><span>Progress / goal</span></div>
+          <div class="dbody">${savHtml}</div></div></section>
       </div>
     </div>`;
 
   $("#dPer").onchange = e => { D.period = e.target.value; renderSummary(m); };
-  $("#dExp").onchange = e => { D.exp = e.target.value; renderSummary(m); };
   $("#dSpreadY").onchange = e => { D.spreadY = e.target.checked; renderSummary(m); };
   $("#dSpreadM").onchange = e => { D.spreadM = e.target.checked; renderSummary(m); };
   $("#dSav").onchange = e => { D.savings = e.target.checked; renderSummary(m); };
@@ -1897,7 +2068,7 @@ function goalWindow(g){
         <path d="${path}" fill="none" stroke="${s<0?"var(--neg)":"var(--t-sonhos)"}" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
       <div class="glinex"><span>${fmt(t0)}</span><span>${fmt(t(day))}</span></div>`;
   }
-  goalDialog(`<section class="pcard" style="--c:${s<0?"var(--neg)":"var(--t-sonhos)"}"><div class="band"><h3>${esc(g.name)}</h3>${s<0?WARN:""}</div>
+  goalDialog(`<section class="pcard" style="--c:${s<0?"var(--neg)":"var(--t-sonhos)"}"><div class="band"><h3>${esc(g.name)}</h3>${s<0?WARN:""}<span class="gdact"><button class="ib" data-gw="edit" title="Edit name and price">${ICON.edit}</button><button class="ib" data-gw="arch" title="${g.archived?"Unarchive":"Archive"}">${g.archived?ICON.unarchive:ICON.archive}</button></span></div>
     <div class="cbody">
       <div class="gdet">${donut}
         <div class="gdnum">${p ? `<div class="k">Price</div><div class="gprice">${eur(p)}</div>` : ""}
@@ -1907,12 +2078,17 @@ function goalWindow(g){
       <div class="addrow"><button class="btn big bpos" id="gdAdd"${g.archived?" disabled":""}>Add to goal</button><button class="btn" id="gdClose">Close</button></div>
     </div></section>`, (finish, d) => {
     $("#gdClose").onclick = finish;
+    // phone: edit and archive are here, not on the row; they run the same action as the row buttons, after this window closes
+    d.querySelectorAll("[data-gw]").forEach(b => b.onclick = () => { d.onclose = null;
+      d.addEventListener("close", () => setTimeout(() => document.querySelector(`button[data-gact="${b.dataset.gw}"][data-id="${g.id}"]`)?.click(), 0), {once:true});
+      d.close(); d.classList.remove("card-dlg"); });
     // the close event comes later: open the next window only after it
     $("#gdAdd").onclick = () => { d.onclose = null; d.addEventListener("close", () => setTimeout(() => moveWindow({goal:g.id}), 0), {once:true}); d.close(); d.classList.remove("card-dlg"); };
   });
 }
 function renderSonhos(m){
   const ty = sonhosType(), day = today();
+  m.style.setProperty("--hdr", $("header").getBoundingClientRect().height + "px");
   if (!ty || !ty.account){ m.innerHTML = `<div class="panel"><p class="muted">This file has no Sonhos type or account.</p></div>`; return; }
   const A = ty.account, AN = accName(A), {bal, saved, inGoals, debt, free} = sonhosState();
   const goals = DB.categories.filter(c=>c.type===ty.id), arch = goals.filter(g=>g.archived);
@@ -1937,7 +2113,9 @@ function renderSonhos(m){
     ...DB.transactions.map((t,i) => ({d:t.date, q:txNum(t), i, t})).filter(x => x.t.type===ty.id)
   ].sort((a,b) => a.d<b.d ? 1 : a.d>b.d ? -1 : (b.q-a.q || b.i-a.i));
   const dm = d => new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"});
-  const actRow = (x, k) => (k===0 || acts[k-1].d.slice(0,4)!==x.d.slice(0,4) ? `<div class="ayear">${esc(x.d.slice(0,4))}</div>` : "") + actLine(x);
+  // grouped by year on the computer, by month on the phone; each group is one block
+  const byMonth = window.innerWidth < 700, aKey = d => byMonth ? d.slice(0,7) : d.slice(0,4);
+  const aGroups = []; acts.forEach(x => { const k = aKey(x.d), l = aGroups[aGroups.length-1]; if (l && l.k===k) l.xs.push(x); else aGroups.push({k, xs:[x]}); });
   const actLine = x => {
     if (x.mv){ const mv = x.mv, add = mv.amount > 0;
       return `<div class="arw" data-mv="${esc(mv.id)}"><span class="ad">${esc(dm(mv.date))}</span><b class="amt ${add?"pos":"neg"}">${signed(mv.amount)}</b><span class="ag">${esc(catName(mv.category))}</span><span class="aw">${add?"Add to goal":"Take out"}${mv.note==="archived"?' <span class="muted">(archived)</span>':""}</span>
@@ -1952,15 +2130,15 @@ function renderSonhos(m){
       <div class="card"><div class="k">In goals</div><div class="v">${eur(inGoals)}</div></div>
       <div class="card"><div class="k">Free</div><div class="v ${free<0?"neg":""}">${eur(free)}${debt ? ` <span class="gdebt" title="Owed to goals below zero">${eur(-debt)}</span>` : ""}</div></div>
     </div>
-    <section class="pcard" style="--c:var(--t-sonhos)"><div class="band"><h3>Goals</h3>${infoIcon(SINFO)}<button class="btn bandbtn" id="gAddTo"${act.length?"":" disabled"}>Add to goal</button></div>
+    <section class="pcard gsec" style="--c:var(--t-sonhos)"><div class="band"><h3>Goals</h3>${infoIcon(SINFO)}<button class="btn bandbtn" id="gAddTo"${act.length?"":" disabled"}>Add to goal</button></div>
       <div class="ghead"><span>Goal</span><span>Progress</span><span>Saved / Price</span><span></span></div>
-      ${act.map(row).join("") || '<p class="muted gempty">No goals yet.</p>'}
+      <div class="gbox">${act.map(row).join("") || '<p class="muted gempty">No goals yet.</p>'}
       <div class="gadd"><input id="gNew" placeholder="New goal" autocomplete="off"><input id="gNewP" placeholder="Price (optional)" inputmode="decimal" style="max-width:170px"><button class="btn" id="gAdd">Add</button></div>
-      ${arch.length ? `<div class="gsub">Archived</div>${arch.map(row).join("")}` : ""}
+      ${arch.length ? `<div class="gsub">Archived</div>${arch.map(row).join("")}` : ""}</div>
     </section>
     <section class="pcard" style="--c:#334155"><div class="band"><h3>Activity</h3></div>
       <div class="ahead"><span>Date</span><span>Amount</span><span>Goal</span><span>What</span><span></span></div>
-      ${acts.map(actRow).join("") || '<p class="muted gempty">Nothing yet.</p>'}
+      ${aGroups.map(g => `<div class="ayear">${esc(byMonth ? monthLabel(g.k) : g.k)}</div><div class="abox">${g.xs.map(actLine).join("")}</div>`).join("") || '<p class="muted gempty">Nothing yet.</p>'}
     </section>`;
 
   // new goal

@@ -5,8 +5,8 @@ third-party work, listed here with their licenses.
 
 ## Feather icons
 
-The edit (pencil) icon in `mealheiro.html` is based on the `edit-3` icon from Feather
-(https://github.com/feathericons/feather).
+The edit (pencil) icon in `mealheiro.html` is based on the `edit-3` icon from Feather, and the
+save (floppy disk) icon is the `save` icon from Feather (https://github.com/feathericons/feather).
 
 ```
 The MIT License (MIT)
